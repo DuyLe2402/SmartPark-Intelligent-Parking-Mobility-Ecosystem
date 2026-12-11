@@ -153,13 +153,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
   <script>
     const errMap = {
-      offline: ['Không có kết nối Internet', 'Bạn đang ở khu vực hầm xe yếu sóng. Dùng Phiếu ra dự phòng ngoại tuyến (U16) để qua cổng.', 'Mở Phiếu ra dự phòng (U16)', '../go-u16-offline-voucher/GoMobileOfflineVoucher.html'],
-      interrupted: ['Kết nối bị gián đoạn', 'Đường truyền không ổn định khi tải dữ liệu bãi xe. Dữ liệu ví của bạn vẫn an toàn.', 'Kiểm tra giao dịch (U31)', '../go-u11-transactions/GoMobileTransactions.html'],
-      reconnecting: ['Đang kết nối lại máy chủ...', 'Hệ thống đang tự động đồng bộ lại trạng thái phiên gửi xe #SES-901.', 'Về Trang chủ (U00)', '../go-u00-home/GoMobileHome.html'],
-      server: ['Hệ thống tạm thời gián đoạn', 'Máy chủ xử lý đang quá tải. Vui lòng thử lại sau ít phút.', 'Về Trang chủ (U00)', '../go-u00-home/GoMobileHome.html'],
-      maintenance: ['Hệ thống đang bảo trì định kỳ', 'Dịch vụ trực tuyến đang nâng cấp. Lịch sử gửi xe và vé tháng vẫn được bảo lưu.', 'Mở Phiếu ra dự phòng (U16)', '../go-u16-offline-voucher/GoMobileOfflineVoucher.html'],
-      expired: ['Phiên đăng nhập đã hết hạn', 'Vui lòng đăng nhập lại để tiếp tục sử dụng Ví và SmartPass.', 'Đăng nhập lại (U02)', '../go-u01-auth/GoMobileAuth.html'],
-      pending: ['Giao dịch chưa xác định kết quả', 'Giao dịch TXN-774099 đang chờ xác nhận từ cổng thanh toán. Không thực hiện thanh toán trùng.', 'Tra soát giao dịch (U31)', '../go-u11-transactions/GoMobileTransactions.html']
+      offline: ['Không có kết nối Internet', 'Bạn đang ở khu vực hầm xe yếu sóng. Dùng Phiếu ra dự phòng ngoại tuyến (U16) để qua cổng.', 'Mở Phiếu ra dự phòng (U16)', './node_16933917271016208800.html'],
+      interrupted: ['Kết nối bị gián đoạn', 'Đường truyền không ổn định khi tải dữ liệu bãi xe. Dữ liệu ví của bạn vẫn an toàn.', 'Kiểm tra giao dịch (U31)', './node_1003296288287014686.html'],
+      reconnecting: ['Đang kết nối lại máy chủ...', 'Hệ thống đang tự động đồng bộ lại trạng thái phiên gửi xe #SES-901.', 'Về Trang chủ (U00)', './node_287626579754530567.html'],
+      server: ['Hệ thống tạm thời gián đoạn', 'Máy chủ xử lý đang quá tải. Vui lòng thử lại sau ít phút.', 'Về Trang chủ (U00)', './node_287626579754530567.html'],
+      maintenance: ['Hệ thống đang bảo trì định kỳ', 'Dịch vụ trực tuyến đang nâng cấp. Lịch sử gửi xe và vé tháng vẫn được bảo lưu.', 'Mở Phiếu ra dự phòng (U16)', './node_16933917271016208800.html'],
+      expired: ['Phiên đăng nhập đã hết hạn', 'Vui lòng đăng nhập lại để tiếp tục sử dụng Ví và SmartPass.', 'Đăng nhập lại (U02)', './node_2623880042176547124.html'],
+      pending: ['Giao dịch chưa xác định kết quả', 'Giao dịch TXN-774099 đang chờ xác nhận từ cổng thanh toán. Không thực hiện thanh toán trùng.', 'Tra soát giao dịch (U31)', './node_1003296288287014686.html']
     };
     function setErr(key, btn) {
       document.querySelectorAll('.er-btn').forEach(b => b.className = 'er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm');

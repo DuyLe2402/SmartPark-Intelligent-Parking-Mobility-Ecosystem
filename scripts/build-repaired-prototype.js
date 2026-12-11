@@ -58,7 +58,13 @@ const explicitOverrides = {
   '../partner-m01-mobile-login/PartnerMobileLogin.html': 'A00 / MOBILE / LOGIN'
 };
 
+const localScreenOverrides = {
+  '../gate-g01-simulator/GateSimulator.html': { target: 'local_g01_gate_simulator', title: 'PARTNER / G01 / DESKTOP / GATE-SIMULATOR', score: 100 },
+  '../gate-g02-display/GateDisplay.html': { target: 'local_g02_gate_display', title: 'PARTNER / G02 / DESKTOP / GATE-DISPLAY', score: 100 }
+};
+
 function resolveHref(href) {
+  if (localScreenOverrides[href]) return localScreenOverrides[href];
   if (explicitOverrides[href]) {
     const needle = explicitOverrides[href].toUpperCase();
     const match = inventory.find(s => s.stitch_title.toUpperCase().includes(needle));
@@ -174,12 +180,12 @@ let totalTitlesFixed = 0;
 for (const s of inventory) {
   let html = fs.readFileSync(path.join(BASE_SCREENS, `${s.screen_id}.html`), 'utf8');
 
-  // Fix DEF-001: rewrite mapped relative links
-  html = html.replace(/href=(["'])(\.\.\/[^"'#?]+)([#?][^"']*)?\1/gi, (full, q, baseHref, suffix) => {
+  // Fix DEF-001: rewrite mapped relative links (both HTML href="..." and JS string literals '../...html')
+  html = html.replace(/(["'])(\.\.\/[a-z0-9_-]+\/[A-Za-z0-9_-]+\.html)([#?][^"']*)?\1/gi, (full, q, baseHref, suffix) => {
     const mapped = linkMapping[baseHref];
     if (mapped) {
       totalLinksRewritten++;
-      return `href=${q}./${mapped.target}.html${suffix || ''}${q}`;
+      return `${q}./${mapped.target}.html${suffix || ''}${q}`;
     }
     return full;
   });
@@ -194,6 +200,14 @@ for (const s of inventory) {
   if (titleFixes.has(s.screen_id)) {
     html = html.replace(/<title>[^<]*<\/title>/i, `<title>${titleFixes.get(s.screen_id)}</title>`);
     totalTitlesFixed++;
+  }
+
+  // Fix DEF-007: ensure >=44px touch target on GO / U00 large-text toggle button
+  if (s.screen_id === 'node_287626579754530567') {
+    html = html.replace(
+      'onclick="toggleLargeText(this)" aria-label="Chế độ chữ lớn cho người cao tuổi" class="px-sp-2 py-sp-1 rounded-md',
+      'onclick="toggleLargeText(this)" aria-label="Chế độ chữ lớn cho người cao tuổi" class="min-h-[44px] min-w-[44px] px-sp-3 py-sp-2 rounded-md'
+    );
   }
 
   fs.writeFileSync(path.join(REP_SCREENS, `${s.screen_id}.html`), html, 'utf8');

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T05:18:37.308Z",
+  "generated_at_utc": "2026-12-11T05:33:24.410Z",
   "branch": "review/design-acceptance-v4.2",
   "baseline_srs_sha256": "5201a2ecde6df1c9a63d9aab7996e172b9610a2896c4595b19857634d263f839",
   "baseline_plan_sha256": "1d5f427f8f353c6e073268bc613b4b7ea1af515b24dfa71a919238abebd4cc30",
@@ -114,7 +114,7 @@
       "requirement_id": "NAV-GO-DRIVER",
       "viewport": "390x844",
       "repaired_file": "Design/repaired/screens/node_287626579754530567.html",
-      "file_sha256": "f0a40906f33cad664600bc20984915a1f8c89fce51bde4fee187ec67878f7f7d",
+      "file_sha256": "1b2f987cf97a68cdea7602ae6e9da820ba421b1a4d400c57b036a324d829fbc3",
       "command": "node scripts/run-journey-tests.js",
       "expected": "Driver bottom nav from GO U00 navigates with HTTP 200 and 0 JS errors",
       "actual": "clicked=./node_16666629726945737791.html, httpStatus=200, landedTitle=\"GO / U29 / MOBILE / ACTIVE-SESSION — SmartPark V4.2\", errors=0",
@@ -126,7 +126,7 @@
       "requirement_id": "QA-DEMO-SIMULATOR",
       "viewport": "1280x800",
       "repaired_file": "Design/repaired/screens/node_9925279249674976890.html",
-      "file_sha256": "38c89d247baf7e2aadde4f716a52f8b7218cdcf51db465c5309821d7e9a158d4",
+      "file_sha256": "6d4c11828fa3d949783b082b7c56a55f3c557f334aea2e5b35b71aae1b9ae462",
       "command": "node scripts/run-journey-tests.js",
       "expected": "QA Demo Simulator loads cleanly at 1280x800 with interactive controls and 0 JS errors [MOCK_PROTOTYPE]",
       "actual": "title=\"QA / DEMO-SIMULATOR / DESKTOP — SmartPark V4.2\", buttons=25, errors=0 [MOCK_PROTOTYPE]",
@@ -135,31 +135,67 @@
     },
     {
       "test_id": "JT-09",
-      "requirement_id": "NEG-MISSING-GATE-TARGET",
+      "requirement_id": "FR-M4-G01-G02",
       "viewport": "1280x800",
       "repaired_file": "Design/repaired/screens/node_9925279249674976890.html",
-      "file_sha256": "38c89d247baf7e2aadde4f716a52f8b7218cdcf51db465c5309821d7e9a158d4",
+      "file_sha256": "6d4c11828fa3d949783b082b7c56a55f3c557f334aea2e5b35b71aae1b9ae462",
       "command": "node scripts/run-journey-tests.js",
-      "expected": "Missing gate-g01-simulator/GateSimulator.html returns HTTP 404 (confirms DEF-006 without inventing screens)",
-      "actual": "HTTP status=404 (confirmed missing Gate screen DEF-006)",
+      "expected": "Repaired G01 & G02 links from QA Demo Simulator resolve HTTP 200 to local_g01_gate_simulator & local_g02_gate_display",
+      "actual": "G01=200, G02=200, errors=0",
       "status": "PASS",
       "evidence": "Design/repaired/screens/node_9925279249674976890.html"
+    },
+    {
+      "test_id": "JT-10",
+      "requirement_id": "FR-M6-13; FR-M6-14",
+      "viewport": "1280x800",
+      "repaired_file": "Design/repaired/screens/local_s15_postpaid_wallet.html",
+      "file_sha256": "d81b34104f51dbc25fc8f6f53177b6f9dfcf5adcd5bdc63d6cb704266b0bc091",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "SYS_ACCOUNTANT is denied limit change (UX 403, no data change); SYS_ADMIN updates limit and locks postpaid with 0 JS errors [SANDBOX_D01]",
+      "actual": "deniedLimit=500.000 ₫, updatedLimit=600.000 ₫, status=Đã khóa trả sau, errors=0 [SANDBOX_D01]",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/local_s15_postpaid_wallet.html"
+    },
+    {
+      "test_id": "JT-11",
+      "requirement_id": "FR-M4-G01",
+      "viewport": "1280x800",
+      "repaired_file": "Design/repaired/screens/local_g01_gate_simulator.html",
+      "file_sha256": "ffd715bb35d2c924687c93d1530fb434c24c575921d3dcf6a464c20d30f85712",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "G01 updates capacity on entry/exit and toggles Offline PWA mode cleanly with 0 JS errors [MOCK_PROTOTYPE]",
+      "actual": "availAfterEntry=23, netBadge=\"Ngoại tuyến (Offline PWA)\", errors=0 [MOCK_PROTOTYPE]",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/local_g01_gate_simulator.html"
+    },
+    {
+      "test_id": "JT-12",
+      "requirement_id": "FR-M4-G02; UX-A11Y-TOUCH-TARGET",
+      "viewport": "390x844",
+      "repaired_file": "Design/repaired/screens/node_287626579754530567.html",
+      "file_sha256": "1b2f987cf97a68cdea7602ae6e9da820ba421b1a4d400c57b036a324d829fbc3",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "G02 toggles Auto-Pay/VietQR cleanly AND GO U00 large-text button meets >=44px touch target",
+      "actual": "U00_btn=44x44px, G02_qrVisible=true, errors=0",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_287626579754530567.html"
     }
   ],
   "summary": {
     "srs_fr_total": 181,
     "traceability_status_counts": {
-      "PASS": 159,
-      "FAIL": 2,
+      "PASS": 161,
+      "FAIL": 0,
       "BLOCKED": 0,
       "NOT_APPLICABLE_TO_PROTOTYPE": 20,
       "NOT_RUN": 0
     },
-    "journey_tests_total": 9,
-    "journey_tests_passed": 9,
+    "journey_tests_total": 12,
+    "journey_tests_passed": 12,
     "journey_tests_failed": 0,
     "defects_total": 7,
-    "defects_fixed_locally": 3,
-    "defects_open": 4
+    "defects_fixed_locally": 6,
+    "defects_open": 1
   }
 }

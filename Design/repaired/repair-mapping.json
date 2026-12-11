@@ -1,18 +1,15 @@
 {
-  "generated_at_utc": "2026-12-11T05:17:07.971Z",
+  "generated_at_utc": "2026-12-11T05:32:31.632Z",
   "baseline_preserved": true,
   "stitch_sync_status": "PENDING_HUMAN_APPROVAL",
   "repairs_applied": {
-    "DEF_001_relative_links_rewritten": 1480,
-    "DEF_001_unique_targets_mapped": 112,
-    "DEF_001_unique_targets_unmapped": 2,
+    "DEF_001_relative_links_rewritten": 1510,
+    "DEF_001_unique_targets_mapped": 114,
+    "DEF_001_unique_targets_unmapped": 0,
     "DEF_002_lucide_offline_guards": 160,
     "DEF_004_html_titles_aligned": 7
   },
-  "unmapped_hrefs": [
-    "../gate-g02-display/GateDisplay.html",
-    "../gate-g01-simulator/GateSimulator.html"
-  ],
+  "unmapped_hrefs": [],
   "link_mapping": {
     "../control-s02-dashboard/ControlDashboard.html": {
       "target": "node_1437820164804706316",
@@ -249,6 +246,11 @@
       "title": "GO / U32 / MOBILE / PUBLIC-SMARTPAY",
       "score": 81
     },
+    "../gate-g02-display/GateDisplay.html": {
+      "target": "local_g02_gate_display",
+      "title": "PARTNER / G02 / DESKTOP / GATE-DISPLAY",
+      "score": 100
+    },
     "../partner-a17-mobile-offline/PartnerMobileOffline.html": {
       "target": "node_9333253274647189718",
       "title": "PARTNER / A17-A40 / MOBILE / OFFLINE-SYNC",
@@ -298,6 +300,11 @@
       "target": "node_559512773525294931",
       "title": "PARTNER / A18-A34 / MOBILE / SHIFTS-CASH",
       "score": 66
+    },
+    "../gate-g01-simulator/GateSimulator.html": {
+      "target": "local_g01_gate_simulator",
+      "title": "PARTNER / G01 / DESKTOP / GATE-SIMULATOR",
+      "score": 100
     },
     "../partner-a27-mobile-manager/PartnerMobileManagerHome.html": {
       "target": "node_4341543660319019353",

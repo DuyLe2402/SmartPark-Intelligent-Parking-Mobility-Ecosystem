@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNER / G02 / DESKTOP / GATE-DISPLAY — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#142D50', 'on-primary-navy': '#FFFFFF',
+            'brand-yellow': '#FFD43B', 'on-brand-yellow': '#142D50',
+            'action-blue': '#2563EB', 'on-action-blue': '#FFFFFF',
+            'surface-bg': '#F5F7FA', 'surface': '#FFFFFF',
+            'border-default': '#E2E8F0', 'text-main': '#0F172A', 'text-secondary': '#64748B',
+            'success-bg': '#DCFCE7', 'on-success-bg': '#14532D',
+            'warning-bg': '#FEF3C7', 'on-warning-bg': '#78350F'
+          },
+          fontFamily: { 'title': ['"Be Vietnam Pro"', 'sans-serif'], 'body': ['"Be Vietnam Pro"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-primary-navy text-on-primary-navy font-body antialiased min-h-screen flex flex-col">
+  <header class="px-6 py-4 flex items-center justify-between border-b border-white/10">
+    <div>
+      <h1 class="font-title text-xl font-bold">Màn hình Hiển thị tại Cổng (G02)</h1>
+      <p class="text-sm text-white/75">SmartPark Cầu Giấy • Làn ra 01 • Hướng ra phía tài xế</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="setMode('autopay')" class="min-h-[44px] px-4 py-2 rounded-lg bg-brand-yellow text-on-brand-yellow text-sm font-semibold">Auto-Pay Thành công</button>
+      <button type="button" onclick="setMode('vietqr')" class="min-h-[44px] px-4 py-2 rounded-lg bg-action-blue text-on-action-blue text-sm font-semibold">Chờ VietQR (AWAITING_PAYMENT)</button>
+      <a href="./local_g01_gate_simulator.html" class="min-h-[44px] px-4 py-2 rounded-lg border border-white/30 text-white text-sm font-semibold flex items-center">Về G01</a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-6">
+    <section class="max-w-2xl w-full bg-surface text-text-main rounded-3xl p-8 shadow-xl flex flex-col items-center text-center gap-5">
+      <span id="g02-badge" class="px-4 py-1.5 rounded-full bg-success-bg text-on-success-bg text-sm font-semibold">Đã tự động trừ ví — Mời đi qua</span>
+      <div class="font-mono text-4xl font-bold text-primary-navy tracking-wider">29-B1 123.45</div>
+      <div id="g02-amount" class="font-mono text-2xl font-bold text-action-blue tabular-nums">25.000 ₫</div>
+      <p id="g02-desc" class="text-base text-text-secondary max-w-md">
+        Xin chào Nguyễn Minh An! Phí gửi xe đã được thanh toán tự động qua Ví SmartPark. Barrier sẽ mở ngay khi cảm biến/bảo vệ xác nhận xe qua cổng.
+      </p>
+      <div id="g02-qr" class="hidden p-4 rounded-2xl border-2 border-dashed border-action-blue bg-surface-bg font-mono text-sm text-primary-navy">
+        [MÃ VIETQR THANH TOÁN NHANH • 25.000 ₫ • PHIÊN #SES-901]
+      </div>
+    </section>
+  </main>
+  <script>
+    function setMode(m) {
+      const badge = document.getElementById('g02-badge');
+      const desc = document.getElementById('g02-desc');
+      const qr = document.getElementById('g02-qr');
+      if (m === 'autopay') {
+        badge.textContent = 'Đã tự động trừ ví — Mời đi qua';
+        badge.className = 'px-4 py-1.5 rounded-full bg-success-bg text-on-success-bg text-sm font-semibold';
+        desc.textContent = 'Phí gửi xe đã được thanh toán tự động. Barrier mở khi xác nhận xe qua cổng.';
+        qr.classList.add('hidden');
+      } else {
+        badge.textContent = 'Chờ thanh toán (AWAITING_PAYMENT)';
+        badge.className = 'px-4 py-1.5 rounded-full bg-warning-bg text-on-warning-bg text-sm font-semibold';
+        desc.textContent = 'Vui lòng quét mã VietQR bên dưới hoặc thanh toán trên SmartPark Go (U10).';
+        qr.classList.remove('hidden');
+      }
+    }
+  </script>
+</body></html>

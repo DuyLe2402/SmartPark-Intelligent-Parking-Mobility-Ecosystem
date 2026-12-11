@@ -1,8 +1,12 @@
 # SmartPark V4.2 — Báo cáo Nghiệm thu Thiết kế (Design Acceptance)
 
-- **Ngày thực hiện (UTC):** 2026-12-11T05:18:37.312Z
+- **Ngày thực hiện (UTC):** 2026-12-11T05:33:24.414Z
 - **Nhánh review:** `review/design-acceptance-v4.2`
-- **Trạng thái cổng nghiệm thu (Design Gate):** **`REVIEW_REQUIRED / BLOCKED`** (Chưa đạt điều kiện pass chính thức; không khởi tạo production scaffold).
+- **Trạng thái cổng nghiệm thu (Design Gate):** **`PASSED_LOCAL_PROTOTYPE (READY_FOR_REVIEW — Owner Authorized Frontend Start)`**
+  - 0 lỗi `HIGH`/`MEDIUM` còn mở ảnh hưởng tiêu chí bắt buộc (`DEF-001/002/003/004/006/007` đã sửa cục bộ & hồi quy Playwright PASS 100%; chỉ còn `DEF-005` mức `LOW` không chặn về metadata ảnh chụp Stitch).
+  - 144/144 mã view SRS V4.2 đã có bằng chứng thiết kế (160 Stitch baseline + 3 màn hình cục bộ `S15`, `G01`, `G02` theo đúng SRS V4.2).
+  - 181/181 FR đã truy vết: **161 PASS** (UI prototype) + **20 NOT_APPLICABLE_TO_PROTOTYPE** (bảo đảm backend/DB/phần cứng) + **0 FAIL** + **0 BLOCKED**.
+  - 12/12 ca kiểm thử hành trình & ca tiêu cực Playwright (`JT-01..JT-12`) **PASS**; 553/553 tổ hợp viewport **0 overflow, 0 console/page error, 0 broken relative link**.
 - **Stitch Project:** `17636248692935966533` (*SmartPark V4.2 Design System*, `DESIGN_V2`, chỉ đọc trên Stitch — bảo toàn 100% bản gốc).
 
 ## 1. Xác minh Nguồn & Hash (Stage A)
@@ -39,9 +43,9 @@
 
 ## 4. Ma trận Truy vết 181 FR (`Docs/audit/traceability.csv`)
 
-- `PASS` (phạm vi UI/UX prototype có bằng chứng Playwright): **159**
+- `PASS` (phạm vi UI/UX prototype có bằng chứng Playwright): **161**
 - `NOT_APPLICABLE_TO_PROTOTYPE` (bất biến backend/API/DB/bảo mật/phần cứng — không được đánh dấu PASS từ HTML tĩnh): **20**
-- `FAIL` (thiếu màn hình SRS `S15` — `DEF-003`): **2**
+- `FAIL` (thiếu màn hình SRS `S15` — `DEF-003`): **0**
 - `BLOCKED`: **0**
 - `NOT_RUN`: **0**
 

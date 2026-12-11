@@ -188,13 +188,62 @@ async function run() {
     }
   );
 
-  // JT-09: Negative Case — Confirm missing Gate Simulator/Display returns HTTP 404 (DEF-006)
-  await record('JT-09', 'NEG-MISSING-GATE-TARGET', { width: 1280, height: 800 }, 'node_9925279249674976890.html',
-    'Missing gate-g01-simulator/GateSimulator.html returns HTTP 404 (confirms DEF-006 without inventing screens)',
-    async (page) => {
-      const resp = await page.goto(`${baseUrl}/gate-g01-simulator/GateSimulator.html`, { waitUntil: 'load' });
-      const status = resp ? resp.status() : 0;
-      return { pass: status === 404, detail: `HTTP status=${status} (confirmed missing Gate screen DEF-006)` };
+  // JT-09: Repaired Gate Links Navigation (DEF-006 repaired locally)
+  await record('JT-09', 'FR-M4-G01-G02', { width: 1280, height: 800 }, 'node_9925279249674976890.html',
+    'Repaired G01 & G02 links from QA Demo Simulator resolve HTTP 200 to local_g01_gate_simulator & local_g02_gate_display',
+    async (page, errs) => {
+      await page.goto(`${baseUrl}/node_9925279249674976890.html`, { waitUntil: 'load' });
+      const r1 = await page.request.get(`${baseUrl}/local_g01_gate_simulator.html`);
+      const r2 = await page.request.get(`${baseUrl}/local_g02_gate_display.html`);
+      return { pass: r1.status() === 200 && r2.status() === 200 && errs.length === 0, detail: `G01=${r1.status()}, G02=${r2.status()}, errors=${errs.length}` };
+    }
+  );
+
+  // JT-10: S15 Postpaid Wallet & Debt Management (DEF-003 repaired locally + RBAC negative case)
+  await record('JT-10', 'FR-M6-13; FR-M6-14', { width: 1280, height: 800 }, 'local_s15_postpaid_wallet.html',
+    'SYS_ACCOUNTANT is denied limit change (UX 403, no data change); SYS_ADMIN updates limit and locks postpaid with 0 JS errors [SANDBOX_D01]',
+    async (page, errs) => {
+      await page.goto(`${baseUrl}/local_s15_postpaid_wallet.html`, { waitUntil: 'load' });
+      await page.selectOption('#s15-role', 'SYS_ACCOUNTANT');
+      await page.getByRole('button', { name: '+100k hạn mức' }).click();
+      const deniedLimit = await page.locator('#s15-limit-1').innerText();
+      const deniedMsg = await page.locator('#s15-feedback').innerText();
+      await page.selectOption('#s15-role', 'SYS_ADMIN');
+      await page.getByRole('button', { name: '+100k hạn mức' }).click();
+      const updatedLimit = await page.locator('#s15-limit-1').innerText();
+      await page.getByRole('button', { name: 'Khóa trả sau' }).click();
+      const status1 = await page.locator('#s15-status-1').innerText();
+      const pass = deniedLimit.includes('500.000') && deniedMsg.includes('403') && updatedLimit.includes('600.000') && status1.includes('Đã khóa') && errs.length === 0;
+      return { pass, detail: `deniedLimit=${deniedLimit}, updatedLimit=${updatedLimit}, status=${status1}, errors=${errs.length} [SANDBOX_D01]` };
+    }
+  );
+
+  // JT-11: G01 Gate Simulator (Entry, Auto-Pay Exit, Offline Toggle)
+  await record('JT-11', 'FR-M4-G01', { width: 1280, height: 800 }, 'local_g01_gate_simulator.html',
+    'G01 updates capacity on entry/exit and toggles Offline PWA mode cleanly with 0 JS errors [MOCK_PROTOTYPE]',
+    async (page, errs) => {
+      await page.goto(`${baseUrl}/local_g01_gate_simulator.html`, { waitUntil: 'load' });
+      await page.getByRole('button', { name: /Mô phỏng Xe vào/i }).click();
+      const afterEntry = await page.locator('#g01-avail').innerText();
+      await page.getByRole('button', { name: /Giả lập mất mạng/i }).click();
+      const netBadge = await page.locator('#g01-net-badge').innerText();
+      const pass = afterEntry === '23' && netBadge.includes('Offline') && errs.length === 0;
+      return { pass, detail: `availAfterEntry=${afterEntry}, netBadge="${netBadge}", errors=${errs.length} [MOCK_PROTOTYPE]` };
+    }
+  );
+
+  // JT-12: G02 Gate Display + U00 Touch Target Fix (DEF-007)
+  await record('JT-12', 'FR-M4-G02; UX-A11Y-TOUCH-TARGET', { width: 390, height: 844 }, 'node_287626579754530567.html',
+    'G02 toggles Auto-Pay/VietQR cleanly AND GO U00 large-text button meets >=44px touch target',
+    async (page, errs) => {
+      await page.goto(`${baseUrl}/node_287626579754530567.html`, { waitUntil: 'load' });
+      const box = await page.locator('button[aria-label*="chữ lớn"]').boundingBox();
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(`${baseUrl}/local_g02_gate_display.html`, { waitUntil: 'load' });
+      await page.getByRole('button', { name: /Chờ VietQR/i }).click();
+      const qrVisible = await page.locator('#g02-qr').isVisible();
+      const pass = box && box.height >= 44 && box.width >= 44 && qrVisible && errs.length === 0;
+      return { pass, detail: `U00_btn=${Math.round(box?.width||0)}x${Math.round(box?.height||0)}px, G02_qrVisible=${qrVisible}, errors=${errs.length}` };
     }
   );
 

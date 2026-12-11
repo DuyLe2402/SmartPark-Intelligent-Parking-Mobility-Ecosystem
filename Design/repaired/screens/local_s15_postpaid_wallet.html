@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONTROL / S15 / DESKTOP / POSTPAID-DEBT — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#142D50', 'on-primary-navy': '#FFFFFF', 'primary-navy-hover': '#1E3F6E',
+            'brand-yellow': '#FFD43B', 'on-brand-yellow': '#142D50',
+            'yellow-tint': '#FFF0CA', 'on-yellow-tint': '#3C2F00',
+            'action-blue': '#2563EB', 'on-action-blue': '#FFFFFF',
+            'surface-bg': '#F5F7FA', 'surface': '#FFFFFF', 'surface-subtle': '#EFF1F4',
+            'border-default': '#E2E8F0', 'border-strong': '#CBD5E1',
+            'text-main': '#0F172A', 'text-secondary': '#64748B',
+            'success': '#15803D', 'success-bg': '#DCFCE7', 'on-success-bg': '#14532D',
+            'warning': '#D97706', 'warning-bg': '#FEF3C7', 'on-warning-bg': '#78350F',
+            'error': '#DC2626', 'on-error': '#FFFFFF', 'error-bg': '#FEE2E2', 'on-error-bg': '#7F1D1D'
+          },
+          fontFamily: { 'title': ['"Be Vietnam Pro"', 'sans-serif'], 'body': ['"Be Vietnam Pro"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-primary-navy text-on-primary-navy px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="./node_1437820164804706316.html" aria-label="Về tổng quan Control S02" class="min-h-[44px] min-w-[44px] rounded-lg bg-primary-navy-hover flex items-center justify-center">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-title text-xl font-bold">Quản lý Ví trả sau &amp; Công nợ (S15)</h1>
+          <p class="text-sm text-white/80">FR-M6-13 / FR-M6-14 • Vai trò: SYS_ADMIN, SYS_ACCOUNTANT</p>
+        </div>
+      </div>
+      <span class="px-3 py-1.5 rounded-lg bg-brand-yellow text-on-brand-yellow text-xs font-semibold">SANDBOX ĐỒ ÁN (D01)</span>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto p-6 flex flex-col gap-6">
+      <div role="alert" class="p-4 rounded-xl bg-yellow-tint text-on-yellow-tint border border-warning/30 text-sm">
+        <strong>Lưu ý chính sách (SRS VII.2 — D01):</strong> Ví trả sau và hạn mức tín dụng chỉ hoạt động ở chế độ sandbox cho đồ án; vận hành thực tế cần thẩm định pháp lý. Mọi thay đổi hạn mức được ghi vào nhật ký kiểm toán bất biến (S14).
+      </div>
+
+      <section aria-label="Chỉ số công nợ tổng" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-surface rounded-xl border border-border-default p-4">
+          <div class="text-xs text-text-secondary">Tổng dư nợ toàn nền tảng</div>
+          <div id="s15-total-debt" class="font-mono text-2xl font-bold text-primary-navy mt-1 tabular-nums">12.450.000 ₫</div>
+        </div>
+        <div class="bg-surface rounded-xl border border-border-default p-4">
+          <div class="text-xs text-text-secondary">Tỷ lệ nợ quá hạn</div>
+          <div class="font-mono text-2xl font-bold text-warning mt-1 tabular-nums">4,2%</div>
+        </div>
+        <div class="bg-surface rounded-xl border border-border-default p-4">
+          <div class="text-xs text-text-secondary">Tài khoản quá hạn &gt; 30 ngày</div>
+          <div id="s15-overdue30" class="font-mono text-2xl font-bold text-error mt-1 tabular-nums">2</div>
+        </div>
+        <div class="bg-surface rounded-xl border border-border-default p-4">
+          <div class="text-xs text-text-secondary">Chủ bãi đã đối soát đủ (S08/A25)</div>
+          <div class="font-mono text-2xl font-bold text-success mt-1 tabular-nums">100%</div>
+        </div>
+      </section>
+
+      <section class="bg-surface rounded-xl border border-border-default overflow-x-auto">
+        <div class="p-4 border-b border-border-default flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-title text-base font-semibold">Danh sách tài khoản Ví trả sau</h2>
+          <label class="flex items-center gap-2 text-sm">
+            <span>Vai trò kiểm thử (UX):</span>
+            <select id="s15-role" aria-label="Chọn vai trò kiểm thử" class="rounded-lg border border-border-strong px-3 py-2 text-sm">
+              <option value="SYS_ADMIN">SYS_ADMIN (Toàn quyền hạn mức)</option>
+              <option value="SYS_ACCOUNTANT">SYS_ACCOUNTANT (Chỉ xem &amp; nhắc nợ)</option>
+            </select>
+          </label>
+        </div>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-surface-subtle border-b border-border-default">
+              <th scope="col" class="px-4 py-3 font-semibold">Khách hàng / SmartID</th>
+              <th scope="col" class="px-4 py-3 font-semibold text-right">Hạn mức</th>
+              <th scope="col" class="px-4 py-3 font-semibold text-right">Dư nợ hiện tại</th>
+              <th scope="col" class="px-4 py-3 font-semibold">Trạng thái công nợ</th>
+              <th scope="col" class="px-4 py-3 font-semibold text-right">Thao tác (FR-M6-13/14)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-default">
+            <tr>
+              <td class="px-4 py-3">
+                <div class="font-semibold">Nguyễn Minh An</div>
+                <div class="font-mono text-xs text-text-secondary">SP-849201 • Hạng Vàng</div>
+              </td>
+              <td id="s15-limit-1" class="px-4 py-3 text-right font-mono tabular-nums">500.000 ₫</td>
+              <td class="px-4 py-3 text-right font-mono tabular-nums">120.000 ₫</td>
+              <td class="px-4 py-3"><span id="s15-status-1" class="px-2 py-1 rounded bg-success-bg text-on-success-bg text-xs font-medium">Trong hạn</span></td>
+              <td class="px-4 py-3 text-right">
+                <div class="inline-flex flex-wrap gap-2 justify-end">
+                  <button type="button" onclick="adjustLimit(100000)" class="min-h-[40px] px-3 py-1.5 rounded-lg bg-action-blue text-on-action-blue text-xs font-semibold">+100k hạn mức</button>
+                  <button type="button" onclick="lockPostpaid()" class="min-h-[40px] px-3 py-1.5 rounded-lg border border-error text-error text-xs font-semibold">Khóa trả sau</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">
+                <div class="font-semibold">Trần Quốc Bảo</div>
+                <div class="font-mono text-xs text-text-secondary">SP-772104 • Quá hạn 32 ngày</div>
+              </td>
+              <td class="px-4 py-3 text-right font-mono tabular-nums">300.000 ₫</td>
+              <td class="px-4 py-3 text-right font-mono text-error tabular-nums">285.000 ₫</td>
+              <td class="px-4 py-3"><span id="s15-status-2" class="px-2 py-1 rounded bg-error-bg text-on-error-bg text-xs font-medium">Quá hạn &gt; 30 ngày</span></td>
+              <td class="px-4 py-3 text-right">
+                <div class="inline-flex flex-wrap gap-2 justify-end">
+                  <button type="button" onclick="sendReminder()" class="min-h-[40px] px-3 py-1.5 rounded-lg border border-border-strong text-text-main text-xs font-semibold">Gửi nhắc nợ</button>
+                  <button type="button" onclick="suspendAccount()" class="min-h-[40px] px-3 py-1.5 rounded-lg bg-error text-on-error text-xs font-semibold">Tạm khóa tài khoản</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div id="s15-feedback" role="status" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+    </main>
+  </div>
+  <script>
+    let currentLimit = 500000;
+    let locked = false;
+    function showMsg(msg, isError) {
+      const el = document.getElementById('s15-feedback');
+      el.textContent = msg;
+      el.className = 'p-4 rounded-xl text-sm font-medium ' + (isError ? 'bg-error-bg text-on-error-bg' : 'bg-success-bg text-on-success-bg');
+    }
+    function adjustLimit(delta) {
+      const role = document.getElementById('s15-role').value;
+      if (role !== 'SYS_ADMIN') { showMsg('Từ chối (403 UX): Chỉ SYS_ADMIN được tăng/giảm/khóa hạn mức. Không thay đổi dữ liệu.', true); return; }
+      if (locked) { showMsg('Tài khoản đang ở trạng thái khóa trả sau; không thay đổi hạn mức.', true); return; }
+      currentLimit += delta;
+      document.getElementById('s15-limit-1').textContent = currentLimit.toLocaleString('vi-VN') + ' ₫';
+      showMsg('Đã cập nhật hạn mức SP-849201 thành ' + currentLimit.toLocaleString('vi-VN') + ' ₫ và ghi nhật ký S14 [SANDBOX].', false);
+    }
+    function lockPostpaid() {
+      const role = document.getElementById('s15-role').value;
+      if (role !== 'SYS_ADMIN') { showMsg('Từ chối (403 UX): Chỉ SYS_ADMIN được khóa hạn mức trả sau.', true); return; }
+      locked = true;
+      const st = document.getElementById('s15-status-1');
+      st.textContent = 'Đã khóa trả sau';
+      st.className = 'px-2 py-1 rounded bg-warning-bg text-on-warning-bg text-xs font-medium';
+      showMsg('Đã khóa tính năng ví trả sau cho SP-849201 và ghi nhật ký S14 [SANDBOX].', false);
+    }
+    function sendReminder() {
+      showMsg('Đã gửi thông báo nhắc nợ tự động tới SP-772104 [SANDBOX].', false);
+    }
+    function suspendAccount() {
+      const role = document.getElementById('s15-role').value;
+      if (role !== 'SYS_ADMIN') { showMsg('Từ chối (403 UX): Chỉ SYS_ADMIN được tạm khóa tài khoản quá hạn > 30 ngày.', true); return; }
+      const st = document.getElementById('s15-status-2');
+      st.textContent = 'Tạm khóa (Nợ > 30 ngày)';
+      showMsg('Đã tạm khóa tài khoản SP-772104 do nợ quá 30 ngày theo FR-M6-13 [SANDBOX].', false);
+    }
+  </script>
+</body></html>

@@ -263,7 +263,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!isGuard) return;
       try { sessionStorage.setItem('sp_partner_role', 'guard'); } catch(e) {}
       const back = document.querySelector('header a[aria-label="Quay lại Trang chủ"]');
-      if (back) back.href = '../partner-a27-mobile-guard/PartnerMobileGuardHome.html';
+      if (back) back.href = './node_18437614202878094431.html';
       document.querySelectorAll('a[href*="PartnerMobileSessionDetail.html"], a[href*="PartnerMobileExit.html"]').forEach(a => {
         if (!a.href.includes('role=guard')) a.href += '?role=guard';
       });

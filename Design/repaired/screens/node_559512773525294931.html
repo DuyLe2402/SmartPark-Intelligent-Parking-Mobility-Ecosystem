@@ -197,7 +197,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const isGuard = new URLSearchParams(location.search).get('role') === 'guard' || sessionStorage.getItem('sp_partner_role') === 'guard';
       if (!isGuard) return;
       const back = document.querySelector('header a[aria-label="Quay lại"]');
-      if (back) back.href = '../partner-a27-mobile-guard/PartnerMobileGuardHome.html';
+      if (back) back.href = './node_18437614202878094431.html';
       const nav = document.querySelector('nav[aria-label="Điều hướng Partner Mobile"]');
       if (nav) {
         nav.setAttribute('aria-label', 'Điều hướng Bảo vệ (GUARD)');

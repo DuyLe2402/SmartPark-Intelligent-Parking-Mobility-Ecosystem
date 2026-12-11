@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNER / G01 / DESKTOP / GATE-SIMULATOR — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#142D50', 'on-primary-navy': '#FFFFFF', 'primary-navy-hover': '#1E3F6E',
+            'brand-yellow': '#FFD43B', 'on-brand-yellow': '#142D50',
+            'action-blue': '#2563EB', 'on-action-blue': '#FFFFFF',
+            'surface-bg': '#F5F7FA', 'surface': '#FFFFFF', 'surface-subtle': '#EFF1F4',
+            'border-default': '#E2E8F0', 'border-strong': '#CBD5E1',
+            'text-main': '#0F172A', 'text-secondary': '#64748B',
+            'success': '#15803D', 'success-bg': '#DCFCE7', 'on-success-bg': '#14532D',
+            'warning-bg': '#FEF3C7', 'on-warning-bg': '#78350F',
+            'error': '#DC2626', 'error-bg': '#FEE2E2', 'on-error-bg': '#7F1D1D'
+          },
+          fontFamily: { 'title': ['"Be Vietnam Pro"', 'sans-serif'], 'body': ['"Be Vietnam Pro"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-primary-navy text-on-primary-navy px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="./node_2037338623909492695.html" aria-label="Về Partner Desktop" class="min-h-[44px] min-w-[44px] rounded-lg bg-primary-navy-hover flex items-center justify-center">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-title text-xl font-bold">Trình giả lập Cổng (G01)</h1>
+          <p class="text-sm text-white/80">SRS III.2 — Chọn cổng, ALPR, QR, Auto-Pay &amp; kiểm thử chế độ khẩn cấp Offline</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="./local_g02_gate_display.html" class="min-h-[44px] px-4 py-2 rounded-lg bg-brand-yellow text-on-brand-yellow text-sm font-semibold flex items-center gap-2">Mở Màn hình Cổng G02</a>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="bg-surface rounded-2xl border border-border-default p-6 flex flex-col gap-4">
+        <h2 class="font-title text-lg font-semibold">Cấu hình mô phỏng làn cổng [MOCK_PROTOTYPE]</h2>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-semibold">Cổng / Làn</span>
+          <select id="g01-lane" class="min-h-[44px] rounded-lg border border-border-strong px-3">
+            <option value="IN-01">Làn vào 01 — SmartPark Cầu Giấy</option>
+            <option value="OUT-01">Làn ra 01 — SmartPark Cầu Giấy</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-semibold">Biển số nhận diện (ALPR / Nhập tay)</span>
+          <input id="g01-plate" type="text" value="29-B1 123.45" class="min-h-[44px] rounded-lg border border-border-strong px-3 font-mono" />
+        </label>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="simEntry()" class="min-h-[48px] px-4 py-2 rounded-xl bg-action-blue text-on-action-blue font-semibold text-sm">Mô phỏng Xe vào (ALPR + Khóa chỗ)</button>
+          <button type="button" onclick="simExitAutoPay()" class="min-h-[48px] px-4 py-2 rounded-xl bg-primary-navy text-on-primary-navy font-semibold text-sm">Mô phỏng Xe ra (Auto-Pay)</button>
+          <button type="button" onclick="toggleOffline()" id="g01-offline-btn" class="min-h-[48px] px-4 py-2 rounded-xl border border-border-strong font-semibold text-sm">Giả lập mất mạng (Offline)</button>
+        </div>
+      </section>
+
+      <section class="bg-surface rounded-2xl border border-border-default p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-lg font-semibold">Trạng thái sức chứa &amp; Kết quả cổng</h2>
+          <span id="g01-net-badge" class="px-3 py-1 rounded-full bg-success-bg text-on-success-bg text-xs font-semibold">Trực tuyến (Online)</span>
+        </div>
+        <div class="p-4 rounded-xl bg-surface-bg border border-border-default font-mono text-sm">
+          <div>Sức chứa: <strong id="g01-cap">120</strong> | Hiện diện: <strong id="g01-present">84</strong> | Giữ chỗ: <strong>12</strong> | Còn nhận: <strong id="g01-avail" class="text-action-blue">24</strong></div>
+        </div>
+        <div id="g01-log" role="status" class="p-4 rounded-xl bg-surface-subtle text-sm text-text-main">
+          Sẵn sàng kiểm thử làn cổng G01. Thanh toán (PAID) luôn tách biệt với xác nhận xe qua barrier (EXITED).
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    let present = 84;
+    const cap = 120, held = 12;
+    let offline = false;
+    function updateCap() {
+      document.getElementById('g01-present').textContent = String(present);
+      document.getElementById('g01-avail').textContent = String(cap - present - held);
+    }
+    function simEntry() {
+      const plate = document.getElementById('g01-plate').value.trim();
+      if (!plate) { document.getElementById('g01-log').textContent = 'Lỗi: Vui lòng nhập biển số hợp lệ.'; return; }
+      if (cap - present - held <= 0) { document.getElementById('g01-log').textContent = 'Từ chối vào: Hết sức chứa (available = 0).'; return; }
+      present++;
+      updateCap();
+      document.getElementById('g01-log').textContent = (offline ? '[OFFLINE QUEUE] ' : '[ONLINE] ') + 'Xác nhận xe ' + plate + ' đã qua cổng vào; tạo phiên ACTIVE.';
+    }
+    function simExitAutoPay() {
+      const plate = document.getElementById('g01-plate').value.trim();
+      if (present > 0) present--;
+      updateCap();
+      document.getElementById('g01-log').textContent = 'Bước 1: Auto-Pay 25.000 ₫ (PAID). Bước 2: Xác nhận xe ' + plate + ' đã qua barrier (EXITED).';
+    }
+    function toggleOffline() {
+      offline = !offline;
+      const b = document.getElementById('g01-net-badge');
+      b.textContent = offline ? 'Ngoại tuyến (Offline PWA)' : 'Trực tuyến (Online)';
+      b.className = 'px-3 py-1 rounded-full text-xs font-semibold ' + (offline ? 'bg-warning-bg text-on-warning-bg' : 'bg-success-bg text-on-success-bg');
+      document.getElementById('g01-log').textContent = offline ? 'Đã bật chế độ khẩn cấp Offline: lưu hàng đợi đồng bộ khi có mạng.' : 'Đã kết nối lại mạng và đồng bộ hàng đợi.';
+    }
+  </script>
+</body></html>

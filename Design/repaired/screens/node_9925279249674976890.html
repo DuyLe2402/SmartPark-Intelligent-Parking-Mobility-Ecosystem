@@ -226,8 +226,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" onclick="simGate(&#39;Mất kết nối&#39;, &#39;bg-warning text-on-warning&#39;, &#39;OFFLINE&#39;, &#39;Hoạt động cục bộ&#39;)" class="px-sp-2 py-sp-2 rounded-md bg-surface-bg border border-border-default text-label-sm">12. Mất kết nối</button>
         </div>
         <div class="mt-auto flex gap-sp-2">
-          <a href="../gate-g01-simulator/GateSimulator.html" class="flex-1 min-h-[44px] rounded-md border border-border-strong flex items-center justify-center font-label text-label-sm">Mở G01 Simulator</a>
-          <a href="../gate-g02-display/GateDisplay.html" class="flex-1 min-h-[44px] rounded-md bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-sm">Mở G02 Public</a>
+          <a href="./local_g01_gate_simulator.html" class="flex-1 min-h-[44px] rounded-md border border-border-strong flex items-center justify-center font-label text-label-sm">Mở G01 Simulator</a>
+          <a href="./local_g02_gate_display.html" class="flex-1 min-h-[44px] rounded-md bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-sm">Mở G02 Public</a>
         </div>
       </section>
       <!-- 4. SmartPass QR & 10-State Journey Simulator (moved from U29) -->
@@ -387,7 +387,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function simRes(st) {
       const out = document.getElementById('qa-res-out');
       const link = document.getElementById('qa-u40-link');
-      link.href = '../go-u40-residential-association/GoMobileResidentialAssociation.html?status=' + st;
+      link.href = './node_836093093199239198.html?status=' + st;
       const map = {
         approved: ['bg-success-bg text-on-success-bg', 'Trạng thái U40 đang chọn: <strong>Đã phê duyệt</strong> (Phòng P.302 • Chung cư mini An Phát).'],
         pending: ['bg-warning-bg text-on-warning-bg', 'Trạng thái U40 đang chọn: <strong>Chờ chủ bãi duyệt</strong> (đợi OWNER/MANAGER xác minh tại Partner A45).'],
