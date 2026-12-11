@@ -1,0 +1,35 @@
+{
+  "executed_at_utc": "2026-12-11T07:25:14.154Z",
+  "app": "@smartpark/go",
+  "routes_tested": 10,
+  "viewport_checks": 30,
+  "e2e_results": [
+    {
+      "id": "E2E-GO-01 (Home A+ Touch Target >=44px & State Tabs)",
+      "status": "PASS",
+      "detail": "A+=44x44px + Idle tab PASS"
+    },
+    {
+      "id": "E2E-GO-02 (SmartPass QR Refresh & Find My Car Note)",
+      "status": "PASS",
+      "detail": "QR refresh #2 + Find My Car note saved PASS"
+    },
+    {
+      "id": "E2E-GO-03 (Offline Voucher All 4 States)",
+      "status": "PASS",
+      "detail": "All 4 offline voucher states PASS"
+    },
+    {
+      "id": "E2E-GO-04 (Top-Up -> Wallet Balance -> Session Payment PAID != EXITED)",
+      "status": "PASS",
+      "detail": "Top-up (+100k -> 445k) + Session Payment (PAID != EXITED) PASS"
+    },
+    {
+      "id": "E2E-GO-05 (Login Negative Validation & Redirect)",
+      "status": "PASS",
+      "detail": "Phone validation + login redirect PASS"
+    }
+  ],
+  "failures": [],
+  "status": "PASS"
+}

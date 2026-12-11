@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-surface-bg text-text-main font-body antialiased;
+    overflow-x: hidden;
+  }
+}

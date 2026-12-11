@@ -1,0 +1,35 @@
+{
+  "executed_at_utc": "2026-12-11T07:25:03.712Z",
+  "app": "@smartpark/partner",
+  "routes_tested": 12,
+  "viewport_checks": 60,
+  "e2e_results": [
+    {
+      "id": "E2E-PTN-01 (Desktop Lite Toggle & Resident Fee)",
+      "status": "PASS",
+      "detail": "Desktop Lite toggle + P.405 fee collection PASS"
+    },
+    {
+      "id": "E2E-PTN-02 (Quick Entry Duplicate Guard & Capacity Update)",
+      "status": "PASS",
+      "detail": "Duplicate plate blocked + new entry updated capacity 85/120 PASS"
+    },
+    {
+      "id": "E2E-PTN-03 (Strict 2-Step Exit PAID !== EXITED)",
+      "status": "PASS",
+      "detail": "Unpaid exit blocked + 2-step PAID -> EXITED transition PASS"
+    },
+    {
+      "id": "E2E-PTN-04 (Assisted Top-Up)",
+      "status": "PASS",
+      "detail": "Assisted top-up 200.000 d PASS"
+    },
+    {
+      "id": "E2E-PTN-05 (Gate Simulator Offline & Gate Display VietQR)",
+      "status": "PASS",
+      "detail": "Gate G01 offline toggle + Gate G02 VietQR mode PASS"
+    }
+  ],
+  "failures": [],
+  "status": "PASS"
+}

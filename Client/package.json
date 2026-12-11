@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev:control": "pnpm --filter @smartpark/control dev",
+    "dev:partner": "pnpm --filter @smartpark/partner dev",
+    "dev:go": "pnpm --filter @smartpark/go dev",
     "build:control": "pnpm --filter @smartpark/control build",
-    "typecheck:control": "pnpm --filter @smartpark/control typecheck",
-    "lint:control": "pnpm --filter @smartpark/control lint",
+    "build:partner": "pnpm --filter @smartpark/partner build",
+    "build:go": "pnpm --filter @smartpark/go build",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
     "build": "pnpm -r build"
