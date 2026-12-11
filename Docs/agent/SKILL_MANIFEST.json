@@ -1,0 +1,275 @@
+{
+  "generated_at_utc": "2026-12-11T06:33:34.515Z",
+  "branch": "chore/agent-skill-bootstrapping",
+  "conflict_resolution_precedence": [
+    "1. Original SmartPark SRS V4.2 (SmartPark_SRS_V4.2_Hop_nhat.docx)",
+    "2. Approved Product Owner Decisions (Docs/agent/DECISIONS.md)",
+    "3. Design Baseline V22 (Stitch 17636248692935966533; Design/baseline & verified Design/repaired)",
+    "4. SmartPark Project Skills (.agents/skills/smartpark-00..15)",
+    "5. External Reviewed Skills (.agents/skills/* from obra/superpowers & vercel-labs/agent-skills)"
+  ],
+  "counts": {
+    "total_installed": 25,
+    "smartpark_preserved": 16,
+    "external_reviewed": 9
+  },
+  "upstream_sources": [
+    {
+      "repository": "https://github.com/obra/superpowers",
+      "commit_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit_date": "2026-11-03T14:17:07-08:00",
+      "package_version": "7.0.2",
+      "license": "MIT",
+      "runtime_dependencies": [],
+      "hooks_installed": false,
+      "excluded_skills": [
+        "using-superpowers",
+        "diagnosing-superpowers",
+        "writing-skills",
+        "brainstorming",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "using-git-worktrees",
+        "finishing-a-development-branch"
+      ]
+    },
+    {
+      "repository": "https://github.com/vercel-labs/agent-skills",
+      "commit_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit_date": "2026-11-20T11:19:46-08:00",
+      "license": "MIT",
+      "runtime_dependencies": [],
+      "hooks_installed": false,
+      "excluded_skills": [
+        "deploy-to-vercel",
+        "vercel-cli-with-tokens",
+        "vercel-optimize",
+        "react-native-skills",
+        "react-view-transitions",
+        "writing-guidelines"
+      ]
+    }
+  ],
+  "smartpark_skills": [
+    {
+      "name": "smartpark-00-orchestrator",
+      "path": ".agents/skills/smartpark-00-orchestrator/SKILL.md",
+      "skill_md_sha256": "c42849f3e4391ee6f75b22f3ec0888e9278d5a2bcbfc1b9d1b4a1acb76f34c7c",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-01-project-memory",
+      "path": ".agents/skills/smartpark-01-project-memory/SKILL.md",
+      "skill_md_sha256": "c14d6b9cfba92d3a3a444c48926abd96a2f269a3469d1af4fa177483cc4a7d57",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-02-requirements",
+      "path": ".agents/skills/smartpark-02-requirements/SKILL.md",
+      "skill_md_sha256": "b0d6550140769b4b39be165ba69dfe711d21b22cae1fbfb1cfeef3c2fd122dae",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-03-architecture",
+      "path": ".agents/skills/smartpark-03-architecture/SKILL.md",
+      "skill_md_sha256": "2aa17ed381e382d58b533ac0d95f9820b349f35590d415e456d0a568f20a22eb",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-04-stitch-design",
+      "path": ".agents/skills/smartpark-04-stitch-design/SKILL.md",
+      "skill_md_sha256": "9ad2e0a8bc2b8cdc8f04e251c469c49b6453a8f148369410afd8984f76a34bc9",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-05-ui-ux",
+      "path": ".agents/skills/smartpark-05-ui-ux/SKILL.md",
+      "skill_md_sha256": "ca306efb249f905185533871145af2086447aad9fd0bfa139b860d4bf73416b4",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-06-frontend",
+      "path": ".agents/skills/smartpark-06-frontend/SKILL.md",
+      "skill_md_sha256": "516a246fc8da7c8286099de6a9bacc14958873096fd8f256d4568c1bfaf429fb",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-07-backend",
+      "path": ".agents/skills/smartpark-07-backend/SKILL.md",
+      "skill_md_sha256": "6959fdbb2acf8a278e75248633b36007f1a075cb633e12264856ac70cdcdea87",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-08-database",
+      "path": ".agents/skills/smartpark-08-database/SKILL.md",
+      "skill_md_sha256": "4190a4d53d6c7f89c7064d6ac9c439dd143e7ec0d159c9ebabee76165f0686ea",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-09-api-integration",
+      "path": ".agents/skills/smartpark-09-api-integration/SKILL.md",
+      "skill_md_sha256": "e46e798e8fe2ff5af4ee6a190bd533b1aa3f862a55bf43f17417d3b4a11e6e0b",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-10-business-logic",
+      "path": ".agents/skills/smartpark-10-business-logic/SKILL.md",
+      "skill_md_sha256": "b03a82b4a18d4d41b5ed1e9a9045fb77662aaf1291584de6e3cafc2a86f096a8",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-11-qa",
+      "path": ".agents/skills/smartpark-11-qa/SKILL.md",
+      "skill_md_sha256": "b0ee00de83691198a7b54349f2a8b62b63e252e69c1cd657751292eeca933208",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-12-security",
+      "path": ".agents/skills/smartpark-12-security/SKILL.md",
+      "skill_md_sha256": "3e443c30d1f6a2aa1526338eeb1bf323602a3e6ede677dbfb682b44112dcae7e",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-13-devsecops",
+      "path": ".agents/skills/smartpark-13-devsecops/SKILL.md",
+      "skill_md_sha256": "7d5bca7b93ce7f67c61cd45492f2b84d0a2d04aee5c04441c54cdbcc027b6d64",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-14-git-review",
+      "path": ".agents/skills/smartpark-14-git-review/SKILL.md",
+      "skill_md_sha256": "187f6e286d2da6d6ebf916de274b9ef401152f0d22d099d913473f5a1c4971fb",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    },
+    {
+      "name": "smartpark-15-release-operations",
+      "path": ".agents/skills/smartpark-15-release-operations/SKILL.md",
+      "skill_md_sha256": "930250e459ed178c200e080e1fa3c72c1d2f99328db95bcc4d31f4ca326fdd45",
+      "source": "SmartPark project-specific (preserved)",
+      "version": "1.0"
+    }
+  ],
+  "external_skills": [
+    {
+      "name": "receiving-code-review",
+      "path": ".agents/skills/receiving-code-review/SKILL.md",
+      "skill_md_sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+      "repo": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "7.0.2",
+      "license": "MIT",
+      "capability": "Technical verification of review feedback before changes",
+      "omitted": []
+    },
+    {
+      "name": "requesting-code-review",
+      "path": ".agents/skills/requesting-code-review/SKILL.md",
+      "skill_md_sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+      "repo": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "7.0.2",
+      "license": "MIT",
+      "capability": "Structured code review against specs and diffs",
+      "omitted": []
+    },
+    {
+      "name": "systematic-debugging",
+      "path": ".agents/skills/systematic-debugging/SKILL.md",
+      "skill_md_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "repo": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "7.0.2",
+      "license": "MIT",
+      "capability": "Systematic debugging, root cause analysis, defense-in-depth, condition-based waiting",
+      "omitted": [
+        "find-polluter.sh (unnecessary bash script on Windows)"
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "skill_md_sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+      "repo": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "7.0.2",
+      "license": "MIT",
+      "capability": "Test-driven development and regression test discipline",
+      "omitted": []
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "path": ".agents/skills/vercel-composition-patterns/SKILL.md",
+      "skill_md_sha256": "fb8f849b4d46c0c4d364ae6fb398a5cb693b54f9a4c31765a1ec0689c7cb93d5",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "version": "1.0.0",
+      "license": "MIT",
+      "capability": "Scalable React component composition patterns",
+      "omitted": [
+        "AGENTS.md (excluded to prevent workspace rule shadowing)"
+      ]
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "path": ".agents/skills/vercel-react-best-practices/SKILL.md",
+      "skill_md_sha256": "3286ace648b4d740317b9c1cb7fbd38600eaacc62a8b57ea5e06fd2992b5582e",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "version": "1.0.0",
+      "license": "MIT",
+      "capability": "React and Next.js performance optimization (70 rules)",
+      "omitted": [
+        "AGENTS.md (excluded to prevent workspace rule shadowing)"
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "path": ".agents/skills/verification-before-completion/SKILL.md",
+      "skill_md_sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "repo": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "7.0.2",
+      "license": "MIT",
+      "capability": "Evidence-based verification before completion claims",
+      "omitted": []
+    },
+    {
+      "name": "web-design-guidelines",
+      "path": ".agents/skills/web-design-guidelines/SKILL.md",
+      "skill_md_sha256": "5a9d26e34ba5a05461f38676bdd5a2d452ce11fe2de1854607c6518f2b92ce4a",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "version": "1.1.0",
+      "license": "MIT (Vercel Labs)",
+      "capability": "Accessibility, responsive design, and Web Interface Guidelines review (offline bundled snapshot)",
+      "omitted": []
+    },
+    {
+      "name": "writing-plans",
+      "path": ".agents/skills/writing-plans/SKILL.md",
+      "skill_md_sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+      "repo": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "7.0.2",
+      "license": "MIT",
+      "capability": "Specification-driven implementation planning",
+      "omitted": []
+    }
+  ]
+}
