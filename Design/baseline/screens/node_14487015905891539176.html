@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U40-U41 / MOBILE / RESIDENTIAL — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+      <a href="../go-u00-home/GoMobileHome.html" aria-label="Quay lại Trang chủ" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+      </a>
+      <div>
+        <h1 class="font-title text-card-title text-on-primary-navy">Bãi xe Cư dân &amp; Khách thăm (U40–U41)</h1>
+        <p class="text-label-sm text-on-primary-navy/80">Chung cư mini An Phát • Phòng P.302</p>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <!-- Tabs: Residential (U40) vs Visitor Pass (U41) -->
+      <div class="grid grid-cols-2 gap-sp-1 bg-surface-subtle rounded-xl p-sp-1" role="tablist">
+        <button type="button" role="tab" aria-selected="true" onclick="setResTab(&#39;resident&#39;, this)" class="rs-tab min-h-[44px] rounded-lg bg-surface text-primary-navy font-label text-label-sm shadow-sm">Cư dân (U40)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setResTab(&#39;visitor&#39;, this)" class="rs-tab min-h-[44px] rounded-lg text-on-surface-subtle font-label text-label-sm">Xe khách thăm (U41)</button>
+      </div>
+
+      <!-- Tab 1: Residential Parking & Room Association (U40) -->
+      <section id="tab-resident" class="flex flex-col gap-sp-4">
+        <div class="bg-primary-navy text-on-primary-navy rounded-2xl p-sp-5 flex flex-col gap-sp-2">
+          <div class="flex items-center justify-between">
+            <span class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm font-label">Đã liên kết phòng</span>
+            <span class="font-mono text-mono-md text-brand-yellow">P.302</span>
+          </div>
+          <h2 class="font-title text-section-title">Chung cư mini An Phát</h2>
+          <p class="text-body-sm text-on-primary-navy/80">Sức chứa bãi: 32/40 xe • Còn trống 8 chỗ • Vé tháng hạn 31/12/2026</p>
+          <a href="../go-u12-passes-vehicles/GoMobilePassesVehicles.html" class="mt-sp-1 min-h-[44px] px-sp-4 rounded-lg bg-brand-yellow text-on-brand-yellow font-label text-label-sm inline-flex items-center justify-center self-start">Gia hạn vé tháng</a>
+        </div>
+
+        <!-- Residential Parking Fee Payment Card (U40 / A46) -->
+        <div class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-card-title text-text-main">Phí gửi xe cư dân (U40)</h3>
+            <span id="res-fee-badge" class="px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm font-label">Chờ thanh toán T12</span>
+          </div>
+          <div class="p-sp-3 rounded-lg bg-surface-bg flex flex-col gap-sp-1 text-body-sm">
+            <div class="flex justify-between"><span class="text-on-surface-subtle">Tòa nhà / Phòng:</span><strong class="font-mono">CC An Phát • P.302</strong></div>
+            <div class="flex justify-between"><span class="text-on-surface-subtle">Gói áp dụng:</span><strong>Vé tháng cư dân (2 xe)</strong></div>
+            <div class="flex justify-between"><span class="text-on-surface-subtle">Kỳ cước:</span><strong class="font-mono">01/12 – 31/12/2026</strong></div>
+            <div class="flex justify-between pt-sp-2 border-t border-border-default"><span class="text-text-main font-semibold">Số tiền cần đóng:</span><strong id="res-fee-amt" class="font-mono text-mono-md text-on-error-bg tabular-nums">120.000 ₫</strong></div>
+          </div>
+          <button id="res-pay-open-btn" type="button" onclick="document.getElementById(&#39;res-pay-dialog&#39;).showModal()" class="w-full min-h-[48px] rounded-xl bg-action-blue text-on-action-blue font-label text-label-md">Thanh toán phí cư dân (120.000 ₫)</button>
+        </div>
+
+        <!-- Room Association State Demo -->
+        <div class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <h3 class="font-title text-card-title text-text-main">Trạng thái liên kết căn hộ</h3>
+          <div class="flex flex-col gap-sp-2 text-body-sm">
+            <div class="p-sp-3 rounded-lg bg-success-bg text-on-success-bg flex justify-between"><span>P.302 • Chung cư mini An Phát</span><strong>Đã duyệt</strong></div>
+            <div class="p-sp-3 rounded-lg bg-warning-bg text-on-warning-bg flex justify-between"><span>P.405 • Yêu cầu bổ sung</span><strong>Chờ duyệt</strong></div>
+            <div class="p-sp-3 rounded-lg bg-error-bg text-on-error-bg flex justify-between"><span>P.101 • Sai mã cư dân</span><strong>Từ chối</strong></div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;link-room-dialog&#39;).showModal()" class="min-h-[48px] rounded-lg border border-border-strong text-text-main font-label text-label-md">Liên kết phòng / tòa nhà mới</button>
+        </div>
+      </section>
+
+      <!-- Tab 2: Visitor Vehicle Registration (U41) -->
+      <section id="tab-visitor" class="hidden flex-col gap-sp-4">
+        <form onsubmit="event.preventDefault(); document.getElementById(&#39;vis-ok&#39;).classList.remove(&#39;hidden&#39;);" class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <h2 class="font-title text-card-title text-text-main">Cấp mã vào cổng cho khách (P.302)</h2>
+          <label class="flex flex-col gap-sp-1">
+            <span class="font-label text-label-sm">Biển số xe khách</span>
+            <input type="text" required placeholder="29-A1 456.78" class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-sp-1">
+            <span class="font-label text-label-sm">Thời gian hiệu lực</span>
+            <select class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong text-body-sm">
+              <option>Hôm nay (10/12/2026 • Đến 22:00)</option>
+              <option>24 giờ kể từ lúc cấp</option>
+            </select>
+          </label>
+          <div id="vis-ok" class="hidden p-sp-3 rounded-lg bg-success-bg text-on-success-bg text-body-sm">Đã tạo mã QR khách thăm <strong>VIS-302-91</strong>!</div>
+          <button type="submit" class="w-full min-h-[52px] rounded-xl bg-action-blue text-on-action-blue font-label text-label-lg">Cấp mã khách thăm</button>
+        </form>
+
+        <div class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-2">
+          <h3 class="font-title text-card-title text-text-main">Danh sách khách đã đăng ký</h3>
+          <div class="p-sp-3 rounded-lg bg-surface-bg flex items-center justify-between text-body-sm">
+            <div><span class="font-mono font-semibold">29-A1 456.78</span> • Khách P.302</div>
+            <span class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm">Đang hiệu lực</span>
+          </div>
+          <div class="p-sp-3 rounded-lg bg-surface-bg flex items-center justify-between text-body-sm">
+            <div><span class="font-mono font-semibold">30E-112.33</span> • 08/12/2026</div>
+            <span class="px-sp-2 py-sp-1 rounded-sm bg-surface-subtle text-on-surface-subtle text-label-sm">Đã hoàn tất</span>
+          </div>
+          <div class="p-sp-3 rounded-lg bg-surface-bg flex items-center justify-between text-body-sm">
+            <div><span class="font-mono font-semibold">29-H1 789.00</span> • 05/12/2026</div>
+            <span class="px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm">Hết hạn</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Link Room Dialog -->
+    <dialog id="link-room-dialog" role="dialog" aria-modal="true" aria-labelledby="lr-title" class="rounded-2xl border border-border-default bg-surface p-0 w-[calc(100%-32px)] max-w-[398px] shadow-xl backdrop:bg-primary-navy/50">
+      <div class="p-sp-4 border-b border-border-default flex items-center justify-between">
+        <h2 id="lr-title" class="font-title text-card-title text-text-main">Gửi yêu cầu liên kết phòng</h2>
+        <button type="button" onclick="document.getElementById(&#39;link-room-dialog&#39;).close()" aria-label="Đóng" class="w-10 h-10 rounded-md hover:bg-surface-bg flex items-center justify-center"><i data-lucide="x" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i></button>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;lr-msg&#39;).classList.remove(&#39;hidden&#39;);" class="p-sp-4 flex flex-col gap-sp-3">
+        <input type="text" required aria-label="Mã tòa nhà" placeholder="Mã tòa nhà (VD: ANPHAT-01)" class="min-h-[44px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md">
+        <input type="text" required aria-label="Số phòng" placeholder="Số phòng (VD: P.302)" class="min-h-[44px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md">
+        <div id="lr-msg" class="hidden p-sp-3 rounded-md bg-warning-bg text-on-warning-bg text-body-sm">Đã gửi yêu cầu. Chủ nhà/BQL sẽ duyệt liên kết phòng.</div>
+        <button type="submit" class="min-h-[48px] rounded-md bg-action-blue text-on-action-blue font-label text-label-md">Gửi yêu cầu duyệt</button>
+      </form>
+    </dialog>
+
+    <!-- Residential Fee Payment Dialog (U40 / A46) -->
+    <dialog id="res-pay-dialog" role="dialog" aria-modal="true" aria-labelledby="rp-title" class="rounded-2xl border border-border-default bg-surface p-0 w-[calc(100%-32px)] max-w-[398px] shadow-xl backdrop:bg-primary-navy/50">
+      <div class="p-sp-4 border-b border-border-default flex items-center justify-between">
+        <h2 id="rp-title" class="font-title text-card-title text-text-main">Thanh toán phí cư dân (U40)</h2>
+        <button type="button" onclick="document.getElementById(&#39;res-pay-dialog&#39;).close()" aria-label="Đóng" class="w-10 h-10 rounded-md hover:bg-surface-bg flex items-center justify-center"><i data-lucide="x" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i></button>
+      </div>
+      <form id="rp-form" onsubmit="event.preventDefault(); confirmResPay();" class="p-sp-4 flex flex-col gap-sp-3">
+        <div class="p-sp-3 rounded-lg bg-surface-bg border border-border-default text-body-sm flex flex-col gap-sp-1">
+          <div class="flex justify-between"><span>CC An Phát • P.302</span><strong class="font-mono">T12/2026</strong></div>
+          <div class="flex justify-between"><span>Số tiền thanh toán</span><strong class="font-mono text-mono-md text-action-blue">120.000 ₫</strong></div>
+        </div>
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-sm text-text-main">Phương thức thanh toán</span>
+          <select id="rp-method" class="min-h-[44px] px-sp-3 rounded-md bg-surface-bg border border-border-strong text-body-sm">
+            <option value="Ví SmartPark (Số dư: 345.000 ₫)">Ví SmartPark (Số dư: 345.000 ₫)</option>
+            <option value="VietQR Ngân hàng">VietQR Ngân hàng</option>
+          </select>
+        </label>
+        <div id="rp-processing" class="hidden p-sp-3 rounded-lg bg-action-tint text-on-action-tint text-body-sm">Đang xử lý giao dịch &amp; đồng bộ trạng thái với Chung cư mini An Phát (A46)...</div>
+        <div id="rp-receipt" class="hidden p-sp-3 rounded-lg bg-success-bg text-on-success-bg text-body-sm flex flex-col gap-sp-1">
+          <div class="font-semibold">Thanh toán thành công!</div>
+          <div>Mã biên lai: <span class="font-mono font-semibold">#RES-202612-302</span></div>
+          <div>Đồng bộ A46: Phòng P.302 đã chuyển sang trạng thái <strong>Đã đóng</strong>.</div>
+        </div>
+        <button id="rp-submit-btn" type="submit" class="min-h-[48px] rounded-md bg-action-blue text-on-action-blue font-label text-label-md">Xác nhận thanh toán 120.000 ₫</button>
+      </form>
+    </dialog>
+
+    <nav aria-label="Điều hướng SmartPark Go" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="../go-u00-home/GoMobileHome.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Trang chủ</span></a>
+      <a href="../go-u05-discover/GoMobileDiscover.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Tìm bãi</span></a>
+      <a href="../go-u29-smartpass/GoMobileSmartPass.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-primary-navy"><span class="w-9 h-9 rounded-full bg-brand-yellow flex items-center justify-center"><i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i></span><span class="text-label-sm font-semibold">SmartPass</span></a>
+      <a href="../go-u17-wallet/GoMobileWallet.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Ví</span></a>
+      <a href="../go-u30-profile/GoMobileProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue"><i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm font-semibold">Cá nhân</span></a>
+    </nav>
+  </div>
+  <script>
+    function setResTab(t, btn) {
+      document.querySelectorAll('.rs-tab').forEach(b => b.className = 'rs-tab min-h-[44px] rounded-lg text-on-surface-subtle font-label text-label-sm');
+      btn.className = 'rs-tab min-h-[44px] rounded-lg bg-surface text-primary-navy font-label text-label-sm shadow-sm';
+      document.getElementById('tab-resident').classList.toggle('hidden', t !== 'resident');
+      document.getElementById('tab-resident').classList.toggle('flex', t === 'resident');
+      document.getElementById('tab-visitor').classList.toggle('hidden', t !== 'visitor');
+      document.getElementById('tab-visitor').classList.toggle('flex', t === 'visitor');
+    }
+    let resPaid = false;
+    function confirmResPay() {
+      if (resPaid) return;
+      resPaid = true;
+      const btn = document.getElementById('rp-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đã thanh toán (#RES-202612-302)'; btn.className = 'min-h-[48px] rounded-md bg-success text-on-success font-label text-label-md'; }
+      document.getElementById('rp-receipt')?.classList.remove('hidden');
+      const badge = document.getElementById('res-fee-badge');
+      if (badge) { badge.textContent = 'Đã đóng phí T12'; badge.className = 'px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm font-label'; }
+      const amt = document.getElementById('res-fee-amt');
+      if (amt) { amt.textContent = '0 ₫'; amt.className = 'font-mono text-mono-md text-success tabular-nums'; }
+      const openBtn = document.getElementById('res-pay-open-btn');
+      if (openBtn) { openBtn.textContent = 'Đã thanh toán • Xem biên lai (#RES-202612-302)'; openBtn.className = 'w-full min-h-[48px] rounded-xl bg-success-bg text-on-success-bg font-label text-label-md'; }
+    }
+  </script>
+
+
+</body></html>

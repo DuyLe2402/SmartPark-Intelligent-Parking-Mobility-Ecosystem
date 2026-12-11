@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U23 / MOBILE / FAMILY-SHARING — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+      <a href="../go-u30-profile/GoMobileProfile.html" aria-label="Quay lại Cá nhân" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+      </a>
+      <div>
+        <h1 class="font-title text-card-title text-on-primary-navy">Nhóm Gia đình &amp; Chia sẻ xe (U23)</h1>
+        <p class="text-label-sm text-on-primary-navy/80">Quản lý thành viên • Quyền dùng xe • Quỹ chung</p>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <!-- Consented Shared Fund Card -->
+      <section class="bg-primary-navy text-on-primary-navy rounded-2xl p-sp-5 flex flex-col gap-sp-2">
+        <div class="flex items-center justify-between">
+          <span class="text-label-sm text-on-primary-navy/80">Hạn mức Quỹ gia đình (Đã đồng ý)</span>
+          <span class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm font-label">Đang bật</span>
+        </div>
+        <div class="font-mono text-page-title text-on-primary-navy tabular-nums">150.000 ₫ / tháng</div>
+        <p class="text-body-sm text-on-primary-navy/80">Chỉ trích từ Ví chính của chủ nhóm cho các lượt gửi xe thuộc xe gia đình.</p>
+      </section>
+
+      <!-- Family Members -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-card-title text-text-main">Thành viên gia đình (2)</h2>
+          <button type="button" onclick="document.getElementById(&#39;invite-dialog&#39;).showModal()" class="text-label-md text-action-blue font-semibold">+ Mời thành viên</button>
+        </div>
+
+        <article class="p-sp-3 rounded-lg bg-surface-bg border border-border-default flex items-center justify-between gap-sp-2">
+          <div>
+            <div class="font-label text-label-md text-text-main">Nguyễn Minh An (Chủ nhóm)</div>
+            <div class="text-body-sm text-text-secondary">SP-849201 • Toàn quyền</div>
+          </div>
+          <span class="px-sp-2 py-sp-1 rounded-sm bg-action-tint text-on-action-tint text-label-sm">Quản trị</span>
+        </article>
+
+        <article class="p-sp-3 rounded-lg bg-surface-bg border border-border-default flex items-center justify-between gap-sp-2">
+          <div>
+            <div class="font-label text-label-md text-text-main">Trần Thị Bình (Vợ/Chồng)</div>
+            <div class="text-body-sm text-text-secondary">SP-901234 • Xe 30H-456.78</div>
+          </div>
+          <button type="button" onclick="this.textContent=&#39;Đã thu hồi&#39;; this.className=&#39;px-sp-2 py-sp-1 rounded-sm bg-error-bg text-on-error-bg text-label-sm&#39;;" class="px-sp-2 py-sp-1 rounded-sm border border-border-strong text-error text-label-sm">Thu hồi</button>
+        </article>
+      </section>
+
+      <!-- Shared Vehicles -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <h2 class="font-title text-card-title text-text-main">Xe đang chia sẻ</h2>
+        <div class="p-sp-3 rounded-lg bg-surface-bg flex items-center justify-between">
+          <div>
+            <div class="font-mono text-mono-md text-text-main">30H-456.78</div>
+            <div class="text-body-sm text-text-secondary">Ô tô con • Dùng SmartPass chung</div>
+          </div>
+          <span class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm">Đang chia sẻ</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Invite Member Dialog -->
+    <dialog id="invite-dialog" role="dialog" aria-modal="true" aria-labelledby="inv-title" class="rounded-2xl border border-border-default bg-surface p-0 w-[calc(100%-32px)] max-w-[398px] shadow-xl backdrop:bg-primary-navy/50">
+      <div class="p-sp-4 border-b border-border-default flex items-center justify-between">
+        <h2 id="inv-title" class="font-title text-card-title text-text-main">Mời thành viên gia đình</h2>
+        <button type="button" onclick="document.getElementById(&#39;invite-dialog&#39;).close()" aria-label="Đóng" class="w-10 h-10 rounded-md hover:bg-surface-bg flex items-center justify-center"><i data-lucide="x" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i></button>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;inv-msg&#39;).classList.remove(&#39;hidden&#39;);" class="p-sp-4 flex flex-col gap-sp-3">
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-sm">SmartID hoặc Số điện thoại người thân</span>
+          <input type="text" required placeholder="SP-778899" class="min-h-[44px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md">
+        </label>
+        <label class="flex items-center gap-sp-2 text-body-sm">
+          <input type="checkbox" checked required class="w-5 h-5 rounded text-action-blue">
+          <span>Tôi đồng ý cho phép sử dụng hạn mức Quỹ gia đình</span>
+        </label>
+        <div id="inv-msg" class="hidden p-sp-3 rounded-md bg-success-bg text-on-success-bg text-body-sm">Đã gửi lời mời tham gia nhóm gia đình!</div>
+        <button type="submit" class="min-h-[48px] rounded-md bg-action-blue text-on-action-blue font-label text-label-md">Gửi lời mời</button>
+      </form>
+    </dialog>
+
+    <nav aria-label="Điều hướng SmartPark Go" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="../go-u00-home/GoMobileHome.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Trang chủ</span></a>
+      <a href="../go-u05-discover/GoMobileDiscover.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Tìm bãi</span></a>
+      <a href="../go-u29-smartpass/GoMobileSmartPass.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-primary-navy"><span class="w-9 h-9 rounded-full bg-brand-yellow flex items-center justify-center"><i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i></span><span class="text-label-sm font-semibold">SmartPass</span></a>
+      <a href="../go-u17-wallet/GoMobileWallet.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Ví</span></a>
+      <a href="../go-u30-profile/GoMobileProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue"><i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm font-semibold">Cá nhân</span></a>
+    </nav>
+  </div>
+
+
+</body></html>

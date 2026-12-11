@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNER / A07 / MOBILE / TEMP-TICKET — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center justify-between gap-sp-3">
+      <a href="../partner-a06-entry/PartnerMobileEntry.html" aria-label="Quay lại Xe vào" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center">
+        <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+      <div class="text-center">
+        <h1 class="font-title text-card-title text-on-primary-navy">Vé tạm &amp; Khách vãng lai (A07)</h1>
+        <p class="text-label-sm text-on-primary-navy/80">Không cần tài khoản SmartPark</p>
+      </div>
+      <a href="../partner-a04-mobile-lookup/PartnerMobileLookup.html" aria-label="Tra cứu xe" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center">
+        <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <section class="bg-yellow-tint rounded-xl border border-border-default p-sp-4 flex items-start gap-sp-3">
+        <i data-lucide="ticket" class="w-5 h-5 text-on-yellow-tint shrink-0 mt-0.5" aria-hidden="true"></i>
+        <p class="text-body-sm text-on-yellow-tint">Dành riêng cho khách vãng lai chưa có ứng dụng SmartPark Go hoặc cần cấp vé giấy / thẻ từ tạm thời (A07).</p>
+      </section>
+
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;temp-ok&#39;).classList.remove(&#39;hidden&#39;);" class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-4">
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-md text-text-main">Biển số xe vào</span>
+          <input type="text" required value="29-D2 889.10" placeholder="VD: 29-B1 123.45" class="min-h-[52px] px-sp-4 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-lg text-text-main">
+        </label>
+
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-md text-text-main">Loại phương tiện</span>
+          <select class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong text-body-md">
+            <option>Xe máy (5.000 ₫/lượt)</option>
+            <option>Ô tô con (25.000 ₫/giờ)</option>
+            <option>Xe đạp / Xe điện</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-md text-text-main">Mã vé tạm / Thẻ giấy</span>
+          <input type="text" required value="VG-043" class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md">
+        </label>
+
+        <div class="flex items-center justify-between p-sp-3 rounded-md bg-surface-bg border border-border-default">
+          <span class="text-body-sm text-on-surface-subtle">Ảnh chụp xe lúc vào (A16 - tùy chọn)</span>
+          <button type="button" onclick="document.getElementById(&#39;cam-tag&#39;).textContent=&#39;Đã chụp 1 ảnh&#39;" class="min-h-[40px] px-sp-3 rounded-md border border-border-strong bg-surface text-label-sm font-label flex items-center gap-sp-1">
+            <i data-lucide="camera" class="w-4 h-4 text-action-blue" aria-hidden="true"></i>
+            <span id="cam-tag">Chụp ảnh</span>
+          </button>
+        </div>
+
+        <button type="submit" class="w-full min-h-[60px] rounded-xl bg-brand-yellow text-on-brand-yellow font-title text-section-title shadow-sm">CẤP VÉ TẠM &amp; XÁC NHẬN VÀO</button>
+
+        <div id="temp-ok" class="hidden p-sp-4 rounded-xl bg-success-bg text-on-success-bg flex flex-col gap-sp-2">
+          <div class="font-title text-card-title">Đã cấp vé tạm VG-043 thành công</div>
+          <div class="text-body-sm">Biển số 29-D2 889.10 • Giờ vào 10:50 • Sức chứa còn 23/120 chỗ.</div>
+          <a href="../partner-a04-mobile-lookup/PartnerMobileLookup.html" class="text-label-md font-label underline text-on-success-bg">Xem trong danh sách xe đang gửi (A04)</a>
+        </div>
+      </form>
+    </main>
+
+    <nav aria-label="Điều hướng Partner Mobile" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="../partner-a43-mobile-home/PartnerMobileHome.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Trang chủ</span></a>
+      <a href="../partner-a43-mobile-ops/PartnerMobileOps.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue"><i data-lucide="scan-line" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm font-semibold">Vận hành</span></a>
+      <a href="../partner-a43-mobile-customers/PartnerMobileCustomers.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Khách hàng</span></a>
+      <a href="../partner-a43-mobile-finance/PartnerMobileFinance.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Tài chính</span></a>
+      <a href="../partner-a43-mobile-more/PartnerMobileMore.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Thêm</span></a>
+    </nav>
+  </div>
+  <script>
+    (function applyGuardContinuity() {
+      const isGuard = new URLSearchParams(location.search).get('role') === 'guard' || sessionStorage.getItem('sp_partner_role') === 'guard';
+      if (!isGuard) return;
+      try { sessionStorage.setItem('sp_partner_role', 'guard'); } catch(e) {}
+      document.querySelectorAll('a[href*="PartnerMobileEntry.html"], a[href*="PartnerMobileLookup.html"]').forEach(a => {
+        if (!a.href.includes('role=guard')) a.href += '?role=guard';
+      });
+      const nav = document.querySelector('nav[aria-label="Điều hướng Partner Mobile"]');
+      if (nav) {
+        nav.setAttribute('aria-label', 'Điều hướng Bảo vệ (GUARD)');
+        nav.innerHTML = `
+          <a href="../partner-a27-mobile-guard/PartnerMobileGuardHome.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Trang chủ</span></a>
+          <a href="../partner-a06-entry/PartnerMobileEntry.html?role=guard" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue"><i data-lucide="arrow-down-circle" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm font-semibold">Xe vào</span></a>
+          <a href="../partner-a07-exit/PartnerMobileExit.html?role=guard" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="arrow-up-circle" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Xe ra</span></a>
+          <a href="../partner-a04-mobile-lookup/PartnerMobileLookup.html?role=guard" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Tra cứu</span></a>
+          <a href="../partner-a18-mobile-shifts/PartnerMobileShifts.html?role=guard" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Ca trực</span></a>
+        `;
+        if (window.lucide) lucide.createIcons();
+      }
+    })();
+  </script>
+
+
+</body></html>

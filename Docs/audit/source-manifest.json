@@ -1,0 +1,56 @@
+{
+  "generated_at_utc": "2026-12-11T00:56:17.648Z",
+  "branch": "review/design-acceptance-v4.2",
+  "stitch_project_id": "17636248692935966533",
+  "stitch_project_title": "SmartPark V4.2 Design System",
+  "stitch_project_type": "DESIGN_V2",
+  "stitch_design_system_asset": "assets/canvas_node_node_4209542417318144110",
+  "stitch_design_system_name": "SmartPark Sunny Mobility — Design System",
+  "documents": [
+    {
+      "path": "SmartPark_SRS_V4.2_Hop_nhat.docx",
+      "bytes": 3042962,
+      "sha256": "5201a2ecde6df1c9a63d9aab7996e172b9610a2896c4595b19857634d263f839",
+      "extracted_counts": {
+        "views": 144,
+        "fr": 181,
+        "uc": 132,
+        "pending_decisions": 21,
+        "embedded_media_diagrams": 26,
+        "tables": 264
+      }
+    },
+    {
+      "path": "SmartPark_Ke_hoach_V4.1_Giu_form_cu.xlsx",
+      "bytes": 137992,
+      "sha256": "1d5f427f8f353c6e073268bc613b4b7ea1af515b24dfa71a919238abebd4cc30",
+      "role": "sequencing_only_not_business_rules"
+    }
+  ],
+  "stitch_baseline": {
+    "canvas_screen_instances": 161,
+    "design_system_canvas_nodes": 1,
+    "actual_screens": 160,
+    "product_screens": 145,
+    "design_system_boards": 14,
+    "qa_simulator_screens": 1,
+    "html_exported": 160,
+    "screenshots_in_stitch": 0,
+    "srs_views_covered_by_title": 136,
+    "srs_views_covered_by_title_or_html": 143,
+    "srs_views_missing_from_title": [
+      "S05",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S15",
+      "S22",
+      "S23"
+    ],
+    "srs_views_missing_completely": [
+      "S15"
+    ],
+    "design_md_sha256": "67cc71181543e16f288416884e968405e66426af04ad15135d7d36dc5e00ebb2"
+  }
+}

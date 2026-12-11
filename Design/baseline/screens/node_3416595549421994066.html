@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U39 / MOBILE / CONNECTIVITY — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-sp-6">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+      <a href="../go-u00-home/GoMobileHome.html" aria-label="Quay lại Trang chủ" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0"><i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i></a>
+      <div>
+        <h1 class="font-title text-card-title text-on-primary-navy">Trạng thái kết nối &amp; Lỗi (U39)</h1>
+        <p class="text-label-sm text-on-primary-navy/80">Xử lý sự cố mạng &amp; Giao dịch chờ</p>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <div class="flex flex-wrap gap-sp-2" role="group" aria-label="Chọn trạng thái kết nối U39">
+        <button type="button" onclick="setErr(&#39;offline&#39;, this)" class="er-btn px-sp-3 py-sp-1 rounded-full bg-primary-navy text-on-primary-navy text-label-sm">Mất mạng</button>
+        <button type="button" onclick="setErr(&#39;interrupted&#39;, this)" class="er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm">Gián đoạn</button>
+        <button type="button" onclick="setErr(&#39;reconnecting&#39;, this)" class="er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm">Đang kết nối lại</button>
+        <button type="button" onclick="setErr(&#39;server&#39;, this)" class="er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm">Máy chủ bận</button>
+        <button type="button" onclick="setErr(&#39;maintenance&#39;, this)" class="er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm">Bảo trì</button>
+        <button type="button" onclick="setErr(&#39;expired&#39;, this)" class="er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm">Hết phiên</button>
+        <button type="button" onclick="setErr(&#39;pending&#39;, this)" class="er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm">Giao dịch chờ</button>
+      </div>
+
+      <section id="err-card" class="bg-surface rounded-2xl border border-border-default p-sp-5 flex flex-col items-center text-center gap-sp-3">
+        <div class="w-14 h-14 rounded-full bg-warning-bg text-warning-text flex items-center justify-center"><i data-lucide="wifi-off" class="w-7 h-7" aria-hidden="true"></i></div>
+        <h2 id="err-title" class="font-title text-section-title text-text-main">Không có kết nối Internet</h2>
+        <p id="err-desc" class="text-body-md text-text-secondary">Bạn đang ở khu vực hầm xe yếu sóng. Bạn vẫn có thể dùng Phiếu ra dự phòng ngoại tuyến (U16) để qua cổng.</p>
+        <div class="w-full flex flex-col gap-sp-2 pt-sp-2">
+          <a id="err-primary" href="../go-u16-offline-voucher/GoMobileOfflineVoucher.html" class="w-full min-h-[52px] rounded-xl bg-brand-yellow text-on-brand-yellow font-label text-label-lg flex items-center justify-center">Mở Phiếu ra dự phòng (U16)</a>
+          <button type="button" onclick="setErr(&#39;reconnecting&#39;, document.querySelectorAll(&#39;.er-btn&#39;)[2])" class="w-full min-h-[48px] rounded-xl bg-action-blue text-on-action-blue font-label text-label-md">Thử kết nối lại an toàn</button>
+          <a href="../go-u25-security/GoMobileSecurity.html" class="w-full min-h-[48px] rounded-xl border border-border-strong text-text-main font-label text-label-md flex items-center justify-center">Liên hệ hỗ trợ (U14)</a>
+        </div>
+      </section>
+
+      <div class="p-sp-4 rounded-xl bg-primary-tint text-on-primary-tint text-body-sm">
+        <strong>Lưu ý an toàn giao dịch:</strong> Nếu đang thanh toán mà mất mạng, không bấm thanh toán lại nhiều lần. Hãy kiểm tra trạng thái giao dịch tại mục Lịch sử giao dịch (U11 / U31).
+      </div>
+    </main>
+  </div>
+  <script>
+    const errMap = {
+      offline: ['Không có kết nối Internet', 'Bạn đang ở khu vực hầm xe yếu sóng. Dùng Phiếu ra dự phòng ngoại tuyến (U16) để qua cổng.', 'Mở Phiếu ra dự phòng (U16)', '../go-u16-offline-voucher/GoMobileOfflineVoucher.html'],
+      interrupted: ['Kết nối bị gián đoạn', 'Đường truyền không ổn định khi tải dữ liệu bãi xe. Dữ liệu ví của bạn vẫn an toàn.', 'Kiểm tra giao dịch (U31)', '../go-u11-transactions/GoMobileTransactions.html'],
+      reconnecting: ['Đang kết nối lại máy chủ...', 'Hệ thống đang tự động đồng bộ lại trạng thái phiên gửi xe #SES-901.', 'Về Trang chủ (U00)', '../go-u00-home/GoMobileHome.html'],
+      server: ['Hệ thống tạm thời gián đoạn', 'Máy chủ xử lý đang quá tải. Vui lòng thử lại sau ít phút.', 'Về Trang chủ (U00)', '../go-u00-home/GoMobileHome.html'],
+      maintenance: ['Hệ thống đang bảo trì định kỳ', 'Dịch vụ trực tuyến đang nâng cấp. Lịch sử gửi xe và vé tháng vẫn được bảo lưu.', 'Mở Phiếu ra dự phòng (U16)', '../go-u16-offline-voucher/GoMobileOfflineVoucher.html'],
+      expired: ['Phiên đăng nhập đã hết hạn', 'Vui lòng đăng nhập lại để tiếp tục sử dụng Ví và SmartPass.', 'Đăng nhập lại (U02)', '../go-u01-auth/GoMobileAuth.html'],
+      pending: ['Giao dịch chưa xác định kết quả', 'Giao dịch TXN-774099 đang chờ xác nhận từ cổng thanh toán. Không thực hiện thanh toán trùng.', 'Tra soát giao dịch (U31)', '../go-u11-transactions/GoMobileTransactions.html']
+    };
+    function setErr(key, btn) {
+      document.querySelectorAll('.er-btn').forEach(b => b.className = 'er-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-label-sm');
+      if (btn) btn.className = 'er-btn px-sp-3 py-sp-1 rounded-full bg-primary-navy text-on-primary-navy text-label-sm font-label';
+      const [t, d, cta, href] = errMap[key];
+      document.getElementById('err-title').textContent = t;
+      document.getElementById('err-desc').textContent = d;
+      const p = document.getElementById('err-primary');
+      p.textContent = cta;
+      p.href = href;
+    }
+  </script>
+
+
+</body></html>

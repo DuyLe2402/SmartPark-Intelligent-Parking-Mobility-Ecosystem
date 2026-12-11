@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U28 / MOBILE / RESERVATION DETAIL &amp; CANCELLATION — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-sp-8">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center justify-between gap-sp-3">
+      <div class="flex items-center gap-sp-3">
+        <a href="../go-u18-booking/GoMobileBooking.html" aria-label="Quay lại Đặt chỗ" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-title text-card-title text-on-primary-navy" data-design-text-token="card-title">Chi tiết đặt chỗ (U28)</h1>
+          <p class="font-mono text-label-sm text-on-primary-navy/80" data-design-text-token="label-sm">#RSV-412 • Đã giữ chỗ</p>
+        </div>
+      </div>
+      <span id="rsv-badge" class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg font-label text-label-sm">Đã xác nhận</span>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <div id="rsv-banner" class="hidden p-sp-4 rounded-xl text-body-sm"></div>
+
+      <!-- Reservation Summary -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <div>
+          <h2 class="font-title text-section-title text-text-main">SmartPark Cầu Giấy</h2>
+          <p class="text-body-sm text-on-surface-subtle">168 Cầu Giấy, Hà Nội • Bãi thương mại</p>
+        </div>
+        <div class="pt-sp-2 border-t border-border-default flex flex-col gap-sp-2 text-body-sm">
+          <div class="flex justify-between">
+            <span class="text-on-surface-subtle">Biển số đăng ký</span>
+            <span class="font-mono font-bold text-text-main">29-B1 123.45</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-subtle">Khung giờ dự kiến</span>
+            <span class="font-mono text-text-main tabular-nums">10/12/2026 • 14:00 – 18:00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-subtle">Tiền cọc giữ chỗ đã tạm giữ</span>
+            <span class="font-mono font-bold text-action-blue tabular-nums">15.000 ₫</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hold Expiry & Approved Refund Policy (U18/U27/U28) -->
+      <section class="p-sp-4 rounded-xl bg-action-tint text-on-action-tint flex items-start gap-sp-3">
+        <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+        <div class="text-body-sm flex flex-col gap-sp-1">
+          <div class="font-label text-label-md">Quy định giữ suất &amp; Chính sách hủy đặt chỗ</div>
+          <p><strong>Thời hạn giữ suất (30 phút):</strong> Suất đặt chỗ tự động hết hạn nếu không check-in sau 30 phút kể từ giờ dự kiến (trả lại suất sức chứa cho bãi).</p>
+          <p><strong>Chính sách hoàn tiền được duyệt:</strong> Đơn #RSV-412 hiện <strong>đủ điều kiện hoàn</strong> theo chính sách bãi đã cấu hình (dự kiến hoàn <strong class="font-mono">15.000 ₫</strong> về Ví chính sau khi hệ thống xác nhận hủy — trạng thái <code>PENDING_REFUND</code>).</p>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-sp-3">
+        <a href="../go-u05-smartpass-entry/GoMobileSmartPassEntry.html" class="w-full min-h-[52px] rounded-xl bg-brand-yellow text-on-brand-yellow font-label text-label-lg flex items-center justify-center gap-sp-2 shadow-sm">
+          <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+          <span>Mở SmartPass để check-in</span>
+        </a>
+        <button id="cancel-rsv-btn" type="button" onclick="openCancelBox()" class="w-full min-h-[48px] rounded-xl border border-error text-error bg-surface font-label text-label-md flex items-center justify-center">
+          Hủy đặt chỗ #RSV-412
+        </button>
+      </div>
+
+      <!-- Inline Cancel Confirmation -->
+      <section id="cancel-confirm-box" class="hidden bg-surface rounded-xl border-2 border-error p-sp-4 flex flex-col gap-sp-3">
+        <h3 class="font-title text-card-title text-error">Xác nhận hủy đặt chỗ #RSV-412?</h3>
+        <p class="text-body-sm text-on-surface-subtle">Yêu cầu hủy sẽ được gửi lên hệ thống để Backend xử lý hoàn trả suất sức chứa đúng 1 lần trong giao dịch máy chủ (tránh hoàn trùng khi bấm lại). Khoản tiền đủ điều kiện hoàn (<strong class="font-mono text-text-main">15.000 ₫</strong>) sẽ chuyển sang trạng thái chờ hoàn về Ví chính SP-849201.</p>
+        <div class="grid grid-cols-2 gap-sp-2">
+          <button type="button" onclick="closeCancelBox()" class="min-h-[48px] rounded-lg border border-border-strong font-label text-label-sm">Giữ lại</button>
+          <button type="button" onclick="confirmCancel()" class="min-h-[48px] rounded-lg bg-error text-on-error font-label text-label-sm">Xác nhận hủy</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    let isCancelled = false;
+    function openCancelBox() {
+      if (isCancelled) return;
+      document.getElementById('cancel-confirm-box').classList.remove('hidden');
+    }
+    function closeCancelBox() {
+      document.getElementById('cancel-confirm-box').classList.add('hidden');
+    }
+    function confirmCancel() {
+      if (isCancelled) return;
+      isCancelled = true;
+      closeCancelBox();
+      const b = document.getElementById('rsv-banner');
+      b.classList.remove('hidden');
+      b.className = 'p-sp-4 rounded-xl bg-warning-bg text-on-warning-bg text-body-sm';
+      b.innerHTML = '<strong>Đã gửi yêu cầu hủy đặt chỗ #RSV-412.</strong> Máy chủ Backend xử lý trả lại suất sức chứa đúng 1 lần; khoản hoàn <strong>15.000 ₫</strong> đang ở trạng thái <strong>PENDING_REFUND</strong>.';
+      const badge = document.getElementById('rsv-badge');
+      badge.textContent = 'Đã hủy • Chờ hoàn';
+      badge.className = 'px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg font-label text-label-sm';
+      const btn = document.getElementById('cancel-rsv-btn');
+      btn.disabled = true;
+      btn.className = 'w-full min-h-[48px] rounded-xl border border-border-default text-text-secondary bg-surface-subtle font-label text-label-md flex items-center justify-center cursor-not-allowed';
+      btn.textContent = 'Đã hủy đặt chỗ #RSV-412';
+    }
+  </script>
+
+
+</body></html>

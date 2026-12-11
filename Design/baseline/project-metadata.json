@@ -1,0 +1,1628 @@
+{
+  "name": "projects/17636248692935966533",
+  "title": "SmartPark V4.2 Design System",
+  "visibility": "PUBLIC",
+  "createTime": "2026-12-10T18:45:28.251559Z",
+  "updateTime": "2026-12-10T23:36:42.922256Z",
+  "projectType": "DESIGN_V2",
+  "thumbnailScreenshot": {
+    "name": "projects/17636248692935966533/files/468792960439491840",
+    "downloadUrl": "[REDACTED_SIGNED_URL]"
+  },
+  "origin": "WEB",
+  "designTheme": {},
+  "screenInstances": [
+    {
+      "id": "node_4209542417318144110",
+      "width": 960,
+      "height": 1440,
+      "label": "SmartPark Sunny Mobility — Design System",
+      "sourceAsset": "assets/canvas_node_node_4209542417318144110",
+      "type": "DESIGN_SYSTEM_INSTANCE"
+    },
+    {
+      "id": "node_1437820164804706316",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1437820164804706316",
+      "x": 1060,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S02 / DESKTOP / DEFAULT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2037338623909492695",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2037338623909492695",
+      "x": 2440,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A01 / DESKTOP / DEFAULT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1993024854006893902",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1993024854006893902",
+      "x": 3820,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A43 / MOBILE / OWNER",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_11855133237828773989",
+      "sourceScreen": "projects/17636248692935966533/screens/node_11855133237828773989",
+      "x": 4310,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A06 / MOBILE / VEHICLE-ENTRY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4411588282608944603",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4411588282608944603",
+      "x": 1060,
+      "y": 1224,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A05-A06 / MOBILE / VEHICLE-EXIT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_287626579754530567",
+      "sourceScreen": "projects/17636248692935966533/screens/node_287626579754530567",
+      "x": 1550,
+      "y": 1224,
+      "width": 390,
+      "height": 1000,
+      "label": "GO / U00 / MOBILE / DEFAULT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16666629726945737791",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16666629726945737791",
+      "x": 2040,
+      "y": 1224,
+      "width": 390,
+      "height": 1084,
+      "label": "GO / U29 / MOBILE / ACTIVE-SESSION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5485157272939902710",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5485157272939902710",
+      "x": 2530,
+      "y": 1224,
+      "width": 390,
+      "height": 1022,
+      "label": "GO / U17 / MOBILE / WALLET",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6150655798197263108",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6150655798197263108",
+      "x": 3020,
+      "y": 1224,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / G02 / GATE / PUBLIC-DISPLAY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_15296988126044719137",
+      "sourceScreen": "projects/17636248692935966533/screens/node_15296988126044719137",
+      "x": 1060,
+      "y": 2576,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S01 / DESKTOP / AUTH",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14896654492229763591",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14896654492229763591",
+      "x": 2440,
+      "y": 2576,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S16-S17 / DESKTOP / WORK-CENTER",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_3578440205109709094",
+      "sourceScreen": "projects/17636248692935966533/screens/node_3578440205109709094",
+      "x": 3820,
+      "y": 2576,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S18-S20 / DESKTOP / PARTNER-360",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4199672999403102409",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4199672999403102409",
+      "x": 1060,
+      "y": 3800,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S21-S24-S50 / DESKTOP / SESSIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6737856968066337485",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6737856968066337485",
+      "x": 2440,
+      "y": 3800,
+      "width": 1280,
+      "height": 1114,
+      "label": "CONTROL / S25-S28 / DESKTOP / USERS-RBAC",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6864985248073836899",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6864985248073836899",
+      "x": 3820,
+      "y": 3800,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S30-S37 / DESKTOP / FINANCE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_3953479063846087027",
+      "sourceScreen": "projects/17636248692935966533/screens/node_3953479063846087027",
+      "x": 1060,
+      "y": 5114,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S38-S41 / DESKTOP / SUPPORT-MKT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_8067079640364546682",
+      "sourceScreen": "projects/17636248692935966533/screens/node_8067079640364546682",
+      "x": 2440,
+      "y": 5114,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S42-S48 / DESKTOP / TECH-SECURITY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4735598591713623326",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4735598591713623326",
+      "x": 3820,
+      "y": 5114,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A00 / DESKTOP / AUTH",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_325674069331212337",
+      "sourceScreen": "projects/17636248692935966533/screens/node_325674069331212337",
+      "x": 1060,
+      "y": 6338,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A02-A12 / DESKTOP / OPERATIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5514227465442112429",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5514227465442112429",
+      "x": 2440,
+      "y": 6338,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A13-A19-A44-A49 / DESKTOP / CUSTOMERS-RESIDENTIAL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1222216664450848300",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1222216664450848300",
+      "x": 3820,
+      "y": 6338,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A20-A27 / DESKTOP / FINANCE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_18188702194916381368",
+      "sourceScreen": "projects/17636248692935966533/screens/node_18188702194916381368",
+      "x": 1060,
+      "y": 7562,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A28-A35 / DESKTOP / SERVICES-STAFF",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_121362984494524655",
+      "sourceScreen": "projects/17636248692935966533/screens/node_121362984494524655",
+      "x": 2440,
+      "y": 7562,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A36-A42 / DESKTOP / SETTINGS-DEVICES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12123057034421973508",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12123057034421973508",
+      "x": 3820,
+      "y": 7562,
+      "width": 390,
+      "height": 944,
+      "label": "PARTNER / A43 / MOBILE / OPS-TAB",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_568096374730410222",
+      "sourceScreen": "projects/17636248692935966533/screens/node_568096374730410222",
+      "x": 4310,
+      "y": 7562,
+      "width": 390,
+      "height": 962,
+      "label": "PARTNER / A43 / MOBILE / CUSTOMERS-TAB",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12439737410320558094",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12439737410320558094",
+      "x": 1060,
+      "y": 8786,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A43 / MOBILE / FINANCE-TAB",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6062582853043411659",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6062582853043411659",
+      "x": 1550,
+      "y": 8786,
+      "width": 390,
+      "height": 937,
+      "label": "PARTNER / A43 / MOBILE / MORE-TAB",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_8184737798858245458",
+      "sourceScreen": "projects/17636248692935966533/screens/node_8184737798858245458",
+      "x": 2040,
+      "y": 8786,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / G01 / GATE / SIMULATOR",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12539072989588748815",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12539072989588748815",
+      "x": 3420,
+      "y": 8786,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U01-U04 / MOBILE / AUTH-ONBOARDING",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9387575186195624183",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9387575186195624183",
+      "x": 3910,
+      "y": 8786,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U05-U07 / MOBILE / DISCOVER",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4613376078170215109",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4613376078170215109",
+      "x": 4400,
+      "y": 8786,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U18-U24 / MOBILE / BOOKING-CHECKOUT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1481049108221868232",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1481049108221868232",
+      "x": 1060,
+      "y": 10010,
+      "width": 390,
+      "height": 892,
+      "label": "GO / U09-U12-U25-U28 / MOBILE / PASSES-VEHICLES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14266112301632996366",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14266112301632996366",
+      "x": 1550,
+      "y": 10010,
+      "width": 390,
+      "height": 1114,
+      "label": "GO / U30-U41 / MOBILE / PROFILE-HUB",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_13797803821174204921",
+      "sourceScreen": "projects/17636248692935966533/screens/node_13797803821174204921",
+      "x": 2940,
+      "y": 10010,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S30-S37 / DESKTOP / ACCOUNTANT-SESSION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_3379361739522196778",
+      "sourceScreen": "projects/17636248692935966533/screens/node_3379361739522196778",
+      "x": 1060,
+      "y": 11324,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S38-S41 / DESKTOP / SUPPORT-SESSION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_15198865406317517445",
+      "sourceScreen": "projects/17636248692935966533/screens/node_15198865406317517445",
+      "x": 3340,
+      "y": 11324,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S03-S04-S49 / DESKTOP / CONTRACTS-LOTS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_443711739579260112",
+      "sourceScreen": "projects/17636248692935966533/screens/node_443711739579260112",
+      "x": 1060,
+      "y": 12548,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S06-S09 / DESKTOP / PREPAID-GIFTCODES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_11174303398824347796",
+      "sourceScreen": "projects/17636248692935966533/screens/node_11174303398824347796",
+      "x": 2440,
+      "y": 12548,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S33-S36-S37 / DESKTOP / REFUNDS-PAYOUTS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6554342583387414792",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6554342583387414792",
+      "x": 3820,
+      "y": 12548,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S26-S28 / DESKTOP / VEHICLES-RBAC",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_18219223277250708008",
+      "sourceScreen": "projects/17636248692935966533/screens/node_18219223277250708008",
+      "x": 1060,
+      "y": 13772,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S39-S41 / DESKTOP / TICKETS-LOYALTY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1798420235471105976",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1798420235471105976",
+      "x": 2440,
+      "y": 13772,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S42-S48 / DESKTOP / API-DEVICES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_15874775275860231426",
+      "sourceScreen": "projects/17636248692935966533/screens/node_15874775275860231426",
+      "x": 3820,
+      "y": 13772,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A04-A10 / DESKTOP / GATE-OPERATIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_10942969688605900172",
+      "sourceScreen": "projects/17636248692935966533/screens/node_10942969688605900172",
+      "x": 1060,
+      "y": 14996,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A44-A49 / DESKTOP / RESIDENTIAL-BUILDINGS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7906659632763650371",
+      "sourceScreen": "projects/17636248692935966533/screens/node_7906659632763650371",
+      "x": 2440,
+      "y": 14996,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A13-A19 / DESKTOP / PASSES-CUSTOMERS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_713098862771685306",
+      "sourceScreen": "projects/17636248692935966533/screens/node_713098862771685306",
+      "x": 3820,
+      "y": 14996,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A20-A27 / DESKTOP / FINANCE-SETTLEMENTS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6777023043456261803",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6777023043456261803",
+      "x": 1060,
+      "y": 16220,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A28-A32 / DESKTOP / PRICING-SERVICES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_3912915889141797818",
+      "sourceScreen": "projects/17636248692935966533/screens/node_3912915889141797818",
+      "x": 2440,
+      "y": 16220,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A33-A35 / DESKTOP / STAFF-SHIFTS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7538386839451545720",
+      "sourceScreen": "projects/17636248692935966533/screens/node_7538386839451545720",
+      "x": 3820,
+      "y": 16220,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A36-A40 / DESKTOP / FACILITY-DEVICES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9013687502405354841",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9013687502405354841",
+      "x": 1060,
+      "y": 17444,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A11-A12-A41-A42 / DESKTOP / REPORTS-SUPPORT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4341543660319019353",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4341543660319019353",
+      "x": 2440,
+      "y": 17444,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A27-A43 / MOBILE / MANAGER-HOME",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_18437614202878094431",
+      "sourceScreen": "projects/17636248692935966533/screens/node_18437614202878094431",
+      "x": 2930,
+      "y": 17444,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A27-A43 / MOBILE / GUARD-HOME",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4341543660319020929",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4341543660319020929",
+      "x": 3420,
+      "y": 17444,
+      "width": 390,
+      "height": 1100,
+      "label": "PARTNER / A04-A29 / MOBILE / VEHICLE-LOOKUP",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14774917982604979049",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14774917982604979049",
+      "x": 3910,
+      "y": 17444,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A05-A06 / MOBILE / SESSION-EXCEPTIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4989851634955451107",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4989851634955451107",
+      "x": 4400,
+      "y": 17444,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A07 / MOBILE / TEMP-TICKET",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_490228884004563021",
+      "sourceScreen": "projects/17636248692935966533/screens/node_490228884004563021",
+      "x": 1060,
+      "y": 18744,
+      "width": 390,
+      "height": 886,
+      "label": "PARTNER / A44 / MOBILE / ROOMS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_13974060570578866085",
+      "sourceScreen": "projects/17636248692935966533/screens/node_13974060570578866085",
+      "x": 1550,
+      "y": 18744,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A45 / MOBILE / RESIDENTS-VEHICLES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6391489782712751987",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6391489782712751987",
+      "x": 2040,
+      "y": 18744,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A46 / MOBILE / RESIDENTIAL-FEES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_688376996027387921",
+      "sourceScreen": "projects/17636248692935966533/screens/node_688376996027387921",
+      "x": 2530,
+      "y": 18744,
+      "width": 390,
+      "height": 902,
+      "label": "PARTNER / A10-A35 / MOBILE / PASSES-RENEWAL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4575633671482224676",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4575633671482224676",
+      "x": 3020,
+      "y": 18744,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A47 / MOBILE / VISITORS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_15014701382237635845",
+      "sourceScreen": "projects/17636248692935966533/screens/node_15014701382237635845",
+      "x": 3510,
+      "y": 18744,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A48 / MOBILE / ROOM-CHANGE-MOVEOUT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_13310764026130229251",
+      "sourceScreen": "projects/17636248692935966533/screens/node_13310764026130229251",
+      "x": 4000,
+      "y": 18744,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A49 / MOBILE / FEE-REMINDERS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2532848987535438461",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2532848987535438461",
+      "x": 4490,
+      "y": 18744,
+      "width": 390,
+      "height": 916,
+      "label": "PARTNER / A26 / MOBILE / ASSISTED-TOPUP",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_559512773525294931",
+      "sourceScreen": "projects/17636248692935966533/screens/node_559512773525294931",
+      "x": 1060,
+      "y": 19860,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A18-A34 / MOBILE / SHIFTS-CASH",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9333253274647189718",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9333253274647189718",
+      "x": 1550,
+      "y": 19860,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A17-A40 / MOBILE / OFFLINE-SYNC",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_408083445799156966",
+      "sourceScreen": "projects/17636248692935966533/screens/node_408083445799156966",
+      "x": 2040,
+      "y": 19860,
+      "width": 390,
+      "height": 1121,
+      "label": "PARTNER / A13-A41 / MOBILE / OPS-UTILITIES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2623880042176547124",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2623880042176547124",
+      "x": 2530,
+      "y": 19860,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U01 / MOBILE / REGISTER",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7617780839519688302",
+      "sourceScreen": "projects/17636248692935966533/screens/node_7617780839519688302",
+      "x": 3020,
+      "y": 19860,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U03 / MOBILE / FORGOT-PASSWORD",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9150993099315958563",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9150993099315958563",
+      "x": 3510,
+      "y": 19860,
+      "width": 390,
+      "height": 934,
+      "label": "GO / U04 / MOBILE / PROFILE-SMARTID",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9542588718989635468",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9542588718989635468",
+      "x": 4000,
+      "y": 19860,
+      "width": 390,
+      "height": 1464,
+      "label": "GO / U13 / MOBILE / NOTIFICATIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14360150252471914755",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14360150252471914755",
+      "x": 4490,
+      "y": 19860,
+      "width": 390,
+      "height": 1224,
+      "label": "GO / U33 / MOBILE / UTILITIES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_3416595549421994066",
+      "sourceScreen": "projects/17636248692935966533/screens/node_3416595549421994066",
+      "x": 1060,
+      "y": 21524,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U39 / MOBILE / CONNECTIVITY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_894250011957075766",
+      "sourceScreen": "projects/17636248692935966533/screens/node_894250011957075766",
+      "x": 1550,
+      "y": 21524,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U09 / MOBILE / PARKING-HISTORY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2805287465808881934",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2805287465808881934",
+      "x": 2040,
+      "y": 21524,
+      "width": 390,
+      "height": 1042,
+      "label": "GO / U10 / MOBILE / PAYMENT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16786119984548024939",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16786119984548024939",
+      "x": 2530,
+      "y": 21524,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U15 / MOBILE / PICKUP-AUTH",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16933917271016208800",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16933917271016208800",
+      "x": 3020,
+      "y": 21524,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U16 / MOBILE / OFFLINE-VOUCHER",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_15706737315730918787",
+      "sourceScreen": "projects/17636248692935966533/screens/node_15706737315730918787",
+      "x": 3510,
+      "y": 21524,
+      "width": 390,
+      "height": 1253,
+      "label": "GO / U19 / MOBILE / TOPUP-PACKAGES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1003296288287014686",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1003296288287014686",
+      "x": 4000,
+      "y": 21524,
+      "width": 390,
+      "height": 1179,
+      "label": "GO / U11-U31-U38 / MOBILE / TRANSACTIONS-RECEIPTS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12686529828463610411",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12686529828463610411",
+      "x": 4490,
+      "y": 21524,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U30 / MOBILE / CREDIT-REPAYMENT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2805287465808882808",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2805287465808882808",
+      "x": 1060,
+      "y": 22977,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U32 / MOBILE / PUBLIC-SMARTPAY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_8894950704002109840",
+      "sourceScreen": "projects/17636248692935966533/screens/node_8894950704002109840",
+      "x": 1550,
+      "y": 22977,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U26-U28 / MOBILE / FACILITY-RESERVATIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16187231924955365400",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16187231924955365400",
+      "x": 2040,
+      "y": 22977,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U20-U21-U35 / MOBILE / PACKAGES-SERVICES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16090786899767020349",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16090786899767020349",
+      "x": 2530,
+      "y": 22977,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U23 / MOBILE / FAMILY-SHARING",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14487015905891539176",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14487015905891539176",
+      "x": 3020,
+      "y": 22977,
+      "width": 390,
+      "height": 1081,
+      "label": "GO / U40-U41 / MOBILE / RESIDENTIAL-VISITORS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7230519999773064953",
+      "sourceScreen": "projects/17636248692935966533/screens/node_7230519999773064953",
+      "x": 3510,
+      "y": 22977,
+      "width": 390,
+      "height": 1033,
+      "label": "GO / U22-U24-U36 / MOBILE / LOYALTY-REVIEWS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2389351076645822686",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2389351076645822686",
+      "x": 4000,
+      "y": 22977,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U14-U25-U34-U37 / MOBILE / SECURITY-SUPPORT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9925279249674976890",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9925279249674976890",
+      "x": 1060,
+      "y": 24258,
+      "width": 1280,
+      "height": 1265,
+      "label": "QA / DEMO-SIMULATOR / DESKTOP",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_11827560338264152657",
+      "sourceScreen": "projects/17636248692935966533/screens/node_11827560338264152657",
+      "x": 2440,
+      "y": 24258,
+      "width": 1024,
+      "height": 932,
+      "label": "DESIGN-SYSTEM / BUTTONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4220678942521284335",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4220678942521284335",
+      "x": 3564,
+      "y": 24258,
+      "width": 1024,
+      "height": 748,
+      "label": "DESIGN-SYSTEM / INPUT-FIELDS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9770195899723510458",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9770195899723510458",
+      "x": 1060,
+      "y": 25723,
+      "width": 1024,
+      "height": 985,
+      "label": "DESIGN-SYSTEM / CARDS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5312595476837813377",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5312595476837813377",
+      "x": 2184,
+      "y": 25723,
+      "width": 1024,
+      "height": 384,
+      "label": "DESIGN-SYSTEM / BADGES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_335549018848824266",
+      "sourceScreen": "projects/17636248692935966533/screens/node_335549018848824266",
+      "x": 3308,
+      "y": 25723,
+      "width": 1024,
+      "height": 478,
+      "label": "DESIGN-SYSTEM / ALERTS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_18318748281855939813",
+      "sourceScreen": "projects/17636248692935966533/screens/node_18318748281855939813",
+      "x": 1060,
+      "y": 26908,
+      "width": 1024,
+      "height": 419,
+      "label": "DESIGN-SYSTEM / TABLES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16179078092931812885",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16179078092931812885",
+      "x": 2184,
+      "y": 26908,
+      "width": 1024,
+      "height": 445,
+      "label": "DESIGN-SYSTEM / TABS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9576149733080811794",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9576149733080811794",
+      "x": 3308,
+      "y": 26908,
+      "width": 1024,
+      "height": 562,
+      "label": "DESIGN-SYSTEM / MODALS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_17255500852370401918",
+      "sourceScreen": "projects/17636248692935966533/screens/node_17255500852370401918",
+      "x": 1060,
+      "y": 27670,
+      "width": 1024,
+      "height": 479,
+      "label": "DESIGN-SYSTEM / DRAWERS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5617105648497107154",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5617105648497107154",
+      "x": 2184,
+      "y": 27670,
+      "width": 1024,
+      "height": 498,
+      "label": "DESIGN-SYSTEM / MOBILE-SHEETS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_8314674664447516587",
+      "sourceScreen": "projects/17636248692935966533/screens/node_8314674664447516587",
+      "x": 3308,
+      "y": 27670,
+      "width": 1024,
+      "height": 453,
+      "label": "DESIGN-SYSTEM / SIDEBARS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2754396427200120856",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2754396427200120856",
+      "x": 1060,
+      "y": 28368,
+      "width": 1024,
+      "height": 342,
+      "label": "DESIGN-SYSTEM / TOPBARS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4030901476711874026",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4030901476711874026",
+      "x": 2184,
+      "y": 28368,
+      "width": 1024,
+      "height": 342,
+      "label": "DESIGN-SYSTEM / BOTTOM-NAVS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4102333400270401888",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4102333400270401888",
+      "x": 3308,
+      "y": 28368,
+      "width": 1024,
+      "height": 474,
+      "label": "DESIGN-SYSTEM / CONFIRMATIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14611621120572892609",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14611621120572892609",
+      "x": 1960,
+      "y": 29042,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S04 / DESKTOP / CUSTOMER-DIRECTORY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12401228145323002958",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12401228145323002958",
+      "x": 3340,
+      "y": 29042,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S04 / DESKTOP / OWNER-DIRECTORY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7337618562189412300",
+      "sourceScreen": "projects/17636248692935966533/screens/node_7337618562189412300",
+      "x": 1060,
+      "y": 30266,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S04 / DESKTOP / ACCOUNT-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12814880513350832373",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12814880513350832373",
+      "x": 2440,
+      "y": 30266,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S03 / DESKTOP / LOT-APPLICATIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4840938329470607138",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4840938329470607138",
+      "x": 3820,
+      "y": 30266,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S03 / DESKTOP / LOT-APPROVAL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5022235477781533474",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5022235477781533474",
+      "x": 1060,
+      "y": 31490,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S18 / DESKTOP / PARTNER-DIRECTORY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6177632501151404543",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6177632501151404543",
+      "x": 2440,
+      "y": 31490,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S19 / DESKTOP / CONTRACT-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_17847426503204949196",
+      "sourceScreen": "projects/17636248692935966533/screens/node_17847426503204949196",
+      "x": 3820,
+      "y": 31490,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S09 / DESKTOP / PLATFORM-PACKAGES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_17847426503204946884",
+      "sourceScreen": "projects/17636248692935966533/screens/node_17847426503204946884",
+      "x": 1060,
+      "y": 32714,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S09 / DESKTOP / COMMISSION-CONFIG",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6150162496731308386",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6150162496731308386",
+      "x": 2440,
+      "y": 32714,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S28 / DESKTOP / EMPLOYEE-DIRECTORY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4225927560751908559",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4225927560751908559",
+      "x": 3820,
+      "y": 32714,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S28 / DESKTOP / EMPLOYEE-ROLE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9925166442438470030",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9925166442438470030",
+      "x": 1060,
+      "y": 33938,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S28 / DESKTOP / PERMISSION-MATRIX",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2004397751499373030",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2004397751499373030",
+      "x": 2440,
+      "y": 33938,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S14 / DESKTOP / AUDIT-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14897706895037103341",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14897706895037103341",
+      "x": 3820,
+      "y": 33938,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S29 / DESKTOP / LOGIN-SESSIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_18410891661018894695",
+      "sourceScreen": "projects/17636248692935966533/screens/node_18410891661018894695",
+      "x": 1060,
+      "y": 35162,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S45 / DESKTOP / RISK-INVESTIGATION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2369916181306368205",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2369916181306368205",
+      "x": 2440,
+      "y": 35162,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S27 / DESKTOP / DATA-REQUEST-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7923814222049806530",
+      "sourceScreen": "projects/17636248692935966533/screens/node_7923814222049806530",
+      "x": 3820,
+      "y": 35162,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S07-S31 / DESKTOP / TRANSACTION-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_13834659554906726492",
+      "sourceScreen": "projects/17636248692935966533/screens/node_13834659554906726492",
+      "x": 1060,
+      "y": 36386,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S32 / DESKTOP / WALLET-LEDGER-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4699393448138510747",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4699393448138510747",
+      "x": 2440,
+      "y": 36386,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S48 / DESKTOP / NOTIFICATION-TEMPLATES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_8338841962331049206",
+      "sourceScreen": "projects/17636248692935966533/screens/node_8338841962331049206",
+      "x": 3820,
+      "y": 36386,
+      "width": 1280,
+      "height": 1024,
+      "label": "CONTROL / S49 / DESKTOP / PARKING-MODELS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4223319350630992402",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4223319350630992402",
+      "x": 1060,
+      "y": 37610,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A02 / DESKTOP / FACILITY-INFO",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4796161504633156130",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4796161504633156130",
+      "x": 2440,
+      "y": 37610,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A02 / DESKTOP / GATE-CONFIG",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_11600165486484766031",
+      "sourceScreen": "projects/17636248692935966533/screens/node_11600165486484766031",
+      "x": 3820,
+      "y": 37610,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A03 / DESKTOP / EMPLOYEE-DIRECTORY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14056743067802401337",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14056743067802401337",
+      "x": 1060,
+      "y": 38834,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A03 / DESKTOP / EMPLOYEE-ROLE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_17233639373891255371",
+      "sourceScreen": "projects/17636248692935966533/screens/node_17233639373891255371",
+      "x": 2440,
+      "y": 38834,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A05 / DESKTOP / SESSION-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2815571989904623096",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2815571989904623096",
+      "x": 3820,
+      "y": 38834,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A06 / DESKTOP / GATE-EXCEPTION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4796161504633157783",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4796161504633157783",
+      "x": 1060,
+      "y": 40058,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A09 / DESKTOP / FEE-PREVIEW",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2902734625732392504",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2902734625732392504",
+      "x": 2440,
+      "y": 40058,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A09 / DESKTOP / PRICING-HISTORY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5786984152464003652",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5786984152464003652",
+      "x": 3820,
+      "y": 40058,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A14-A16 / DESKTOP / VEHICLE-EVIDENCE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12108370152305364974",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12108370152305364974",
+      "x": 1060,
+      "y": 41282,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A19 / DESKTOP / BLOCKED-VEHICLES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_13851275216317356933",
+      "sourceScreen": "projects/17636248692935966533/screens/node_13851275216317356933",
+      "x": 2440,
+      "y": 41282,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A20 / DESKTOP / COMPLAINT-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_11872812366117728134",
+      "sourceScreen": "projects/17636248692935966533/screens/node_11872812366117728134",
+      "x": 3820,
+      "y": 41282,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A31 / DESKTOP / RESERVATION-CALENDAR",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_17656403143533848105",
+      "sourceScreen": "projects/17636248692935966533/screens/node_17656403143533848105",
+      "x": 1060,
+      "y": 42506,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A33 / DESKTOP / SHIFT-SCHEDULE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_185842778071025625",
+      "sourceScreen": "projects/17636248692935966533/screens/node_185842778071025625",
+      "x": 2440,
+      "y": 42506,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A34 / DESKTOP / CASH-RECONCILIATION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4856849610141149145",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4856849610141149145",
+      "x": 3820,
+      "y": 42506,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A38 / DESKTOP / PAYOUT-ACCOUNT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16320377659069884313",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16320377659069884313",
+      "x": 1060,
+      "y": 43730,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A42 / DESKTOP / SETUP-WIZARD",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1687747800759397837",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1687747800759397837",
+      "x": 2440,
+      "y": 43730,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A43 / DESKTOP / DESKTOP-LITE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6605143496200799420",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6605143496200799420",
+      "x": 3820,
+      "y": 43730,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A44 / DESKTOP / ROOM-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4522418501201299254",
+      "sourceScreen": "projects/17636248692935966533/screens/node_4522418501201299254",
+      "x": 1060,
+      "y": 44954,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A45 / DESKTOP / RESIDENT-PROFILE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_17445384411878884120",
+      "sourceScreen": "projects/17636248692935966533/screens/node_17445384411878884120",
+      "x": 2440,
+      "y": 44954,
+      "width": 1280,
+      "height": 1024,
+      "label": "PARTNER / A48 / DESKTOP / ROOM-CHANGE-CONFIRM",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_8011158810745211443",
+      "sourceScreen": "projects/17636248692935966533/screens/node_8011158810745211443",
+      "x": 3820,
+      "y": 44954,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A00 / MOBILE / LOGIN",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14192756576106491207",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14192756576106491207",
+      "x": 4310,
+      "y": 44954,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A00 / MOBILE / FACILITY-SELECT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5704602200959499601",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5704602200959499601",
+      "x": 1060,
+      "y": 46178,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A04 / MOBILE / ACTIVE-VEHICLES",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1839469372082599463",
+      "sourceScreen": "projects/17636248692935966533/screens/node_1839469372082599463",
+      "x": 1550,
+      "y": 46178,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A05 / MOBILE / SESSION-DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6682015284357970784",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6682015284357970784",
+      "x": 2040,
+      "y": 46178,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A16 / MOBILE / CAMERA-CAPTURE",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5364328856969330465",
+      "sourceScreen": "projects/17636248692935966533/screens/node_5364328856969330465",
+      "x": 2530,
+      "y": 46178,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A05-A06 / MOBILE / EXIT-RECEIPT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14008533235019611872",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14008533235019611872",
+      "x": 3020,
+      "y": 46178,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A26 / MOBILE / TOPUP-CONFIRM",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_16692252374607793204",
+      "sourceScreen": "projects/17636248692935966533/screens/node_16692252374607793204",
+      "x": 3510,
+      "y": 46178,
+      "width": 390,
+      "height": 884,
+      "label": "PARTNER / A46 / MOBILE / RESIDENTIAL-FEE-RECEIPT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_8121066789322438098",
+      "sourceScreen": "projects/17636248692935966533/screens/node_8121066789322438098",
+      "x": 4000,
+      "y": 46178,
+      "width": 390,
+      "height": 1298,
+      "label": "GO / U05 / MOBILE / SMARTPASS READY FOR ENTRY",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12000478763768075456",
+      "sourceScreen": "projects/17636248692935966533/screens/node_12000478763768075456",
+      "x": 4490,
+      "y": 46178,
+      "width": 390,
+      "height": 942,
+      "label": "GO / U06 / MOBILE / VEHICLE REGISTRATION VERIFICATION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_3578183165740388962",
+      "sourceScreen": "projects/17636248692935966533/screens/node_3578183165740388962",
+      "x": 1060,
+      "y": 47676,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U08 / MOBILE / ACTIVE SESSION DETAIL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9820538596179535897",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9820538596179535897",
+      "x": 1550,
+      "y": 47676,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U10 / MOBILE / PAYMENT CONFIRMATION & RECEIPT",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_790959659566425165",
+      "sourceScreen": "projects/17636248692935966533/screens/node_790959659566425165",
+      "x": 2040,
+      "y": 47676,
+      "width": 390,
+      "height": 1393,
+      "label": "GO / U17 / MOBILE / AUTOPAY CONFIG & AUTHORIZATION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_333533335904510203",
+      "sourceScreen": "projects/17636248692935966533/screens/node_333533335904510203",
+      "x": 2530,
+      "y": 47676,
+      "width": 390,
+      "height": 941,
+      "label": "GO / U19 / MOBILE / TOP-UP REVIEW & PAYMENT METHOD",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6597543953125676022",
+      "sourceScreen": "projects/17636248692935966533/screens/node_6597543953125676022",
+      "x": 3020,
+      "y": 47676,
+      "width": 390,
+      "height": 1079,
+      "label": "GO / U19 / MOBILE / ASSISTED TOP-UP RECIPIENT VERIFICATION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_2978311463885042051",
+      "sourceScreen": "projects/17636248692935966533/screens/node_2978311463885042051",
+      "x": 3510,
+      "y": 47676,
+      "width": 390,
+      "height": 975,
+      "label": "GO / U12 / MOBILE / MONTHLY PASS PURCHASE & RENEWAL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14601045423124459498",
+      "sourceScreen": "projects/17636248692935966533/screens/node_14601045423124459498",
+      "x": 4000,
+      "y": 47676,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U28 / MOBILE / RESERVATION DETAIL & CANCELLATION",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_9552028545086807793",
+      "sourceScreen": "projects/17636248692935966533/screens/node_9552028545086807793",
+      "x": 4490,
+      "y": 47676,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U23 / MOBILE / FAMILY MEMBER & VEHICLE PERMISSIONS",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_836093093199239198",
+      "sourceScreen": "projects/17636248692935966533/screens/node_836093093199239198",
+      "x": 1060,
+      "y": 49269,
+      "width": 390,
+      "height": 932,
+      "label": "GO / U40 / MOBILE / RESIDENTIAL ROOM ASSOCIATION & APPROVAL",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_10105774503470954399",
+      "sourceScreen": "projects/17636248692935966533/screens/node_10105774503470954399",
+      "x": 1550,
+      "y": 49269,
+      "width": 390,
+      "height": 884,
+      "label": "GO / U40-U41 / MOBILE / RESIDENTIAL PARKING & VISITOR WORKFLOW",
+      "type": "SCREEN_INSTANCE"
+    }
+  ],
+  "metadata": {
+    "userRole": "OWNER"
+  },
+  "sharingSettings": {
+    "accessType": "ANYONE",
+    "generalAccessRole": "COMMENTER"
+  },
+  "dataBoundary": "CONSUMER_3P"
+}

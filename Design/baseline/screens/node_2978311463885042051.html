@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U12 / MOBILE / MONTHLY PASS PURCHASE &amp; RENEWAL — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+      <a href="../go-u12-passes-vehicles/GoMobilePassesVehicles.html" aria-label="Quay lại Xe và Vé" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+      </a>
+      <div>
+        <h1 class="font-title text-card-title text-on-primary-navy" data-design-text-token="card-title">Mua / Gia hạn vé tháng (U12)</h1>
+        <p id="hdr-pass-sub" class="text-label-sm text-on-primary-navy/80" data-design-text-token="label-sm">SmartPark Cầu Giấy • Xe máy 29-B1 123.45</p>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <div id="pass-banner" class="hidden p-sp-4 rounded-xl text-body-sm"></div>
+
+      <!-- Facility & Vehicle -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="pass-lot-name" class="font-title text-card-title text-text-main">SmartPark Cầu Giấy</h2>
+            <p class="text-body-sm text-on-surface-subtle">Mã thẻ: <span id="pass-id-lbl" class="font-mono text-text-main">PASS-29B1</span> • Hoạt động 24/7</p>
+          </div>
+          <span id="pass-status-pill" class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg font-label text-label-sm">Còn suất vé tháng</span>
+        </div>
+        <div class="p-sp-3 rounded-lg bg-surface-bg border border-border-default flex items-center justify-between">
+          <span class="text-body-sm text-on-surface-subtle">Xe áp dụng</span>
+          <span id="pass-plate-lbl" class="font-mono text-mono-md text-primary-navy font-bold">29-B1 123.45</span>
+        </div>
+        <div class="p-sp-3 rounded-lg bg-surface-bg border border-border-default flex items-center justify-between">
+          <span class="text-body-sm text-on-surface-subtle">Hiệu lực hiện tại</span>
+          <span id="current-expiry" class="font-mono text-mono-md text-text-main tabular-nums">10/12/2026</span>
+        </div>
+      </section>
+
+      <!-- Plan Selector -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <h2 class="font-title text-card-title text-text-main">Chọn kỳ hạn gia hạn vé tháng</h2>
+        <div class="flex flex-col gap-sp-2">
+          <button type="button" onclick="selectPlan(&#39;1 tháng&#39;, 180000, &#39;10/12/2026 – 09/01/2027&#39;, &#39;09/01/2027&#39;, this)" class="plan-btn p-sp-3 rounded-xl border-2 border-action-blue bg-action-tint flex items-center justify-between text-left min-h-[64px]">
+            <div>
+              <div class="font-label text-label-md text-on-action-tint">Gói 1 tháng</div>
+              <div class="text-body-sm text-on-action-tint">Hiệu lực mới: 10/12/2026 – 09/01/2027</div>
+            </div>
+            <span class="font-mono text-mono-md font-bold text-on-action-tint tabular-nums">180.000 ₫</span>
+          </button>
+          <button type="button" onclick="selectPlan(&#39;3 tháng (Tiết kiệm 5%)&#39;, 513000, &#39;10/12/2026 – 09/03/2027&#39;, &#39;09/03/2027&#39;, this)" class="plan-btn p-sp-3 rounded-xl border border-border-default bg-surface flex items-center justify-between text-left min-h-[64px]">
+            <div>
+              <div class="font-label text-label-md text-text-main">Gói 3 tháng (Giảm 5%)</div>
+              <div class="text-body-sm text-on-surface-subtle">Hiệu lực mới: 10/12/2026 – 09/03/2027</div>
+            </div>
+            <span class="font-mono text-mono-md font-bold text-text-main tabular-nums">513.000 ₫</span>
+          </button>
+          <button type="button" onclick="selectPlan(&#39;6 tháng (Tiết kiệm 10%)&#39;, 972000, &#39;10/12/2026 – 09/06/2027&#39;, &#39;09/06/2027&#39;, this)" class="plan-btn p-sp-3 rounded-xl border border-border-default bg-surface flex items-center justify-between text-left min-h-[64px]">
+            <div>
+              <div class="font-label text-label-md text-text-main">Gói 6 tháng (Giảm 10%)</div>
+              <div class="text-body-sm text-on-surface-subtle">Hiệu lực mới: 10/12/2026 – 09/06/2027</div>
+            </div>
+            <span class="font-mono text-mono-md font-bold text-text-main tabular-nums">972.000 ₫</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Auto-Renew & Pay -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <label class="flex items-center justify-between gap-sp-3 cursor-pointer">
+          <div>
+            <div class="font-label text-label-md text-text-main">Tự động gia hạn từ Ví chính</div>
+            <div class="text-body-sm text-on-surface-subtle">Nhắc trước 3 ngày khi sắp hết hạn</div>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-action-blue">
+        </label>
+        <div class="pt-sp-2 border-t border-border-default flex items-center justify-between">
+          <span class="text-body-sm text-on-surface-subtle">Số dư Ví chính</span>
+          <span id="wallet-balance-lbl" class="font-mono font-bold text-text-main tabular-nums">345.000 ₫</span>
+        </div>
+        <button id="buy-pass-btn" type="button" onclick="openRenewalConfirmation()" class="w-full min-h-[56px] rounded-xl bg-action-blue text-on-action-blue font-title text-section-title shadow-sm">
+          Thanh toán &amp; Gia hạn (<span id="plan-price">180.000 ₫</span>)
+        </button>
+
+        <!-- Payment Confirmation Step -->
+        <div id="renew-confirm-box" class="hidden p-sp-4 rounded-xl bg-surface-bg border border-action-blue flex flex-col gap-sp-3">
+          <div class="font-title text-card-title text-primary-navy">Xác nhận thanh toán gia hạn vé tháng</div>
+          <div id="confirm-summary" class="text-body-sm text-text-main flex flex-col gap-sp-1"></div>
+          <div class="grid grid-cols-2 gap-sp-2">
+            <button type="button" onclick="document.getElementById(&#39;renew-confirm-box&#39;).classList.add(&#39;hidden&#39;)" class="min-h-[44px] rounded-lg border border-border-strong bg-surface text-text-main font-label text-label-sm">Hủy</button>
+            <button id="confirm-pay-btn" type="button" onclick="processPassRenewal()" class="min-h-[44px] rounded-lg bg-action-blue text-on-action-blue font-label text-label-sm">Xác nhận thanh toán</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Receipt Card -->
+      <section id="pass-receipt-box" class="hidden bg-surface rounded-xl border border-success p-sp-4 flex flex-col gap-sp-2 text-body-sm"></section>
+    </main>
+
+    <!-- 5-ITEM GO BOTTOM NAV -->
+    <nav aria-label="Điều hướng SmartPark Go" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="../go-u00-home/GoMobileHome.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Trang chủ</span>
+      </a>
+      <a href="../go-u05-discover/GoMobileDiscover.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Tìm bãi</span>
+      </a>
+      <a href="../go-u29-smartpass/GoMobileSmartPass.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-primary-navy">
+        <span class="w-9 h-9 rounded-full bg-brand-yellow flex items-center justify-center">
+          <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="text-label-sm font-semibold">SmartPass</span>
+      </a>
+      <a href="../go-u17-wallet/GoMobileWallet.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Ví</span>
+      </a>
+      <a href="../go-u30-profile/GoMobileProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm font-semibold">Cá nhân</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    let mainBalance = 345000;
+    let renewalSeq = 0;
+    let renewalInFlight = false;
+    let activeRenewalIntent = null;
+    const processedRenewalKeys = {};
+    const RENEWAL_CATALOG = {
+      '1 tháng': { name: '1 tháng', priceNum: 180000, months: 1 },
+      '3 tháng (Tiết kiệm 5%)': { name: '3 tháng (Tiết kiệm 5%)', priceNum: 513000, months: 3 },
+      '6 tháng (Tiết kiệm 10%)': { name: '6 tháng (Tiết kiệm 10%)', priceNum: 972000, months: 6 }
+    };
+
+    let passInfo = {
+      passId: 'PASS-29B1',
+      plate: '29-B1 123.45',
+      lot: 'SmartPark Cầu Giấy',
+      expiry: '10/12/2026'
+    };
+    let selectedPlan = {
+      name: '1 tháng',
+      priceNum: 180000,
+      months: 1,
+      range: '10/12/2026 – 10/01/2027',
+      newExpiry: '10/01/2027'
+    };
+
+    function fmtVnd(n) {
+      return n.toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function addMonthsDdMmYyyy(dateStr, months) {
+      const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(dateStr || '').trim());
+      if (!m) return dateStr;
+      const d = new Date(Number(m[3]), Number(m[2]) - 1 + months, Number(m[1]));
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return dd + '/' + mm + '/' + yyyy;
+    }
+
+    function syncSelectedPlanDates() {
+      const nextExp = addMonthsDdMmYyyy(passInfo.expiry, selectedPlan.months || 1);
+      selectedPlan.newExpiry = nextExp;
+      selectedPlan.range = passInfo.expiry + ' – ' + nextExp;
+    }
+
+    (function initFromQuery() {
+      const q = new URLSearchParams(window.location.search);
+      if (q.get('passId')) passInfo.passId = q.get('passId');
+      if (q.get('plate')) passInfo.plate = q.get('plate');
+      if (q.get('lot')) passInfo.lot = q.get('lot');
+      if (q.get('expiry')) passInfo.expiry = q.get('expiry');
+      // Lưu ý bảo mật: không lấy tham số URL `fee` làm giá thanh toán chính thức.
+      syncSelectedPlanDates();
+      document.getElementById('hdr-pass-sub').textContent = passInfo.lot + ' • ' + passInfo.plate;
+      document.getElementById('pass-lot-name').textContent = passInfo.lot;
+      document.getElementById('pass-id-lbl').textContent = passInfo.passId;
+      document.getElementById('pass-plate-lbl').textContent = passInfo.plate;
+      document.getElementById('current-expiry').textContent = passInfo.expiry;
+      document.getElementById('plan-price').textContent = fmtVnd(selectedPlan.priceNum);
+    })();
+
+    function selectPlan(name, priceNum, range, newExpiry, btn) {
+      const cat = RENEWAL_CATALOG[name];
+      const months = cat ? cat.months : 1;
+      const authPrice = cat ? cat.priceNum : priceNum;
+      selectedPlan = { name, priceNum: authPrice, months, range, newExpiry };
+      syncSelectedPlanDates();
+      activeRenewalIntent = null;
+      document.querySelectorAll('.plan-btn').forEach(b => {
+        b.className = 'plan-btn p-sp-3 rounded-xl border border-border-default bg-surface flex items-center justify-between text-left min-h-[64px]';
+      });
+      if (btn) {
+        btn.className = 'plan-btn p-sp-3 rounded-xl border-2 border-action-blue bg-action-tint flex items-center justify-between text-left min-h-[64px]';
+      }
+      document.getElementById('plan-price').textContent = fmtVnd(selectedPlan.priceNum);
+      document.getElementById('renew-confirm-box').classList.add('hidden');
+    }
+
+    function openRenewalConfirmation() {
+      const box = document.getElementById('renew-confirm-box');
+      const sum = document.getElementById('confirm-summary');
+      const intentKey = passInfo.passId + '|' + selectedPlan.name + '|' + passInfo.expiry;
+      if (!activeRenewalIntent || activeRenewalIntent.key !== intentKey) {
+        renewalSeq += 1;
+        activeRenewalIntent = {
+          ref: 'REN-' + passInfo.passId + '-' + String(renewalSeq).padStart(3, '0'),
+          key: intentKey,
+          settled: !!processedRenewalKeys[intentKey],
+          receiptId: processedRenewalKeys[intentKey] ? processedRenewalKeys[intentKey].receiptId : null
+        };
+      }
+      sum.innerHTML =
+        '<div>• Mã giao dịch dự kiến: <strong class="font-mono">' + activeRenewalIntent.ref + '</strong></div>'
+        + '<div>• Vé áp dụng: <strong>' + passInfo.passId + '</strong> (' + passInfo.plate + ')</div>'
+        + '<div>• Kỳ hạn gia hạn: <strong>' + selectedPlan.name + '</strong> (' + selectedPlan.range + ')</div>'
+        + '<div>• Phí thanh toán: <strong class="font-mono text-action-blue">' + fmtVnd(selectedPlan.priceNum) + '</strong></div>'
+        + '<div>• Hiệu lực sau gia hạn: <strong class="font-mono">' + selectedPlan.newExpiry + '</strong></div>';
+      box.classList.remove('hidden');
+    }
+
+    function processPassRenewal() {
+      if (renewalInFlight) return;
+      const b = document.getElementById('pass-banner');
+      const confirmBtn = document.getElementById('confirm-pay-btn');
+      const receipt = document.getElementById('pass-receipt-box');
+
+      const intentKey = passInfo.passId + '|' + selectedPlan.name + '|' + passInfo.expiry;
+      if (!activeRenewalIntent) {
+        renewalSeq += 1;
+        activeRenewalIntent = {
+          ref: 'REN-' + passInfo.passId + '-' + String(renewalSeq).padStart(3, '0'),
+          key: intentKey,
+          settled: !!processedRenewalKeys[intentKey],
+          receiptId: processedRenewalKeys[intentKey] ? processedRenewalKeys[intentKey].receiptId : null
+        };
+      }
+
+      if (activeRenewalIntent.settled || processedRenewalKeys[activeRenewalIntent.key]) {
+        const orig = processedRenewalKeys[activeRenewalIntent.key] || activeRenewalIntent;
+        b.className = 'p-sp-4 rounded-xl bg-action-tint text-on-action-tint text-body-sm';
+        b.innerHTML = '<strong>Chống trừ tiền trùng lặp (Idempotency Sandbox):</strong> Giao dịch gia hạn <span class="font-mono">' + orig.ref + '</span> đã được quyết toán trước đó. Không trừ tiền lại (Số dư giữ nguyên <strong class="font-mono">' + fmtVnd(mainBalance) + '</strong>).';
+        b.classList.remove('hidden');
+        return;
+      }
+
+      renewalInFlight = true;
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Đang xử lý...';
+      b.className = 'p-sp-4 rounded-xl bg-action-tint text-on-action-tint text-body-sm';
+      b.textContent = 'Đang xử lý thanh toán gia hạn vé tháng từ Ví chính (Sandbox)...';
+      b.classList.remove('hidden');
+
+      if (mainBalance < selectedPlan.priceNum) {
+        b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm flex flex-col gap-sp-2';
+        b.innerHTML = '<div><strong>Gia hạn thất bại: Số dư Ví chính không đủ.</strong> Cần ' + fmtVnd(selectedPlan.priceNum) + ', hiện có ' + fmtVnd(mainBalance) + '.</div>'
+          + '<div><a href="../go-u19-topup/GoMobileTopup.html" class="underline font-semibold">Nạp thêm tiền vào ví (U19) →</a></div>';
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Xác nhận thanh toán';
+        renewalInFlight = false;
+        return;
+      }
+
+      mainBalance -= selectedPlan.priceNum;
+      passInfo.expiry = selectedPlan.newExpiry;
+      const receiptId = '#RCP-PASS-' + String(900 + renewalSeq);
+      activeRenewalIntent.settled = true;
+      activeRenewalIntent.receiptId = receiptId;
+      processedRenewalKeys[activeRenewalIntent.key] = { ref: activeRenewalIntent.ref, receiptId: receiptId };
+
+      document.getElementById('wallet-balance-lbl').textContent = fmtVnd(mainBalance);
+      document.getElementById('current-expiry').textContent = passInfo.expiry;
+      document.getElementById('pass-status-pill').textContent = 'Đã gia hạn • Hiệu lực mới';
+      document.getElementById('renew-confirm-box').classList.add('hidden');
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Xác nhận thanh toán';
+      renewalInFlight = false;
+
+      b.className = 'p-sp-4 rounded-xl bg-success-bg text-on-success-bg text-body-sm';
+      b.innerHTML = '<strong>Gia hạn vé tháng thành công (Sandbox)!</strong> Mã GD <span class="font-mono">' + activeRenewalIntent.ref + '</span> • Vé <strong>' + passInfo.passId + '</strong> (' + passInfo.plate + ') đã cập nhật hiệu lực đến <strong>' + passInfo.expiry + '</strong>.';
+
+      receipt.classList.remove('hidden');
+      receipt.innerHTML =
+        '<div class="font-title text-card-title text-text-main">Biên lai gia hạn vé tháng ' + receiptId + '</div>'
+        + '<div class="flex justify-between"><span class="text-on-surface-subtle">Mã giao dịch</span><span class="font-mono">' + activeRenewalIntent.ref + '</span></div>'
+        + '<div class="flex justify-between"><span class="text-on-surface-subtle">Mã vé &amp; Biển số</span><span class="font-mono">' + passInfo.passId + ' • ' + passInfo.plate + '</span></div>'
+        + '<div class="flex justify-between"><span class="text-on-surface-subtle">Kỳ hạn</span><span>' + selectedPlan.name + '</span></div>'
+        + '<div class="flex justify-between"><span class="text-on-surface-subtle">Số tiền đã trừ</span><span class="font-mono font-bold text-text-main">' + fmtVnd(selectedPlan.priceNum) + '</span></div>'
+        + '<div class="flex justify-between"><span class="text-on-surface-subtle">Hiệu lực mới</span><span class="font-mono font-bold text-success">' + passInfo.expiry + '</span></div>'
+        + '<div class="flex justify-between"><span class="text-on-surface-subtle">Số dư Ví chính còn lại</span><span class="font-mono">' + fmtVnd(mainBalance) + '</span></div>'
+        + '<div class="text-[11px] text-text-secondary">Lưu ý: Gia hạn thực tế và tính giá do Backend xử lý nguyên tử.</div>'
+        + '<a href="../go-u11-transactions/GoMobileTransactions.html" class="mt-sp-1 text-action-blue font-label text-label-sm underline">Xem lịch sử giao dịch &amp; biên lai (U11/U38) →</a>';
+    }
+  </script>
+
+
+</body></html>

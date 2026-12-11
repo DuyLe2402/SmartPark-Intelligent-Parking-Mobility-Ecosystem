@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U19 / MOBILE / TOPUP — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <!-- Contextual Header -->
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+      <a href="../go-u17-wallet/GoMobileWallet.html" aria-label="Quay lại Ví" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+      </a>
+      <div>
+        <h1 class="font-title text-card-title text-on-primary-navy" data-design-text-token="card-title">Nạp tiền &amp; Mua gói (U19)</h1>
+        <p class="text-label-sm text-on-primary-navy/80" data-design-text-token="label-sm">Ví chính: <span id="hdr-balance" class="font-mono">345.000 ₫</span> • Nợ trả sau: <span id="hdr-debt" class="font-mono">40.000 ₫</span> • SP-849201</p>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <!-- Mode Tabs: Personal / Assisted / Quick Package -->
+      <div class="grid grid-cols-3 gap-sp-1 bg-surface-subtle rounded-xl p-sp-1" role="tablist" aria-label="Hình thức nạp U19">
+        <button type="button" role="tab" aria-selected="true" onclick="setTopupMode(&#39;personal&#39;, this)" class="tu-tab min-h-[44px] rounded-lg bg-surface text-primary-navy font-label text-label-sm shadow-sm">Nạp cá nhân</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setTopupMode(&#39;assisted&#39;, this)" class="tu-tab min-h-[44px] rounded-lg text-on-surface-subtle font-label text-label-sm">Nạp hộ</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setTopupMode(&#39;package&#39;, this)" class="tu-tab min-h-[44px] rounded-lg text-on-surface-subtle font-label text-label-sm">Mua gói</button>
+      </div>
+
+      <div id="tu-banner" class="hidden p-sp-4 rounded-xl text-body-sm"></div>
+
+      <!-- Panel 1: Personal Top-up -->
+      <section id="panel-personal" class="flex flex-col gap-sp-4">
+        <form onsubmit="event.preventDefault(); showTopupResult(&#39;personal&#39;);" class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-4">
+          <div class="flex flex-col gap-sp-2">
+            <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">Chọn mệnh giá nạp (napthe.vn)</span>
+            <div class="grid grid-cols-2 gap-sp-2">
+              <button type="button" onclick="pickAmt(&#39;10.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center"><span>10.000 ₫</span><span class="text-label-sm font-body text-text-secondary">+10 điểm</span></button>
+              <button type="button" onclick="pickAmt(&#39;20.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center"><span>20.000 ₫</span><span class="text-label-sm font-body text-text-secondary">+20 điểm</span></button>
+              <button type="button" onclick="pickAmt(&#39;50.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center"><span>50.000 ₫</span><span class="text-label-sm font-body text-success">+1.000 ₫ thưởng</span></button>
+              <button type="button" onclick="pickAmt(&#39;100.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-action-tint border-2 border-action-blue font-mono text-mono-md text-on-action-tint tabular-nums flex flex-col items-center justify-center"><span>100.000 ₫</span><span class="text-label-sm font-body text-action-blue font-semibold">Phổ biến • +3.000 ₫</span></button>
+              <button type="button" onclick="pickAmt(&#39;200.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center"><span>200.000 ₫</span><span class="text-label-sm font-body text-success">+8.000 ₫ thưởng</span></button>
+              <button type="button" onclick="pickAmt(&#39;500.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center"><span>500.000 ₫</span><span class="text-label-sm font-body text-success">+25.000 ₫ thưởng</span></button>
+              <button type="button" onclick="pickAmt(&#39;1.000.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center"><span>1.000.000 ₫</span><span class="text-label-sm font-body text-success">+60.000 ₫ thưởng</span></button>
+              <button type="button" onclick="pickAmt(&#39;2.000.000 ₫&#39;, this)" class="amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center"><span>2.000.000 ₫</span><span class="text-label-sm font-body text-success">+150.000 ₫ thưởng</span></button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-sp-1">
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Hoặc nhập số tiền khác (từ 10.000 ₫)</span>
+            <input id="custom-amt" type="text" placeholder="Ví dụ: 150.000" class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md text-text-main">
+          </label>
+
+          <div class="flex flex-col gap-sp-2">
+            <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">Nguồn tiền thanh toán (được bật trên S05)</span>
+            <label class="p-sp-3 rounded-lg border-2 border-action-blue bg-action-tint flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="font-label text-label-md text-on-action-tint">VietQR / VNPAY (Chuyển khoản nhanh 24/7)</div>
+                <div class="text-body-sm text-on-action-tint">Tạo đơn PENDING (hạn 15 phút) • Cộng ví ≤ 5 giây sau khi nhận webhook hợp lệ</div>
+              </div>
+              <input type="radio" name="src" value="vietqr" checked onchange="toggleCardInputs()" class="w-5 h-5 text-action-blue">
+            </label>
+            <label class="p-sp-3 rounded-lg border border-border-default flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="font-label text-label-md text-text-main">MoMo / ZaloPay / ShopeePay / Thẻ quốc tế</div>
+                <div class="text-body-sm text-text-secondary">Không lưu số thẻ hay OTP • Cộng ví ≤ 5 giây sau webhook</div>
+              </div>
+              <input type="radio" name="src" value="ewallet" onchange="toggleCardInputs()" class="w-5 h-5 text-action-blue">
+            </label>
+            <label class="p-sp-3 rounded-lg border border-border-default flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="font-label text-label-md text-text-main">Thẻ nạp SmartPark (Số Seri + Mã thẻ PIN)</div>
+                <div class="text-body-sm text-text-secondary">Dùng 1 lần • Khóa 15 phút nếu sai quá 5 lần</div>
+              </div>
+              <input type="radio" name="src" value="card" onchange="toggleCardInputs()" class="w-5 h-5 text-action-blue">
+            </label>
+          </div>
+
+          <!-- SmartPark Prepaid Card Seri + PIN Inputs -->
+          <div id="prepaid-card-box" class="hidden p-sp-3 rounded-lg bg-surface-bg border border-border-strong flex flex-col gap-sp-3">
+            <div class="font-label text-label-sm text-primary-navy">Nhập thông tin Thẻ nạp SmartPark / Giftcode</div>
+            <label class="flex flex-col gap-sp-1">
+              <span class="text-label-sm font-label text-text-main">Số Seri thẻ</span>
+              <input id="card-seri" type="text" placeholder="Ví dụ: SP2026-884120" class="min-h-[48px] px-sp-3 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main">
+            </label>
+            <label class="flex flex-col gap-sp-1">
+              <span class="text-label-sm font-label text-text-main">Mã thẻ PIN (12–16 ký tự)</span>
+              <input id="card-pin" type="password" placeholder="Nhập mã PIN trên thẻ" maxlength="16" autocomplete="off" class="min-h-[48px] px-sp-3 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main">
+            </label>
+            <p class="text-label-sm text-text-secondary">Mã thẻ lưu dạng băm an toàn. Nhập sai quá 5 lần sẽ tạm khóa tính năng nạp thẻ 15 phút.</p>
+          </div>
+
+          <div class="p-sp-3 rounded-lg bg-yellow-tint text-on-yellow-tint text-body-sm">
+            <strong>Ưu tiên trả nợ Ví trả sau (U30):</strong> Nếu ví có dư nợ trả sau, mọi khoản nạp vào sẽ <strong>tự động trừ dư nợ trả sau trước</strong>, phần còn lại mới cộng vào Ví chính (thưởng vẫn tính trên toàn bộ số tiền nạp thật).
+          </div>
+
+          <button type="submit" class="w-full min-h-[56px] rounded-xl bg-action-blue text-on-action-blue font-title text-section-title shadow-sm">
+            <span id="tu-cta">Tạo đơn nạp 100.000 ₫ (Hạn 15 phút)</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Panel 2: Assisted Top-up (Strictly NOT wallet-to-wallet transfer) -->
+      <section id="panel-assisted" class="hidden flex-col gap-sp-4">
+        <div class="p-sp-3 rounded-xl bg-primary-tint text-on-primary-tint text-body-sm">
+          <strong>Lưu ý nghiệp vụ:</strong> Nạp hộ sử dụng tiền từ ngân hàng/VietQR bên ngoài để nạp vào ví người nhận. Hệ thống <strong>không hỗ trợ chuyển tiền từ ví sang ví</strong>.
+        </div>
+        <form onsubmit="event.preventDefault(); showTopupResult(&#39;assisted&#39;);" class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <label class="flex flex-col gap-sp-1">
+            <span class="font-label text-label-sm text-text-main">SmartID hoặc Số điện thoại người nhận</span>
+            <input id="ast-id" type="text" value="SP-901234" required class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md text-text-main">
+          </label>
+          <div class="p-sp-3 rounded-lg bg-surface-bg border border-border-default flex items-center justify-between">
+            <div>
+              <div class="text-label-sm text-text-secondary">Người nhận (đã che thông tin)</div>
+              <div class="font-label text-label-md text-text-main">Trần Thị B*** • 098***4521</div>
+            </div>
+            <span class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm">Hợp lệ</span>
+          </div>
+          <label class="flex flex-col gap-sp-1">
+            <span class="font-label text-label-sm text-text-main">Số tiền nạp hộ</span>
+            <input type="text" value="100.000 ₫" required class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md text-text-main">
+          </label>
+          <button type="submit" class="w-full min-h-[56px] rounded-xl bg-action-blue text-on-action-blue font-title text-section-title">
+            Tạo đơn VietQR nạp hộ (Hạn 15 phút)
+          </button>
+        </form>
+      </section>
+
+      <!-- Panel 3: Quick Package Purchase -->
+      <section id="panel-package" class="hidden flex-col gap-sp-3">
+        <div class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <div class="flex items-start justify-between gap-sp-2">
+            <div>
+              <span class="px-sp-2 py-sp-1 rounded-sm bg-yellow-tint text-on-yellow-tint text-label-sm font-label">TIẾT KIỆM 15%</span>
+              <h2 class="font-title text-card-title text-text-main mt-sp-1">Gói 10 lượt gửi xe máy</h2>
+              <p class="text-body-sm text-text-secondary">Áp dụng tại SmartPark Cầu Giấy &amp; hệ thống liên kết</p>
+            </div>
+            <span class="font-mono text-mono-lg text-action-blue tabular-nums">45.000 ₫</span>
+          </div>
+          <button type="button" onclick="showTopupResult(&#39;package&#39;)" class="w-full min-h-[48px] rounded-lg bg-brand-yellow text-on-brand-yellow font-label text-label-md">Mua ngay bằng Ví chính</button>
+        </div>
+        <a href="../go-u20-packages/GoMobilePackages.html" class="text-center font-label text-label-md text-action-blue underline py-sp-2">Xem tất cả gói combo &amp; dịch vụ (U20) →</a>
+      </section>
+    </main>
+
+    <!-- SHELL E: 5-ITEM GO BOTTOM NAV -->
+    <nav aria-label="Điều hướng SmartPark Go" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="../go-u00-home/GoMobileHome.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Trang chủ</span>
+      </a>
+      <a href="../go-u05-discover/GoMobileDiscover.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary">
+        <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Tìm bãi</span>
+      </a>
+      <a href="../go-u29-smartpass/GoMobileSmartPass.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-primary-navy">
+        <span class="w-9 h-9 rounded-full bg-brand-yellow flex items-center justify-center">
+          <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="text-label-sm font-semibold">SmartPass</span>
+      </a>
+      <a href="../go-u17-wallet/GoMobileWallet.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue">
+        <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm font-semibold">Ví</span>
+      </a>
+      <a href="../go-u30-profile/GoMobileProfile.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Cá nhân</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    let currentAmt = '100.000 ₫';
+    let currentAmtNum = 100000;
+    let mainBalance = 345000;
+    let postpaidDebt = 40000;
+    let cardFailCount = 0;
+    let cardLocked = false;
+    let activeOrder = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtVnd(n) {
+      return n.toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function toggleCardInputs() {
+      const checked = document.querySelector('input[name="src"]:checked');
+      const box = document.getElementById('prepaid-card-box');
+      if (checked && checked.value === 'card') {
+        box.classList.remove('hidden');
+        document.getElementById('tu-cta').textContent = 'Kiểm tra & Nạp thẻ SmartPark (Sandbox)';
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('tu-cta').textContent = 'Tạo đơn nạp ' + currentAmt + ' (Hạn 15 phút)';
+      }
+    }
+
+    function setTopupMode(mode, btn) {
+      document.querySelectorAll('.tu-tab').forEach(b => {
+        b.className = 'tu-tab min-h-[44px] rounded-lg text-on-surface-subtle font-label text-label-sm';
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.className = 'tu-tab min-h-[44px] rounded-lg bg-surface text-primary-navy font-label text-label-sm shadow-sm';
+      btn.setAttribute('aria-selected', 'true');
+      ['personal', 'assisted', 'package'].forEach(p => {
+        const el = document.getElementById('panel-' + p);
+        el.classList.toggle('hidden', p !== mode);
+        el.classList.toggle('flex', p === mode);
+      });
+      document.getElementById('tu-banner').classList.add('hidden');
+    }
+
+    function pickAmt(amt, btn) {
+      currentAmt = amt;
+      currentAmtNum = Number(amt.replace(/[^\d]/g, '')) || 100000;
+      document.getElementById('custom-amt').value = '';
+      document.querySelectorAll('.amt-btn').forEach(b => b.className = 'amt-btn min-h-[52px] px-sp-2 rounded-md bg-surface border border-border-strong font-mono text-mono-md text-text-main tabular-nums flex flex-col items-center justify-center');
+      btn.className = 'amt-btn min-h-[52px] px-sp-2 rounded-md bg-action-tint border-2 border-action-blue font-mono text-mono-md text-on-action-tint tabular-nums flex flex-col items-center justify-center';
+      toggleCardInputs();
+    }
+
+    function getEffectiveAmount() {
+      const customRaw = (document.getElementById('custom-amt').value || '').replace(/[^\d]/g, '');
+      if (customRaw) {
+        const val = Number(customRaw);
+        return { num: val, label: fmtVnd(val), isCustom: true };
+      }
+      return { num: currentAmtNum, label: currentAmt, isCustom: false };
+    }
+
+    function updateWalletHeader() {
+      const hb = document.getElementById('hdr-balance');
+      const hd = document.getElementById('hdr-debt');
+      if (hb) hb.textContent = fmtVnd(mainBalance);
+      if (hd) hd.textContent = fmtVnd(postpaidDebt);
+    }
+
+    const redeemedCards = new Set(['SP2026-000001']);
+    const orderHistory = [];
+
+    function handlePrepaidCard(b) {
+      const seri = (document.getElementById('card-seri').value || '').trim();
+      const pin = (document.getElementById('card-pin').value || '').trim();
+      const safeSeri = escapeHtml(seri);
+
+      if (cardLocked) {
+        b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+        b.innerHTML = '<strong>Tính năng nạp thẻ đang tạm khóa (15 phút).</strong> Đã vượt quá 5 lần nhập sai liên tiếp trong phiên Sandbox.';
+        return;
+      }
+      if (!seri) {
+        b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+        b.innerHTML = '<strong>Số Seri thẻ trống.</strong> Vui lòng nhập Số Seri (VD: SP2026-884120).';
+        return;
+      }
+      if (!/^SP\d{4}-\d{6}$/.test(seri)) {
+        b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+        b.innerHTML = '<strong>Số Seri không hợp lệ (' + safeSeri + ').</strong> Kiểm tra định dạng cục bộ: yêu cầu dạng <code>SPYYYY-NNNNNN</code> (chưa phải xác thực máy chủ).';
+        return;
+      }
+      if (pin.length < 12 || pin.length > 16) {
+        b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+        b.innerHTML = '<strong>Độ dài mã thẻ PIN không hợp lệ (' + pin.length + ' ký tự).</strong> Bắt buộc từ <strong>12 đến 16 ký tự</strong>.';
+        return;
+      }
+      if (redeemedCards.has(seri)) {
+        b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+        b.innerHTML = '<strong>Sandbox: Thẻ ' + safeSeri + ' đã được quy đổi trước đó.</strong> Mỗi thẻ chỉ sử dụng 1 lần; số dư ví giữ nguyên (<strong class="font-mono">' + fmtVnd(mainBalance) + '</strong>).';
+        return;
+      }
+      if (seri === 'SP2026-000002') {
+        b.className = 'p-sp-4 rounded-xl bg-warning-bg text-on-warning-bg text-body-sm';
+        b.innerHTML = '<strong>Sandbox: Thẻ ' + safeSeri + ' đã hết hạn sử dụng.</strong>';
+        return;
+      }
+      if (pin !== '123456789012' && pin !== 'SPCARD20260001') {
+        cardFailCount += 1;
+        if (cardFailCount >= 5) {
+          cardLocked = true;
+          b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+          b.innerHTML = '<strong>Sandbox: Sai mã thẻ quá 5 lần.</strong> Tạm khóa nạp thẻ 15 phút.';
+        } else {
+          b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+          b.innerHTML = '<strong>Sandbox: Mã thẻ PIN không chính xác</strong> cho Seri ' + safeSeri + ' (còn ' + (5 - cardFailCount) + ' lần thử). Thử PIN Sandbox: <code>123456789012</code>.';
+        }
+        return;
+      }
+
+      cardFailCount = 0;
+      redeemedCards.add(seri);
+      const cardValue = 100000;
+      const paidDebt = Math.min(postpaidDebt, cardValue);
+      const credited = cardValue - paidDebt;
+      postpaidDebt -= paidDebt;
+      mainBalance += credited;
+      updateWalletHeader();
+      b.className = 'p-sp-4 rounded-xl bg-success-bg text-on-success-bg text-body-sm flex flex-col gap-sp-2';
+      b.innerHTML = '<div><strong>Thẻ ' + safeSeri + ' hợp lệ • Quy đổi thành công 100.000 ₫ (Sandbox)!</strong></div>'
+        + '<div>• Trừ dư nợ Ví trả sau (FIFO): <strong class="font-mono">' + fmtVnd(paidDebt) + '</strong></div>'
+        + '<div>• Cộng vào Ví chính: <strong class="font-mono">' + fmtVnd(credited) + '</strong> (Số dư mới: <strong class="font-mono">' + fmtVnd(mainBalance) + '</strong>)</div>'
+        + '<div class="text-[11px]">Lưu ý: Quy đổi thẻ thực tế phải được xác thực nguyên tử trên Backend.</div>'
+        + '<div><a href="../go-u11-transactions/GoMobileTransactions.html" class="underline font-semibold">Xem biên lai #RCP-CARD-901 (U38) →</a></div>';
+    }
+
+    const processedOrders = {};
+
+    function showTopupResult(mode) {
+      const b = document.getElementById('tu-banner');
+      b.classList.remove('hidden');
+      const checked = document.querySelector('input[name="src"]:checked');
+      if (mode === 'personal' && checked && checked.value === 'card') {
+        handlePrepaidCard(b);
+        return;
+      }
+      if (mode === 'personal') {
+        if (activeOrder && ['PENDING', 'AWAITING_PROVIDER', 'UNKNOWN'].includes(activeOrder.status)) {
+          renderOrderLifecycle(b, 'Đang có đơn <strong>' + escapeHtml(activeOrder.ref) + '</strong> ở trạng thái <strong>' + escapeHtml(activeOrder.status) + '</strong> chưa hoàn tất. Không ghi đè hoặc tạo đơn trùng; vui lòng tra cứu hoặc hoàn tất đơn hiện tại.');
+          return;
+        }
+        const eff = getEffectiveAmount();
+        if (eff.num < 10000) {
+          b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+          b.innerHTML = '<strong>Số tiền nạp tối thiểu là 10.000 ₫.</strong>';
+          return;
+        }
+        const ref = 'IDEM-TOP-' + Math.floor(100000 + Math.random() * 900000);
+        activeOrder = { ref: ref, amount: eff.num, label: eff.label, status: 'PENDING', submitted: false, settled: false };
+        orderHistory.push(activeOrder);
+        renderOrderLifecycle(b);
+      } else if (mode === 'assisted') {
+        b.className = 'p-sp-4 rounded-xl bg-action-tint text-on-action-tint text-body-sm';
+        b.innerHTML = '<strong>Chuyển sang luồng Xác minh Nạp hộ đầy đủ:</strong> <a href="../go-u19-assisted-topup/GoMobileAssistedTopup.html" class="underline font-semibold">Mở trang Xác minh &amp; Nạp hộ (U19) →</a>';
+      } else {
+        b.className = 'p-sp-4 rounded-xl bg-success-bg text-on-success-bg text-body-sm';
+        b.innerHTML = '<strong>Mua gói 10 lượt thành công (Sandbox)!</strong> Đã trừ 45.000 ₫ từ Ví chính. <a href="../go-u20-packages/GoMobilePackages.html" class="underline font-semibold">Xem kho gói →</a>';
+      }
+    }
+
+    function renderOrderLifecycle(b, warnMsg) {
+      if (!activeOrder) return;
+      const histHtml = orderHistory.length > 0
+        ? '<div class="pt-sp-2 border-t border-border-default text-[11px] text-text-secondary">Lịch sử đơn trong phiên (' + orderHistory.length + '): '
+          + orderHistory.map(o => '<span class="font-mono">' + escapeHtml(o.ref) + ' (' + escapeHtml(o.status) + ')</span>').join(' • ')
+          + '</div>'
+        : '';
+      b.className = 'p-sp-4 rounded-xl bg-surface border border-border-strong text-text-main text-body-sm flex flex-col gap-sp-3';
+      b.innerHTML =
+        (warnMsg ? '<div id="ord-guard-warn" class="p-sp-2 rounded-lg bg-warning-bg text-on-warning-bg text-label-sm">' + warnMsg + '</div>' : '')
+        + '<div class="flex items-center justify-between gap-sp-2">'
+        + '<strong>Đơn nạp <span class="font-mono">' + escapeHtml(activeOrder.ref) + '</span></strong>'
+        + '<span id="ord-badge" class="px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm font-label">' + escapeHtml(activeOrder.status) + ' • Hạn 15:00</span>'
+        + '</div>'
+        + '<div>Số tiền: <strong class="font-mono">' + escapeHtml(activeOrder.label) + '</strong> • Trạng thái gửi: <span id="ord-sub-txt">' + (activeOrder.submitted ? 'Đã gửi cổng thanh toán (chống gửi trùng)' : 'Chưa gửi thanh toán') + '</span></div>'
+        + '<div class="flex flex-wrap gap-sp-2">'
+        + '<button id="ord-submit-btn" type="button" onclick="submitOrderPayment()" ' + (activeOrder.submitted ? 'disabled' : '') + ' class="min-h-[44px] px-sp-3 rounded-md bg-action-blue text-on-action-blue font-label text-label-sm disabled:opacity-50">1. Gửi thanh toán</button>'
+        + '<a href="../go-u19-topup-review/GoMobileTopupReview.html" class="min-h-[44px] px-sp-3 rounded-md border border-border-strong font-label text-label-sm flex items-center">Mở màn hình Review (U19) →</a>'
+        + '</div>'
+        + '<div id="ord-sim-box" class="' + (activeOrder.submitted ? '' : 'hidden ') + 'pt-sp-2 border-t border-border-default flex flex-col gap-sp-2">'
+        + '<div class="text-label-sm font-label text-text-secondary">2. Giả lập phản hồi Nhà cung cấp (Sandbox):</div>'
+        + '<div class="flex flex-wrap gap-sp-1">'
+        + '<button type="button" onclick="simProviderResult(\'pending\')" class="px-sp-2 py-sp-1 rounded-sm bg-action-tint text-on-action-tint text-label-sm">Pending</button>'
+        + '<button type="button" onclick="simProviderResult(\'confirmed\')" class="px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm">Confirmed</button>'
+        + '<button type="button" onclick="simProviderResult(\'failed\')" class="px-sp-2 py-sp-1 rounded-sm bg-error-bg text-on-error-bg text-label-sm">Failed</button>'
+        + '<button type="button" onclick="simProviderResult(\'expired\')" class="px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm">Expired</button>'
+        + '<button type="button" onclick="simProviderResult(\'unknown\')" class="px-sp-2 py-sp-1 rounded-sm bg-surface-subtle text-on-surface-subtle text-label-sm">Unknown</button>'
+        + '</div>'
+        + '<div id="ord-res-out" class="p-sp-3 rounded-lg bg-surface-bg text-body-sm">Đang chờ kết quả từ nhà cung cấp...</div>'
+        + '<p class="text-[11px] text-text-secondary">Lưu ý: Idempotency tại đây là mô phỏng JS Sandbox; idempotency tài chính thực tế do Backend xử lý bằng khóa nguyên tử trên sổ cái.</p>'
+        + '</div>'
+        + histHtml;
+    }
+
+    function submitOrderPayment() {
+      if (!activeOrder || activeOrder.submitted) return;
+      activeOrder.submitted = true;
+      activeOrder.status = 'AWAITING_PROVIDER';
+      renderOrderLifecycle(document.getElementById('tu-banner'));
+    }
+
+    function simProviderResult(res) {
+      if (!activeOrder) return;
+      const out = document.getElementById('ord-res-out');
+      const badge = document.getElementById('ord-badge');
+
+      if (activeOrder.settled || activeOrder.status === 'CONFIRMED' || processedOrders[activeOrder.ref]) {
+        out.innerHTML = '<strong>Sự kiện webhook trùng lặp (Idempotency Sandbox):</strong> Đơn <span class="font-mono">' + escapeHtml(activeOrder.ref) + '</span> đã được quyết toán trước đó. Không cộng lại số dư (Ví chính giữ nguyên <strong class="font-mono">' + fmtVnd(mainBalance) + '</strong>).';
+        return;
+      }
+      if (activeOrder.status === 'FAILED' || activeOrder.status === 'EXPIRED') {
+        out.textContent = 'Đơn ' + activeOrder.ref + ' đã ở trạng thái kết thúc (' + activeOrder.status + '). Vui lòng tạo đơn mới.';
+        return;
+      }
+
+      if (res === 'pending') {
+        activeOrder.status = 'PENDING';
+        badge.textContent = 'PENDING • Chờ webhook';
+        badge.className = 'px-sp-2 py-sp-1 rounded-sm bg-action-tint text-on-action-tint text-label-sm font-label';
+        out.textContent = 'Đơn ' + activeOrder.ref + ' đang chờ xác nhận từ cổng thanh toán. Không gửi trùng.';
+      } else if (res === 'failed') {
+        activeOrder.status = 'FAILED';
+        badge.textContent = 'FAILED';
+        badge.className = 'px-sp-2 py-sp-1 rounded-sm bg-error-bg text-on-error-bg text-label-sm font-label';
+        out.textContent = 'Thanh toán thất bại hoặc bị từ chối. Không cộng số dư.';
+      } else if (res === 'expired') {
+        activeOrder.status = 'EXPIRED';
+        badge.textContent = 'EXPIRED (15m)';
+        badge.className = 'px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm font-label';
+        out.textContent = 'Đơn nạp đã quá hạn 15 phút. Vui lòng tạo đơn mới.';
+      } else if (res === 'unknown') {
+        activeOrder.status = 'UNKNOWN';
+        badge.textContent = 'UNKNOWN • Cần tra cứu';
+        badge.className = 'px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm font-label';
+        out.innerHTML = 'Chưa rõ kết quả từ nhà cung cấp. <button type="button" onclick="lookupOrderRef(\'' + escapeHtml(activeOrder.ref) + '\')" class="underline font-semibold text-action-blue">Tra cứu theo mã gốc ' + escapeHtml(activeOrder.ref) + '</button>';
+      } else if (res === 'confirmed') {
+        activeOrder.status = 'CONFIRMED';
+        activeOrder.settled = true;
+        processedOrders[activeOrder.ref] = true;
+        badge.textContent = 'PAID • Đã cộng ví';
+        badge.className = 'px-sp-2 py-sp-1 rounded-sm bg-success-bg text-on-success-bg text-label-sm font-label';
+        const paidDebt = Math.min(postpaidDebt, activeOrder.amount);
+        const credited = activeOrder.amount - paidDebt;
+        postpaidDebt -= paidDebt;
+        mainBalance += credited;
+        updateWalletHeader();
+        out.innerHTML = '<strong>Webhook hợp lệ (≤ 5 giây)!</strong> Trừ dư nợ trả sau: <strong class="font-mono">' + fmtVnd(paidDebt) + '</strong> • Cộng Ví chính: <strong class="font-mono">' + fmtVnd(credited) + '</strong> (Số dư: <strong class="font-mono">' + fmtVnd(mainBalance) + '</strong> • Nợ còn: <strong class="font-mono">' + fmtVnd(postpaidDebt) + '</strong>). <a href="../go-u11-transactions/GoMobileTransactions.html" class="underline font-semibold">Biên lai #RCP-' + escapeHtml(activeOrder.ref.slice(-4)) + ' →</a>';
+      }
+    }
+
+    function lookupOrderRef(ref) {
+      const target = orderHistory.find(o => o.ref === ref) || activeOrder;
+      const out = document.getElementById('ord-res-out');
+      if (!target || !out) return;
+      out.textContent = 'Tra cứu Sandbox mã gốc ' + target.ref + ': Giao dịch đang ở trạng thái ' + target.status + ' tại cổng thanh toán, chưa ghi nhận thu tiền.';
+    }
+  </script>
+
+
+</body></html>

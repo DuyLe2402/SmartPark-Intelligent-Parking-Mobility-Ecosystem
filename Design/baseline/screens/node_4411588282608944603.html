@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNER / A05-A06 / MOBILE / VEHICLE-EXIT — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center justify-between gap-sp-3">
+      <a href="../partner-a43-mobile-home/PartnerMobileHome.html" aria-label="Quay lại" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center">
+        <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+      <div class="text-center">
+        <h1 class="font-title text-card-title text-on-primary-navy" data-design-text-token="card-title">Xử lý XE RA (A05–A06)</h1>
+        <p class="text-label-sm text-on-primary-navy/80" data-design-text-token="label-sm">SmartPark Cầu Giấy • Cổng Ra 01</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;exit-error-dialog&#39;).showModal()" aria-label="Kiểm thử trạng thái lỗi" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-brand-yellow" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <!-- Mode Switcher: General Exit vs A07 Temporary Ticket -->
+      <div role="tablist" class="grid grid-cols-2 gap-sp-2 p-sp-1 rounded-xl bg-surface border border-border-default">
+        <button type="button" role="tab" aria-selected="true" onclick="document.getElementById(&#39;panel-exit&#39;).classList.remove(&#39;hidden&#39;); document.getElementById(&#39;panel-a07&#39;).classList.add(&#39;hidden&#39;);" class="min-h-[44px] rounded-md bg-primary-navy text-on-primary-navy font-label text-label-sm" data-design-text-token="label-sm">Xe ra (6 trạng thái)</button>
+        <a href="../partner-a07-mobile-temp-ticket/PartnerMobileTempTicket.html" class="min-h-[44px] rounded-md text-text-secondary font-label text-label-sm flex items-center justify-center" data-design-text-token="label-sm">Vé tạm / Vãng lai (A07)</a>
+      </div>
+
+      <div id="panel-exit" class="flex flex-col gap-sp-4">
+        <!-- 6-State Exit Progress -->
+        <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <div class="flex items-center justify-between gap-sp-2">
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Tiến trình cho xe ra (6 trạng thái)</span>
+            <span id="exit-step-badge" class="px-sp-2 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm" data-design-text-token="label-sm">1. Cần thanh toán</span>
+          </div>
+          <div class="grid grid-cols-6 gap-sp-1">
+            <button type="button" onclick="setExitState(1)" class="h-2.5 rounded-full bg-action-blue" aria-label="1. Cần thanh toán"></button>
+            <button type="button" onclick="setExitState(2)" id="bar-2" class="h-2.5 rounded-full bg-border-default" aria-label="2. Đang chờ thanh toán"></button>
+            <button type="button" onclick="setExitState(3)" id="bar-3" class="h-2.5 rounded-full bg-border-default" aria-label="3. Đã thanh toán"></button>
+            <button type="button" onclick="setExitState(4)" id="bar-4" class="h-2.5 rounded-full bg-border-default" aria-label="4. Được phép ra"></button>
+            <button type="button" onclick="setExitState(5)" id="bar-5" class="h-2.5 rounded-full bg-border-default" aria-label="5. Xe đã qua cổng"></button>
+            <button type="button" onclick="setExitState(6)" id="bar-6" class="h-2.5 rounded-full bg-border-default" aria-label="6. Ngoại lệ / Chặn ra"></button>
+          </div>
+        </section>
+
+        <!-- Active Session Card -->
+        <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <div class="flex items-start justify-between gap-sp-2">
+            <div>
+              <div class="font-mono text-mono-lg text-text-main" data-design-text-token="mono-lg">29-B1 123.45</div>
+              <div class="text-body-sm text-text-secondary" data-design-text-token="body-sm">Nguyễn Minh An • SP-849201</div>
+            </div>
+            <span id="exit-status-pill" class="px-sp-3 py-sp-1 rounded-sm bg-warning-bg text-on-warning-bg text-label-sm" data-design-text-token="label-sm">Cần thanh toán</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sp-3 py-sp-3 border-y border-border-default text-body-sm">
+            <div>
+              <div class="text-text-secondary" data-design-text-token="body-sm">Giờ vào</div>
+              <div class="font-mono text-mono-md text-text-main tabular-nums" data-design-text-token="mono-md">10/12 08:15</div>
+            </div>
+            <div class="text-right">
+              <div class="text-text-secondary" data-design-text-token="body-sm">Thời gian gửi</div>
+              <div class="font-mono text-mono-md text-text-main tabular-nums" data-design-text-token="mono-md">02 giờ 30 phút</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-text-main" data-design-text-token="label-lg">Phí cần thu</span>
+            <span class="font-mono text-page-title-mobile text-action-blue tabular-nums" data-design-text-token="page-title-mobile">25.000 ₫</span>
+          </div>
+        </section>
+
+        <!-- Payment Method Form -->
+        <form onsubmit="event.preventDefault(); advanceExitState();" class="flex flex-col gap-sp-4">
+          <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+            <h2 class="font-title text-card-title text-text-main" data-design-text-token="card-title">Phương thức thanh toán</h2>
+            <div class="grid grid-cols-3 gap-sp-2">
+              <button type="button" class="min-h-[48px] px-sp-2 py-sp-2 rounded-md bg-action-tint border-2 border-action-blue text-on-action-tint font-label text-label-sm">Ví SmartPark</button>
+              <button type="button" class="min-h-[48px] px-sp-2 py-sp-2 rounded-md bg-surface border border-border-strong text-text-main font-label text-label-sm">Tiền mặt</button>
+              <button type="button" class="min-h-[48px] px-sp-2 py-sp-2 rounded-md bg-surface border border-border-strong text-text-main font-label text-label-sm">VietQR</button>
+            </div>
+          </section>
+
+          <!-- Two-step exit safety notice -->
+          <div id="exit-alert" role="alert" class="p-sp-3 rounded-md bg-action-tint text-on-action-tint flex items-start gap-sp-2 text-body-sm">
+            <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span id="exit-alert-text" data-design-text-token="body-sm">Bước 1/6: Thu phí để chuyển sang trạng thái Đã thanh toán (tách biệt với mở cổng).</span>
+          </div>
+
+          <button id="exit-primary-btn" type="submit" class="w-full min-h-[64px] px-sp-6 py-sp-4 rounded-xl bg-action-blue text-on-action-blue font-title text-section-title flex items-center justify-center gap-sp-2 shadow-sm">
+            <i data-lucide="check-circle" class="w-6 h-6" aria-hidden="true"></i>
+            <span id="exit-btn-label" data-design-text-token="section-title">THU 25.000 ₫ &amp; XỬ LÝ</span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Payment & Exit Exception States Dialog -->
+    <dialog id="exit-error-dialog" role="dialog" aria-modal="true" aria-labelledby="err-title" class="rounded-2xl border border-border-default bg-surface p-0 w-[calc(100%-32px)] max-w-[398px] shadow-xl backdrop:bg-primary-navy/50">
+      <div class="p-sp-4 border-b border-border-default flex items-center justify-between">
+        <h2 id="err-title" class="font-title text-card-title text-text-main" data-design-text-token="card-title">Trạng thái thanh toán &amp; ngoại lệ</h2>
+        <button type="button" onclick="document.getElementById(&#39;exit-error-dialog&#39;).close()" aria-label="Đóng" class="w-10 h-10 rounded-md hover:bg-surface-bg flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-sp-4 flex flex-col gap-sp-2">
+        <button type="button" onclick="showExitError(&#39;paid-gate&#39;)" class="min-h-[44px] px-sp-3 rounded-md bg-success-bg text-on-success-bg text-left text-body-sm">1. Đã thanh toán (Chờ xác nhận mở cổng)</button>
+        <button type="button" onclick="showExitError(&#39;pending&#39;)" class="min-h-[44px] px-sp-3 rounded-md bg-warning-bg text-on-warning-bg text-left text-body-sm">2. Đang chờ xác nhận thanh toán VietQR</button>
+        <button type="button" onclick="showExitError(&#39;failed&#39;)" class="min-h-[44px] px-sp-3 rounded-md bg-error-bg text-on-error-bg text-left text-body-sm">3. Thanh toán thất bại (Thử lại an toàn)</button>
+        <button type="button" onclick="showExitError(&#39;insufficient&#39;)" class="min-h-[44px] px-sp-3 rounded-md bg-surface-bg text-left text-body-sm text-text-main">4. Số dư ví không đủ (Thu tiền mặt/VietQR)</button>
+        <button type="button" onclick="showExitError(&#39;already-paid&#39;)" class="min-h-[44px] px-sp-3 rounded-md bg-surface-bg text-left text-body-sm text-text-main">5. Đã thu trước đó (Chặn thu trùng)</button>
+        <button type="button" onclick="showExitError(&#39;unknown&#39;)" class="min-h-[44px] px-sp-3 rounded-md bg-surface-bg text-left text-body-sm text-text-main">6. Trạng thái không rõ (Kiểm tra &amp; Thử lại an toàn)</button>
+      </div>
+    </dialog>
+
+    <script>
+      let exitStep = 1;
+      function setExitState(step) {
+        exitStep = step;
+        const labels = ['', '1. Cần thanh toán', '2. Đang chờ thanh toán', '3. Đã thanh toán', '4. Được phép ra', '5. Xe đã qua cổng', '6. Ngoại lệ / Chặn ra'];
+        const btnLabels = ['', 'THU 25.000 ₫ & XỬ LÝ', 'ĐANG CHỜ XÁC NHẬN...', 'CẤP QUYỀN MỞ CỔNG', 'XÁC NHẬN XE ĐÃ QUA CỔNG', 'HOÀN TẤT LƯỢT XE', 'KIỂM TRA NGOẠI LỆ'];
+        document.getElementById('exit-step-badge').textContent = labels[step];
+        document.getElementById('exit-status-pill').textContent = labels[step].slice(3);
+        document.getElementById('exit-btn-label').textContent = btnLabels[step];
+        for (let i = 2; i <= 6; i++) {
+          document.getElementById('bar-' + i).className = 'h-2.5 rounded-full ' + (i <= step ? (step === 6 && i === 6 ? 'bg-error' : 'bg-success') : 'bg-border-default');
+        }
+      }
+      function advanceExitState() {
+        setExitState(exitStep < 5 ? exitStep + 1 : 1);
+      }
+      function showExitError(type) {
+        const msgs = {
+          'paid-gate': 'Đã thanh toán 25.000 ₫ thành công. Vui lòng bấm "Cấp quyền mở cổng" để cho xe qua.',
+          'pending': 'Đang chờ ngân hàng xác nhận giao dịch VietQR (Mã GD: SP-9921). Không thu tiền lại.',
+          'failed': 'Giao dịch thất bại do lỗi kết nối ví. Bấm thử lại an toàn hoặc chuyển sang Tiền mặt.',
+          'insufficient': 'Ví SmartPark khách hàng không đủ 25.000 ₫. Vui lòng thu Tiền mặt hoặc quét VietQR.',
+          'already-paid': 'Lượt xe này đã thanh toán qua SmartPark Go lúc 10:42. Có thể cho xe qua cổng ngay.',
+          'unknown': 'Trạng thái giao dịch chưa xác định. Hệ thống đã khóa thu trùng — kiểm tra đối soát trước khi thử lại.'
+        };
+        const box = document.getElementById('exit-alert');
+        box.className = (type === 'paid-gate' ? 'p-sp-3 rounded-md bg-success-bg text-on-success-bg' : 'p-sp-3 rounded-md bg-error-bg text-on-error-bg') + ' flex items-start gap-sp-2 text-body-sm';
+        document.getElementById('exit-alert-text').textContent = msgs[type];
+        if (type === 'paid-gate') setExitState(3);
+        else if (type === 'pending') setExitState(2);
+        else setExitState(6);
+        document.getElementById('exit-error-dialog').close();
+      }
+      (function () {
+        const isGuard = new URLSearchParams(location.search).get('role') === 'guard' || sessionStorage.getItem('sp_partner_role') === 'guard';
+        if (!isGuard) return;
+        const back = document.querySelector('header a[aria-label="Quay lại"]');
+        if (back) back.href = '../partner-a27-mobile-guard/PartnerMobileGuardHome.html';
+      })();
+    </script>
+  </div>
+
+
+</body></html>
