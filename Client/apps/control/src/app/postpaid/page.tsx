@@ -1,5 +1,6 @@
 "use client";
 
+// SRS Traceability: S15 (Postpaid Wallet & Debt), FR-M6-13, FR-M6-14, Policy D01 (Sandbox)
 import { useState } from "react";
 import { AlertBanner, KpiCard, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
@@ -18,7 +19,7 @@ export default function ControlPostpaidPage() {
     if (role !== "SYS_ADMIN") {
       setFeedback({
         tone: "error",
-        text: "Từ chối (403 UX): Chỉ SYS_ADMIN được duyệt, tăng, giảm hoặc khóa hạn mức (FR-M6-14). Không thay đổi dữ liệu.",
+        text: "Không có quyền thực hiện: Chỉ Quản trị hệ thống mới được điều chỉnh hoặc khóa hạn mức.",
       });
       return;
     }
@@ -26,16 +27,16 @@ export default function ControlPostpaidPage() {
     if (!target || target.status !== "ACTIVE") {
       setFeedback({
         tone: "error",
-        text: "Tài khoản đang ở trạng thái khóa; không thay đổi hạn mức (FR-M6-14).",
+        text: "Tài khoản đang ở trạng thái khóa; không thể thay đổi hạn mức.",
       });
       return;
     }
     const nextLimit = Math.max(0, target.limit + delta);
     setAccounts((prev) => prev.map((a) => (a.smartId === smartId ? { ...a, limit: nextLimit } : a)));
-    appendAuditLog("S15", `Cập nhật hạn mức trả sau thành ${formatVnd(nextLimit)}`, smartId);
+    appendAuditLog("Ví trả sau", `Cập nhật hạn mức trả sau thành ${formatVnd(nextLimit)}`, smartId);
     setFeedback({
       tone: "success",
-      text: `Đã cập nhật hạn mức ${smartId} thành ${formatVnd(nextLimit)} và ghi nhật ký S14 [SANDBOX_D01].`,
+      text: `Đã cập nhật hạn mức ${smartId} thành ${formatVnd(nextLimit)}.`,
     });
   }
 
@@ -43,56 +44,55 @@ export default function ControlPostpaidPage() {
     if (role !== "SYS_ADMIN") {
       setFeedback({
         tone: "error",
-        text: "Từ chối (403 UX): Chỉ SYS_ADMIN được khóa tính năng ví trả sau.",
+        text: "Không có quyền thực hiện: Chỉ Quản trị hệ thống mới được khóa ví trả sau.",
       });
       return;
     }
     setAccounts((prev) =>
       prev.map((a) => (a.smartId === smartId ? { ...a, status: "POSTPAID_LOCKED" } : a))
     );
-    appendAuditLog("S15", "Khóa tính năng ví trả sau", smartId);
-    setFeedback({ tone: "success", text: `Đã khóa ví trả sau cho ${smartId} và ghi nhật ký S14.` });
+    appendAuditLog("Ví trả sau", "Khóa tính năng ví trả sau", smartId);
+    setFeedback({ tone: "success", text: `Đã khóa tính năng ví trả sau cho ${smartId}.` });
   }
 
   function sendReminder(smartId: string) {
     if (role === "SYS_SUPPORT") {
       setFeedback({
         tone: "error",
-        text: "Từ chối (403 UX): Vai trò SYS_SUPPORT không có quyền thao tác công nợ S15.",
+        text: "Không có quyền thực hiện: Vai trò CSKH không có quyền thao tác công nợ.",
       });
       return;
     }
-    appendAuditLog("S15", "Gửi nhắc nợ tự động", smartId);
-    setFeedback({ tone: "success", text: `Đã gửi thông báo nhắc nợ tới ${smartId} [SANDBOX_D01].` });
+    appendAuditLog("Ví trả sau", "Gửi nhắc nợ tự động", smartId);
+    setFeedback({ tone: "success", text: `Đã gửi thông báo nhắc nợ tới ${smartId}.` });
   }
 
   function suspendOverdueAccount(smartId: string) {
     if (role !== "SYS_ADMIN") {
       setFeedback({
         tone: "error",
-        text: "Từ chối (403 UX): Chỉ SYS_ADMIN được tạm khóa tài khoản nợ quá 30 ngày (FR-M6-13).",
+        text: "Không có quyền thực hiện: Chỉ Quản trị hệ thống mới được tạm khóa tài khoản quá hạn.",
       });
       return;
     }
     setAccounts((prev) =>
       prev.map((a) => (a.smartId === smartId ? { ...a, status: "ACCOUNT_SUSPENDED" } : a))
     );
-    appendAuditLog("S15", "Tạm khóa tài khoản nợ quá 30 ngày (FR-M6-13)", smartId);
+    appendAuditLog("Ví trả sau", "Tạm khóa tài khoản nợ quá 30 ngày", smartId);
     setFeedback({
       tone: "success",
-      text: `Đã tạm khóa tài khoản ${smartId} do nợ quá 30 ngày theo FR-M6-13 [SANDBOX_D01].`,
+      text: `Đã tạm khóa tài khoản ${smartId} do dư nợ quá hạn trên 30 ngày.`,
     });
   }
 
   return (
     <ControlShell
       title="Quản lý Ví trả sau & Công nợ"
-      subtitle="FR-M6-13 / FR-M6-14 • Theo dõi tổng dư nợ, hạn mức và khóa tài khoản quá hạn > 30 ngày"
-      srsTag="CONTROL / S15 · SANDBOX D01"
+      subtitle="Theo dõi tổng dư nợ, điều chỉnh hạn mức và xử lý tài khoản quá hạn"
     >
-      <AlertBanner tone="warning" title="Chính sách chờ duyệt (SRS VII.2 — D01)">
-        Ví trả sau và hạn mức tín dụng chỉ hoạt động ở chế độ <strong>sandbox cho đồ án</strong>; vận hành
-        thực tế cần thẩm định pháp lý. Chủ bãi vẫn được đối soát doanh thu đủ (S08/A25).
+      <AlertBanner tone="warning" title="Môi trường thử nghiệm">
+        Tính năng ví trả sau và hạn mức tín dụng hiện chạy ở chế độ thử nghiệm đồ án. Chủ bãi vẫn
+        được ghi nhận doanh thu đối soát đầy đủ.
       </AlertBanner>
 
       {feedback ? <AlertBanner tone={feedback.tone}>{feedback.text}</AlertBanner> : null}
@@ -112,7 +112,7 @@ export default function ControlPostpaidPage() {
               <th scope="col" className="px-4 py-3 text-right">Hạn mức</th>
               <th scope="col" className="px-4 py-3 text-right">Dư nợ hiện tại</th>
               <th scope="col" className="px-4 py-3">Trạng thái</th>
-              <th scope="col" className="px-4 py-3 text-right">Thao tác (FR-M6-13 / 14)</th>
+              <th scope="col" className="px-4 py-3 text-right">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">

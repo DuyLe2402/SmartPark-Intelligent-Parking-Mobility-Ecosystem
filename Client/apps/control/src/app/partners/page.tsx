@@ -1,5 +1,6 @@
 "use client";
 
+// SRS Traceability: S03 (Partner Approval), S18-S20 (Partner 360 & Suspend)
 import { useState } from "react";
 import { AlertBanner, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
@@ -16,13 +17,13 @@ export default function ControlPartnersPage() {
     if (role !== "SYS_ADMIN") {
       setFeedback({
         tone: "error",
-        text: "Từ chối (403 UX): Chỉ SYS_ADMIN được phê duyệt hồ sơ đối tác (S03). Không thay đổi dữ liệu.",
+        text: "Không có quyền thực hiện: Chỉ Quản trị hệ thống mới được phê duyệt đối tác mới.",
       });
       return;
     }
     setPartners((prev) => prev.map((p) => (p.id === id ? { ...p, status: "ACTIVE" } : p)));
-    appendAuditLog("S03", "Phê duyệt đối tác mới", id);
-    setFeedback({ tone: "success", text: `Đã phê duyệt đối tác ${id} và ghi nhật ký kiểm toán S14.` });
+    appendAuditLog("Đối tác", "Phê duyệt đối tác mới", id);
+    setFeedback({ tone: "success", text: `Đã phê duyệt đối tác ${id} và lưu vào nhật ký hệ thống.` });
   }
 
   function confirmSuspend() {
@@ -30,17 +31,17 @@ export default function ControlPartnersPage() {
     if (role !== "SYS_ADMIN") {
       setFeedback({
         tone: "error",
-        text: "Từ chối (403 UX): Chỉ SYS_ADMIN được tạm ngưng đối tác (S20).",
+        text: "Không có quyền thực hiện: Chỉ Quản trị hệ thống mới được tạm ngưng đối tác.",
       });
       setConfirmSuspendId(null);
       return;
     }
     const targetId = confirmSuspendId;
     setPartners((prev) => prev.map((p) => (p.id === targetId ? { ...p, status: "SUSPENDED" } : p)));
-    appendAuditLog("S20", "Tạm ngưng đối tác", targetId);
+    appendAuditLog("Đối tác", "Tạm ngưng đối tác", targetId);
     setFeedback({
       tone: "success",
-      text: `Đã tạm ngưng đối tác ${targetId}; ngừng nhận đặt chỗ mới và ghi nhật ký S14.`,
+      text: `Đã tạm ngưng đối tác ${targetId} và dừng nhận đặt chỗ mới.`,
     });
     setConfirmSuspendId(null);
   }
@@ -48,8 +49,7 @@ export default function ControlPartnersPage() {
   return (
     <ControlShell
       title="Quản lý đối tác & Phê duyệt bãi xe"
-      subtitle="Hồ sơ đăng ký (S03), hồ sơ đối tác 360° (S18–S19) và tạm ngưng có kiểm toán (S20)"
-      srsTag="CONTROL / S03 · S18–S20"
+      subtitle="Theo dõi hồ sơ đăng ký mới, hoạt động đối tác và trạng thái hợp tác"
     >
       {feedback ? <AlertBanner tone={feedback.tone}>{feedback.text}</AlertBanner> : null}
 
@@ -58,7 +58,7 @@ export default function ControlPartnersPage() {
           <thead>
             <tr className="border-b border-border-default bg-surface-subtle text-xs font-semibold text-on-surface-subtle">
               <th scope="col" className="px-4 py-3">Đối tác / Chủ bãi</th>
-              <th scope="col" className="px-4 py-3">Loại bãi &amp; Chế độ</th>
+              <th scope="col" className="px-4 py-3">Loại bãi &amp; Vận hành</th>
               <th scope="col" className="px-4 py-3 text-right">Số bãi</th>
               <th scope="col" className="px-4 py-3 text-right">Doanh thu tháng</th>
               <th scope="col" className="px-4 py-3">Trạng thái</th>
@@ -93,8 +93,8 @@ export default function ControlPartnersPage() {
                     {p.status === "ACTIVE"
                       ? "Đang hoạt động"
                       : p.status === "PENDING_APPROVAL"
-                        ? "Chờ duyệt (S03)"
-                        : "Tạm ngưng (S20)"}
+                        ? "Chờ duyệt"
+                        : "Tạm ngưng"}
                   </StatusBadge>
                 </td>
                 <td className="px-4 py-3 text-right">
@@ -112,7 +112,7 @@ export default function ControlPartnersPage() {
                       onClick={() => setConfirmSuspendId(p.id)}
                       className="min-h-[40px] rounded-md border border-error px-3 py-1.5 text-xs font-semibold text-error hover:bg-error-bg"
                     >
-                      Tạm ngưng (S20)
+                      Tạm ngưng
                     </button>
                   ) : (
                     <span className="text-xs text-text-secondary">Đã tạm ngưng</span>
@@ -128,16 +128,16 @@ export default function ControlPartnersPage() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="s20-confirm-title"
+          aria-labelledby="suspend-confirm-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
         >
           <div className="w-full max-w-md rounded-2xl border border-border-default bg-surface p-6 shadow-xl">
-            <h2 id="s20-confirm-title" className="font-title text-lg font-bold text-error">
-              Xác nhận tạm ngưng đối tác (S20)
+            <h2 id="suspend-confirm-title" className="font-title text-lg font-bold text-error">
+              Xác nhận tạm ngưng đối tác
             </h2>
             <p className="mt-2 text-sm text-text-secondary">
               Đối tác <strong className="font-mono text-text-main">{confirmSuspendId}</strong> sẽ ngừng nhận
-              đặt chỗ mới và thao tác được lưu vào nhật ký kiểm toán bất biến (S14).
+              đặt chỗ mới và thao tác được lưu vào nhật ký kiểm toán hệ thống.
             </p>
             <div className="mt-5 flex justify-end gap-3">
               <button

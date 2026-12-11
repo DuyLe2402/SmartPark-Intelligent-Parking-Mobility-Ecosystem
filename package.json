@@ -4,7 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpm --dir Client dev:control",
+    "dev:control": "pnpm --dir Client dev:control",
+    "build:control": "pnpm --dir Client build:control",
+    "test:control": "node scripts/test-control-e2e.js",
+    "test": "node scripts/test-control-e2e.js"
   },
   "keywords": [],
   "author": "",

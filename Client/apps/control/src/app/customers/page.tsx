@@ -1,5 +1,6 @@
 "use client";
 
+// SRS Traceability: S04 (Customer Directory), S10 (Vehicle KYC Approval)
 import { useState } from "react";
 import { AlertBanner, StatusBadge } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
@@ -27,19 +28,21 @@ export default function ControlCustomersPage() {
 
   function decide(id: string, next: "APPROVED" | "REJECTED") {
     if (role === "SYS_ACCOUNTANT") {
-      setMsg({ tone: "error", text: "Từ chối (403 UX): SYS_ACCOUNTANT không có quyền duyệt KYC phương tiện (S10)." });
+      setMsg({ tone: "error", text: "Không có quyền thực hiện: Kế toán nền tảng không được duyệt hồ sơ phương tiện." });
       return;
     }
     setItems((prev) => prev.map((x) => (x.id === id ? { ...x, status: next } : x)));
-    appendAuditLog("S10", next === "APPROVED" ? "Duyệt KYC phương tiện" : "Từ chối KYC phương tiện", id);
-    setMsg({ tone: "success", text: `Đã cập nhật hồ sơ ${id} sang ${next} và ghi nhật ký S14.` });
+    appendAuditLog("Phương tiện", next === "APPROVED" ? "Duyệt giấy đăng ký xe" : "Từ chối giấy đăng ký xe", id);
+    setMsg({
+      tone: "success",
+      text: `Đã ${next === "APPROVED" ? "phê duyệt" : "từ chối"} hồ sơ phương tiện ${id}.`,
+    });
   }
 
   return (
     <ControlShell
-      title="Người dùng & Duyệt KYC Phương tiện"
-      subtitle="Danh bạ khách hàng 360° (S04) và duyệt giấy đăng ký xe tập trung (S10)"
-      srsTag="CONTROL / S04 · S10"
+      title="Người dùng & Duyệt hồ sơ phương tiện"
+      subtitle="Quản lý danh bạ khách hàng và phê duyệt giấy đăng ký xe tập trung"
     >
       {msg ? <AlertBanner tone={msg.tone}>{msg.text}</AlertBanner> : null}
       <section className="overflow-x-auto rounded-xl border border-border-default bg-surface">
@@ -49,8 +52,8 @@ export default function ControlCustomersPage() {
               <th scope="col" className="px-4 py-3">Hồ sơ / SmartID</th>
               <th scope="col" className="px-4 py-3">Chủ xe</th>
               <th scope="col" className="px-4 py-3">Biển số &amp; Loại xe</th>
-              <th scope="col" className="px-4 py-3">Trạng thái KYC</th>
-              <th scope="col" className="px-4 py-3 text-right">Thao tác (S10)</th>
+              <th scope="col" className="px-4 py-3">Trạng thái</th>
+              <th scope="col" className="px-4 py-3 text-right">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">
@@ -80,7 +83,7 @@ export default function ControlCustomersPage() {
                         onClick={() => decide(item.id, "APPROVED")}
                         className="min-h-[40px] rounded-md bg-action-blue px-3 py-1.5 text-xs font-semibold text-white"
                       >
-                        Duyệt KYC
+                        Duyệt hồ sơ
                       </button>
                       <button
                         type="button"

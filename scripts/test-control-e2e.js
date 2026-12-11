@@ -103,6 +103,8 @@ async function main() {
       }
 
       const a11y = await page.evaluate(() => {
+        const bodyText = document.body.innerText || "";
+        const hasTechSrsTag = /CONTROL\s*\/\s*S\d+|\[SANDBOX_D01\]|\[MOCK_PROTOTYPE\]|\bFR-M\d+-\d+\b|\bBR-V3-\d+\b/.test(bodyText);
         const inputs = Array.from(document.querySelectorAll("input:not([type='hidden']), select, textarea"));
         let unlabelled = 0;
         for (const el of inputs) {
@@ -112,9 +114,10 @@ async function main() {
           const hasAria = el.getAttribute("aria-label") || el.getAttribute("aria-labelledby");
           if (!hasFor && !inLabel && !hasAria) unlabelled++;
         }
-        return { unlabelled };
+        return { unlabelled, hasTechSrsTag };
       });
 
+      if (a11y.hasTechSrsTag) failures.push(`Unexpected technical SRS tag visible on ${route}`);
       if (a11y.unlabelled > 0) failures.push(`Unlabelled inputs on ${route}: ${a11y.unlabelled}`);
       if (pageErrors.length > 0) failures.push(`Page errors on ${route}: ${pageErrors.join("; ")}`);
       if (localHttpErrors.length > 0) failures.push(`Local HTTP errors on ${route}: ${localHttpErrors.join("; ")}`);
@@ -168,11 +171,11 @@ async function main() {
 
     await runCase("E2E-CTL-03 (S15 Postpaid RBAC 403 UX & Limit Update)", async () => {
       await page.goto(`${BASE_URL}/postpaid`, { waitUntil: "domcontentloaded" });
-      await page.getByLabel("Chọn vai trò kiểm thử RBAC UX").selectOption("SYS_ACCOUNTANT");
+      await page.getByLabel("Chọn vai trò quản trị").selectOption("SYS_ACCOUNTANT");
       await page.getByRole("button", { name: "+100k hạn mức" }).first().click();
       const limitAfterDenied = await page.getByTestId("limit-SP-849201").innerText();
       if (!limitAfterDenied.includes("500.000")) throw new Error(`Limit changed under SYS_ACCOUNTANT: ${limitAfterDenied}`);
-      await page.getByLabel("Chọn vai trò kiểm thử RBAC UX").selectOption("SYS_ADMIN");
+      await page.getByLabel("Chọn vai trò quản trị").selectOption("SYS_ADMIN");
       await page.getByRole("button", { name: "+100k hạn mức" }).first().click();
       const limitAfterAdmin = await page.getByTestId("limit-SP-849201").innerText();
       if (!limitAfterAdmin.includes("600.000")) throw new Error(`Expected 600.000 under SYS_ADMIN, got: ${limitAfterAdmin}`);
@@ -181,9 +184,9 @@ async function main() {
 
     await runCase("E2E-CTL-04 (S20 Suspend Partner -> S14 Audit Log)", async () => {
       await page.goto(`${BASE_URL}/partners`, { waitUntil: "domcontentloaded" });
-      await page.getByRole("button", { name: "Tạm ngưng (S20)" }).first().click();
+      await page.getByRole("button", { name: "Tạm ngưng" }).first().click();
       await page.getByRole("button", { name: "Xác nhận tạm ngưng" }).click();
-      await page.getByRole("link", { name: /12\. Bảo mật và kiểm toán/i }).click();
+      await page.getByRole("link", { name: /Bảo mật và kiểm toán/i }).click();
       await page.waitForURL(`${BASE_URL}/security`);
       const auditText = await page.locator("table").innerText();
       if (!auditText.includes("Tạm ngưng đối tác")) throw new Error("Audit log S14 missing S20 entry");
@@ -192,11 +195,11 @@ async function main() {
 
     await runCase("E2E-CTL-05 (S47 Maintenance Mode RBAC Guard)", async () => {
       await page.goto(`${BASE_URL}/settings`, { waitUntil: "domcontentloaded" });
-      await page.getByLabel("Chọn vai trò kiểm thử RBAC UX").selectOption("SYS_SUPPORT");
+      await page.getByLabel("Chọn vai trò quản trị").selectOption("SYS_SUPPORT");
       await page.getByRole("button", { name: /Bật bảo trì khẩn cấp/i }).click();
       const denied = await page.locator("main [role='alert']").first().innerText();
-      if (!denied.includes("403 UX")) throw new Error(`Expected 403 UX under SYS_SUPPORT, got: ${denied}`);
-      await page.getByLabel("Chọn vai trò kiểm thử RBAC UX").selectOption("SYS_ADMIN");
+      if (!denied.includes("Không có quyền")) throw new Error(`Expected permission denied under SYS_SUPPORT, got: ${denied}`);
+      await page.getByLabel("Chọn vai trò quản trị").selectOption("SYS_ADMIN");
       await page.getByRole("button", { name: /Bật bảo trì khẩn cấp/i }).click();
       const activeText = await page.getByText("Đang bảo trì").isVisible();
       if (!activeText) throw new Error("Maintenance mode did not toggle under SYS_ADMIN");
@@ -205,9 +208,9 @@ async function main() {
 
     await runCase("E2E-CTL-06 (S10 KYC Approval)", async () => {
       await page.goto(`${BASE_URL}/customers`, { waitUntil: "domcontentloaded" });
-      await page.getByRole("button", { name: "Duyệt KYC" }).first().click();
+      await page.getByRole("button", { name: "Duyệt hồ sơ" }).first().click();
       const ok = await page.locator("main [role='alert']").first().innerText();
-      if (!ok.includes("APPROVED")) throw new Error(`Expected APPROVED alert, got: ${ok}`);
+      if (!ok.includes("phê duyệt")) throw new Error(`Expected phê duyệt alert, got: ${ok}`);
       return "S10 KYC approval PASS";
     });
 

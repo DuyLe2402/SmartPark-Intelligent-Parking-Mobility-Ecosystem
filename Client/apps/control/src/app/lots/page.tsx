@@ -1,8 +1,8 @@
 "use client";
 
+// SRS Traceability: S21-S24, S49, S50 (Parking Lots & System Sessions, PAID !== EXITED)
 import { useState } from "react";
 import {
-  AlertBanner,
   CapacityBar,
   EmptyState,
   StatusBadge,
@@ -12,7 +12,10 @@ import {
 import { ControlShell } from "@/components/ControlShell";
 import { INITIAL_LOTS, INITIAL_SESSIONS } from "@/lib/mock-data";
 
-const STATE_LABELS: Record<SessionLifecycleState, { label: string; tone: "info" | "warning" | "success" | "error" | "neutral" }> = {
+const STATE_LABELS: Record<
+  SessionLifecycleState,
+  { label: string; tone: "info" | "warning" | "success" | "error" | "neutral" }
+> = {
   ENTRY_PENDING: { label: "Chờ vào cổng", tone: "neutral" },
   ACTIVE: { label: "Đang gửi", tone: "info" },
   AWAITING_PAYMENT: { label: "Chờ thanh toán", tone: "warning" },
@@ -38,15 +41,8 @@ export default function ControlLotsAndSessionsPage() {
   return (
     <ControlShell
       title="Mạng lưới bãi xe & Phiên gửi toàn hệ thống"
-      subtitle="Quản lý sức chứa theo loại bãi (S49) và giám sát phiên gửi / ngoại lệ (S21–S24)"
-      srsTag="CONTROL / S21–S24 · S49"
+      subtitle="Giám sát sức chứa từng bãi xe và lịch sử phiên gửi xe theo thời gian thực"
     >
-      <AlertBanner tone="info" title="Nguyên tắc nghiệp vụ bất biến (SRS V4.2)">
-        Trạng thái <strong>PAID_PENDING_EXIT</strong> (Đã thanh toán) luôn tách biệt với{" "}
-        <strong>EXITED</strong> (Đã xác nhận xe ra khỏi bãi). Sức chứa tính theo công thức{" "}
-        <span className="font-mono">available = capacity − present − held</span>.
-      </AlertBanner>
-
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {INITIAL_LOTS.map((lot) => (
           <div key={lot.id} className="rounded-xl border border-border-default bg-surface p-5">
@@ -54,11 +50,11 @@ export default function ControlLotsAndSessionsPage() {
               <div>
                 <h2 className="font-title text-base font-semibold text-primary-navy">{lot.name}</h2>
                 <p className="text-xs text-text-secondary">
-                  {lot.id} • {lot.lotType} • {lot.operatingMode}
+                  {lot.partnerName} • {lot.indoor ? "Trong nhà" : "Ngoài trời"}
                 </p>
               </div>
               <StatusBadge tone={lot.status === "ONLINE" ? "success" : "warning"}>
-                {lot.status}
+                {lot.status === "ONLINE" ? "Trực tuyến" : "Cảnh báo"}
               </StatusBadge>
             </div>
             <CapacityBar snapshot={lot.snapshot} />
@@ -69,7 +65,7 @@ export default function ControlLotsAndSessionsPage() {
       <section className="flex flex-col gap-4 rounded-xl border border-border-default bg-surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-title text-base font-semibold text-primary-navy">
-            Danh sách phiên gửi toàn hệ thống (S22 / S23)
+            Danh sách phiên gửi xe
           </h2>
           <div className="flex flex-wrap items-center gap-3">
             <label className="text-sm">
@@ -104,7 +100,7 @@ export default function ControlLotsAndSessionsPage() {
         {filteredSessions.length === 0 ? (
           <EmptyState
             title="Không tìm thấy phiên gửi xe phù hợp"
-            description="Thử xóa bộ lọc biển số hoặc chọn lại trạng thái 'Tất cả trạng thái'."
+            description="Thử xóa từ khóa biển số hoặc chọn lại bộ lọc 'Tất cả trạng thái'."
           />
         ) : (
           <div className="overflow-x-auto">

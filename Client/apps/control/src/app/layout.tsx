@@ -4,8 +4,8 @@ import { RoleProvider } from "@/components/RoleContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SmartPark Control — Quản trị Nền tảng V4.2",
-  description: "Cổng Quản trị Hệ thống SmartPark Control (SRS V4.2, Design System Sunny Mobility).",
+  title: "SmartPark Control — Quản trị Nền tảng",
+  description: "Cổng Quản trị Hệ thống SmartPark Control.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

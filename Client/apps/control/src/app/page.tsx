@@ -1,8 +1,8 @@
 "use client";
 
+// SRS Traceability: S02 (Platform Dashboard), S16 (Work Queue), BR-V3-01 (Capacity formula)
 import Link from "next/link";
 import {
-  AlertBanner,
   CapacityBar,
   KpiCard,
   StatusBadge,
@@ -27,14 +27,8 @@ export default function ControlDashboardPage() {
   return (
     <ControlShell
       title="Tổng quan điều hành toàn mạng lưới"
-      subtitle="Giám sát sức chứa thời gian thực, hàng đợi phê duyệt S16 và dòng tiền nền tảng"
-      srsTag="CONTROL / S02"
+      subtitle="Giám sát sức chứa thời gian thực, hàng đợi phê duyệt và dòng tiền nền tảng"
     >
-      <AlertBanner tone="info" title="Chế độ Frontend Sandbox (SRS V4.2)">
-        Dữ liệu hiển thị là dữ liệu tổng hợp mẫu. Phân quyền vai trò ở thanh trên cùng chỉ mang tính UX;
-        bảo mật, sổ cái và khóa sức chứa thực thi tại Backend Spring Boot / PostgreSQL.
-      </AlertBanner>
-
       <section aria-label="Chỉ số điều hành chính" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard
           label="Tổng chỗ còn nhận toàn mạng"
@@ -45,19 +39,19 @@ export default function ControlDashboardPage() {
         <KpiCard
           label="Doanh thu đối tác (T12/2026)"
           value={formatVnd(totalRevenue)}
-          hint={`${INITIAL_PARTNERS.length} đối tác đang theo dõi`}
+          hint={`${INITIAL_PARTNERS.length} đối tác đang hoạt động`}
           tone="success"
         />
         <KpiCard
-          label="Hồ sơ bãi xe chờ duyệt (S03)"
+          label="Hồ sơ bãi xe chờ duyệt"
           value={String(pendingPartners)}
           hint="Cần kiểm tra giấy phép & biểu phí"
           tone="warning"
         />
         <KpiCard
-          label="Ngoại lệ phiên gửi đang mở (S23)"
+          label="Ngoại lệ phiên gửi đang mở"
           value={String(INITIAL_SESSIONS.filter((s) => s.state === "EXCEPTION").length)}
-          hint="Tách biệt PAID và EXITED"
+          hint="Cần kiểm tra xác nhận xe ra cổng"
           tone="error"
         />
       </section>
@@ -66,7 +60,7 @@ export default function ControlDashboardPage() {
         <section className="flex flex-col gap-4 rounded-xl border border-border-default bg-surface p-5 lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-title text-base font-semibold text-primary-navy">
-              Sức chứa theo bãi xe (BR-V3-01: còn nhận = sức chứa − hiện diện − giữ chỗ)
+              Tình trạng sức chứa theo bãi xe
             </h2>
             <Link href="/lots" className="text-sm font-semibold text-action-blue hover:underline">
               Xem tất cả bãi &amp; phiên →
@@ -79,8 +73,7 @@ export default function ControlDashboardPage() {
                   <div>
                     <div className="font-semibold text-text-main">{lot.name}</div>
                     <div className="text-xs text-text-secondary">
-                      {lot.partnerName} • {lot.lotType} • {lot.operatingMode} •{" "}
-                      {lot.indoor ? "Trong nhà" : "Ngoài trời"}
+                      {lot.partnerName} • {lot.indoor ? "Trong nhà" : "Ngoài trời"}
                     </div>
                   </div>
                   <StatusBadge tone={lot.status === "ONLINE" ? "success" : "warning"}>
@@ -95,13 +88,13 @@ export default function ControlDashboardPage() {
 
         <section className="flex flex-col gap-4 rounded-xl border border-border-default bg-surface p-5">
           <h2 className="font-title text-base font-semibold text-primary-navy">
-            Hàng đợi công việc ưu tiên (S16)
+            Hàng đợi công việc ưu tiên
           </h2>
           <ul className="flex flex-col gap-3 text-sm">
             <li className="rounded-lg border border-border-default p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold">Duyệt bãi hộ gia đình Ngõ 68</span>
-                <StatusBadge tone="warning">S03</StatusBadge>
+                <StatusBadge tone="warning">Chờ duyệt</StatusBadge>
               </div>
               <p className="mt-1 text-xs text-text-secondary">Chủ bãi: Phạm Minh Tuấn • Chế độ thủ công</p>
               <Link href="/partners" className="mt-2 inline-block text-xs font-semibold text-action-blue hover:underline">
@@ -111,17 +104,17 @@ export default function ControlDashboardPage() {
             <li className="rounded-lg border border-border-default p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold">Tài khoản nợ quá hạn &gt; 30 ngày</span>
-                <StatusBadge tone="error">S15</StatusBadge>
+                <StatusBadge tone="error">Công nợ</StatusBadge>
               </div>
               <p className="mt-1 text-xs text-text-secondary">Trần Quốc Bảo (SP-772104) • 285.000 ₫</p>
               <Link href="/postpaid" className="mt-2 inline-block text-xs font-semibold text-action-blue hover:underline">
-                Xử lý công nợ (D01 Sandbox) →
+                Xử lý công nợ →
               </Link>
             </li>
             <li className="rounded-lg border border-border-default p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold">Phiên ngoại lệ chưa đóng cổng</span>
-                <StatusBadge tone="info">S23</StatusBadge>
+                <StatusBadge tone="info">Ngoại lệ</StatusBadge>
               </div>
               <p className="mt-1 text-xs text-text-secondary">#SES-905 • 29-E1 999.01 • An Phát</p>
               <Link href="/lots" className="mt-2 inline-block text-xs font-semibold text-action-blue hover:underline">

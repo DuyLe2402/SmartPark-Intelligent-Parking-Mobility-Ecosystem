@@ -1,5 +1,6 @@
 "use client";
 
+// SRS Traceability: S11 (High-level Disputes), S38 (Customer Support Queue)
 import { useState } from "react";
 import { AlertBanner, StatusBadge } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
@@ -11,18 +12,17 @@ export default function ControlSupportPage() {
 
   function resolveDispute() {
     setResolved(true);
-    appendAuditLog("S11", "Đóng khiếu nại #DISP-408", "SP-849201 • #SES-889");
+    appendAuditLog("CSKH", "Đóng khiếu nại #DISP-408", "SP-849201 • #SES-889");
   }
 
   return (
     <ControlShell
       title="Chăm sóc khách hàng & Xử lý Tranh chấp"
-      subtitle="Hàng đợi khiếu nại cấp cao (S11) và hỗ trợ phiên gửi xe (S38)"
-      srsTag="CONTROL / S11 · S38"
+      subtitle="Tiếp nhận khiếu nại phiên gửi xe và phối hợp đối soát với bãi xe"
     >
       {resolved ? (
         <AlertBanner tone="success">
-          Đã đánh dấu hoàn tất khiếu nại #DISP-408 và lưu nhật ký kiểm toán S14.
+          Đã hoàn tất xử lý khiếu nại #DISP-408 và ghi nhận vào nhật ký hệ thống.
         </AlertBanner>
       ) : null}
 

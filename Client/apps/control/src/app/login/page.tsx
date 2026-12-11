@@ -1,5 +1,6 @@
 "use client";
 
+// SRS Traceability: S01 (Control Auth & 2FA)
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
@@ -20,7 +21,7 @@ export default function ControlLoginPage() {
       return;
     }
     if (password.trim().length < 6) {
-      setError("Mật khẩu cần tối thiểu 6 ký tự (kiểm tra phía client).");
+      setError("Mật khẩu cần tối thiểu 6 ký tự.");
       return;
     }
     setError(null);
@@ -30,7 +31,7 @@ export default function ControlLoginPage() {
   function handleOtp(e: FormEvent) {
     e.preventDefault();
     if (!/^\d{6}$/.test(otp.trim())) {
-      setError("Mã xác thực 2FA phải gồm đúng 6 chữ số (ví dụ: 123456).");
+      setError("Mã xác thực 2FA phải gồm đúng 6 chữ số.");
       return;
     }
     setError(null);
@@ -45,8 +46,8 @@ export default function ControlLoginPage() {
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="font-title text-xl font-bold text-primary-navy">SmartPark Control (S01)</h1>
-            <p className="text-xs text-text-secondary">Đăng nhập Quản trị Nền tảng • Yêu cầu 2FA</p>
+            <h1 className="font-title text-xl font-bold text-primary-navy">SmartPark Control</h1>
+            <p className="text-xs text-text-secondary">Đăng nhập Quản trị Nền tảng • Bảo mật 2 lớp</p>
           </div>
         </div>
 
@@ -88,8 +89,8 @@ export default function ControlLoginPage() {
         ) : (
           <form onSubmit={handleOtp} className="flex flex-col gap-4" noValidate>
             <AlertBanner tone="info">
-              [MOCK_PROTOTYPE] Nhập 6 chữ số bất kỳ (ví dụ <span className="font-mono">123456</span>) để vào
-              Control Dashboard S02.
+              Nhập mã xác thực gồm 6 chữ số từ ứng dụng bảo mật (bản thử nghiệm chấp nhận 6 chữ số bất kỳ, ví dụ{" "}
+              <span className="font-mono">123456</span>).
             </AlertBanner>
             <label className="flex flex-col gap-1.5 text-sm">
               <span className="font-semibold text-text-main">Mã OTP 2FA (6 chữ số)</span>

@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertBanner, KpiCard, StatusBadge, formatVnd } from "@smartpark/ui";
+// SRS Traceability: S30-S37 (Finance & Reconciliation), S09 (Platform Packages & Commission)
+import { KpiCard, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { INITIAL_PARTNERS } from "@/lib/mock-data";
 
@@ -11,18 +12,12 @@ export default function ControlFinancePage() {
   return (
     <ControlShell
       title="Tài chính, Đối soát & Hoa hồng Nền tảng"
-      subtitle="Sổ cái đối soát đối tác (S30–S37), gói nền tảng và cấu hình hoa hồng (S09)"
-      srsTag="CONTROL / S30–S37 · S09"
+      subtitle="Quản lý sổ cái đối soát đối tác, gói dịch vụ và chiết khấu nền tảng"
     >
-      <AlertBanner tone="warning" title="Mức hoa hồng hiển thị là giá trị Sandbox">
-        Tỷ lệ chiết khấu/hoa hồng chính thức chờ chủ dự án chốt theo SRS Phần VII.2. Bảng đối soát
-        bên dưới sử dụng dữ liệu mẫu minh họa.
-      </AlertBanner>
-
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <KpiCard label="Tổng dòng tiền qua nền tảng" value={formatVnd(gross)} tone="blue" />
-        <KpiCard label="Phí nền tảng tạm tính (5% sandbox)" value={formatVnd(commissionSandbox)} tone="success" />
-        <KpiCard label="Chờ chi trả đối tác (S08)" value={formatVnd(gross - commissionSandbox)} tone="default" />
+        <KpiCard label="Phí nền tảng tạm tính (5%)" value={formatVnd(commissionSandbox)} tone="success" />
+        <KpiCard label="Chờ chi trả đối tác" value={formatVnd(gross - commissionSandbox)} tone="default" />
       </section>
 
       <section className="overflow-x-auto rounded-xl border border-border-default bg-surface">

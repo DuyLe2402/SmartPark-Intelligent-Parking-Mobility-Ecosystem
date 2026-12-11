@@ -1,5 +1,6 @@
 "use client";
 
+// SRS Traceability: S12, S42-S44 (Devices, ALPR & System Health Monitoring, NFR <= 3s)
 import { KpiCard, StatusBadge } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 
@@ -13,11 +14,10 @@ export default function ControlMonitoringPage() {
   return (
     <ControlShell
       title="Giám sát Thiết bị, ALPR & Sức khỏe Hệ thống"
-      subtitle="Theo dõi độ trễ cổng (NFR ≤ 3 giây) và trạng thái kết nối thiết bị tùy chọn (S12 / S42)"
-      srsTag="CONTROL / S12 · S42–S44"
+      subtitle="Theo dõi độ trễ xử lý cổng và trạng thái kết nối thiết bị tại các bãi xe"
     >
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <KpiCard label="Độ trễ mở cổng trung bình" value="1,4s" hint="Mục tiêu SRS NFR ≤ 3,0s" tone="success" />
+        <KpiCard label="Độ trễ mở cổng trung bình" value="1,4s" hint="Ngưỡng mục tiêu ≤ 3,0s" tone="success" />
         <KpiCard label="Thiết bị trực tuyến" value="2 / 3" tone="blue" />
         <KpiCard label="Cảnh báo vượt ngưỡng" value="1" hint="CAM-HZ-IN02 > 3,0s" tone="warning" />
       </section>
