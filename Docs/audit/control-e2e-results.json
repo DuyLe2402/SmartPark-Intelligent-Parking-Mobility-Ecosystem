@@ -1,0 +1,40 @@
+{
+  "executed_at_utc": "2026-12-11T06:49:24.057Z",
+  "app": "@smartpark/control",
+  "routes_tested": 14,
+  "viewport_checks": 56,
+  "e2e_results": [
+    {
+      "id": "E2E-CTL-01 (S01 Login & 2FA validation)",
+      "status": "PASS",
+      "detail": "Negative validation + 2FA login redirect to / PASS"
+    },
+    {
+      "id": "E2E-CTL-02 (S22/S23 Filter PAID_PENDING_EXIT & EmptyState)",
+      "status": "PASS",
+      "detail": "Filter PAID_PENDING_EXIT + EmptyState PASS"
+    },
+    {
+      "id": "E2E-CTL-03 (S15 Postpaid RBAC 403 UX & Limit Update)",
+      "status": "PASS",
+      "detail": "SYS_ACCOUNTANT denied (500k unchanged) + SYS_ADMIN updated (600k) PASS"
+    },
+    {
+      "id": "E2E-CTL-04 (S20 Suspend Partner -> S14 Audit Log)",
+      "status": "PASS",
+      "detail": "S20 suspend dialog + live S14 audit log entry PASS"
+    },
+    {
+      "id": "E2E-CTL-05 (S47 Maintenance Mode RBAC Guard)",
+      "status": "PASS",
+      "detail": "SYS_SUPPORT denied + SYS_ADMIN toggled S47 PASS"
+    },
+    {
+      "id": "E2E-CTL-06 (S10 KYC Approval)",
+      "status": "PASS",
+      "detail": "S10 KYC approval PASS"
+    }
+  ],
+  "failures": [],
+  "status": "PASS"
+}

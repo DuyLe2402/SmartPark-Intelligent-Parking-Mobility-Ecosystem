@@ -1,0 +1,14 @@
+{
+  "name": "smartpark-client",
+  "version": "4.2.0",
+  "private": true,
+  "scripts": {
+    "dev:control": "pnpm --filter @smartpark/control dev",
+    "build:control": "pnpm --filter @smartpark/control build",
+    "typecheck:control": "pnpm --filter @smartpark/control typecheck",
+    "lint:control": "pnpm --filter @smartpark/control lint",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build"
+  }
+}
