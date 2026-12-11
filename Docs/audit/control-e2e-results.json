@@ -1,13 +1,13 @@
 {
-  "executed_at_utc": "2026-12-11T07:00:34.391Z",
+  "executed_at_utc": "2026-12-11T07:11:59.671Z",
   "app": "@smartpark/control",
   "routes_tested": 14,
   "viewport_checks": 56,
   "e2e_results": [
     {
-      "id": "E2E-CTL-01 (S01 Login & 2FA validation)",
+      "id": "E2E-CTL-01 (S01 Login & 2FA validation + S02 Export Modal)",
       "status": "PASS",
-      "detail": "Negative validation + 2FA login redirect to / PASS"
+      "detail": "S01 2FA validation + redirect + S02 tab filter + Export modal PASS"
     },
     {
       "id": "E2E-CTL-02 (S22/S23 Filter PAID_PENDING_EXIT & EmptyState)",

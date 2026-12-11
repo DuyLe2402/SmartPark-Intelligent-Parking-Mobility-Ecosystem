@@ -1,129 +1,305 @@
 "use client";
 
-// SRS Traceability: S02 (Platform Dashboard), S16 (Work Queue), BR-V3-01 (Capacity formula)
+// SRS Traceability: S02 (Platform Dashboard), S16 (Work Center), S21 (Network Capacity), S14 (Export Audit)
 import Link from "next/link";
-import {
-  CapacityBar,
-  KpiCard,
-  StatusBadge,
-  computeAvailableCapacity,
-  formatVnd,
-} from "@smartpark/ui";
+import { useState, type FormEvent } from "react";
+import { Car, ClipboardCheck, Download, MapPin, Plus, Wallet, X } from "lucide-react";
 import { ControlShell } from "@/components/ControlShell";
-import { INITIAL_LOTS, INITIAL_PARTNERS, INITIAL_SESSIONS } from "@/lib/mock-data";
+import { useControlRole } from "@/components/RoleContext";
+
+type LotFilter = "all" | "commercial" | "residential";
+
+const KEY_LOTS = [
+  {
+    name: "SmartPark Cầu Giấy",
+    sub: "Thương mại • Gói Advanced",
+    group: "commercial" as const,
+    capacity: 120,
+    present: 84,
+    held: 12,
+    available: 24,
+    availTone: "text-success",
+    status: "Trực tuyến",
+  },
+  {
+    name: "Chung cư mini An Phát",
+    sub: "Cư dân • Gói Standard",
+    group: "residential" as const,
+    capacity: 40,
+    present: 32,
+    held: 0,
+    available: 8,
+    availTone: "text-warning-text",
+    status: "Trực tuyến",
+  },
+  {
+    name: "Hầm B1 Tòa nhà Horizon",
+    sub: "Thương mại • Văn phòng",
+    group: "commercial" as const,
+    capacity: 240,
+    present: 218,
+    held: 18,
+    available: 4,
+    availTone: "text-warning-text",
+    status: "Trực tuyến",
+  },
+  {
+    name: "Khu dân cư Nam Trung Yên",
+    sub: "Cư dân • Gói Standard",
+    group: "residential" as const,
+    capacity: 90,
+    present: 54,
+    held: 6,
+    available: 30,
+    availTone: "text-success",
+    status: "Trực tuyến",
+  },
+];
 
 export default function ControlDashboardPage() {
-  const totalCap = INITIAL_LOTS.reduce((acc, l) => acc + l.snapshot.capacity, 0);
-  const totalPresent = INITIAL_LOTS.reduce((acc, l) => acc + l.snapshot.present, 0);
-  const totalHeld = INITIAL_LOTS.reduce((acc, l) => acc + l.snapshot.held, 0);
-  const totalAvailable = computeAvailableCapacity({
-    capacity: totalCap,
-    present: totalPresent,
-    held: totalHeld,
-  });
-  const totalRevenue = INITIAL_PARTNERS.reduce((acc, p) => acc + p.monthlyRevenue, 0);
-  const pendingPartners = INITIAL_PARTNERS.filter((p) => p.status === "PENDING_APPROVAL").length;
+  const { appendAuditLog } = useControlRole();
+  const [lotFilter, setLotFilter] = useState<LotFilter>("all");
+  const [exportOpen, setExportOpen] = useState(false);
+  const [reportDate, setReportDate] = useState("2026-12-10");
+  const [reportFormat, setReportFormat] = useState("xlsx");
+  const [exportSuccess, setExportSuccess] = useState(false);
+
+  const visibleLots = KEY_LOTS.filter((l) => lotFilter === "all" || l.group === lotFilter);
+
+  function handleExportSubmit(e: FormEvent) {
+    e.preventDefault();
+    setExportSuccess(true);
+    appendAuditLog("Báo cáo", `Xuất báo cáo vận hành ngày (${reportFormat.toUpperCase()})`, reportDate);
+  }
 
   return (
     <ControlShell
       title="Tổng quan điều hành toàn mạng lưới"
-      subtitle="Giám sát sức chứa thời gian thực, hàng đợi phê duyệt và dòng tiền nền tảng"
+      subtitle="Theo dõi sức chứa bãi xe, phê duyệt đối tác và giao dịch thời gian thực trên toàn hệ thống."
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              setExportSuccess(false);
+              setExportOpen(true);
+            }}
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-border-strong bg-surface px-4 py-2 font-label text-label-md text-text-main hover:bg-surface-subtle"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Xuất báo cáo ngày</span>
+          </button>
+          <Link
+            href="/partners"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-action-blue px-5 py-2 font-label text-label-md text-on-action-blue hover:bg-action-blue-hover"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Mở trung tâm việc cần xử lý</span>
+          </Link>
+        </>
+      }
     >
-      <section aria-label="Chỉ số điều hành chính" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
-          label="Tổng chỗ còn nhận toàn mạng"
-          value={`${totalAvailable} / ${totalCap}`}
-          hint={`Hiện diện: ${totalPresent} • Giữ chỗ: ${totalHeld}`}
-          tone="blue"
-        />
-        <KpiCard
-          label="Doanh thu đối tác (T12/2026)"
-          value={formatVnd(totalRevenue)}
-          hint={`${INITIAL_PARTNERS.length} đối tác đang hoạt động`}
-          tone="success"
-        />
-        <KpiCard
-          label="Hồ sơ bãi xe chờ duyệt"
-          value={String(pendingPartners)}
-          hint="Cần kiểm tra giấy phép & biểu phí"
-          tone="warning"
-        />
-        <KpiCard
-          label="Ngoại lệ phiên gửi đang mở"
-          value={String(INITIAL_SESSIONS.filter((s) => s.state === "EXCEPTION").length)}
-          hint="Cần kiểm tra xác nhận xe ra cổng"
-          tone="error"
-        />
+      {/* KPI Summary Grid — Exact 1:1 Stitch V22 S02 */}
+      <section aria-label="Chỉ số điều hành" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <article className="flex flex-col gap-2 rounded-lg border border-border-default bg-surface p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-body-sm text-text-secondary">Bãi xe đang hoạt động</span>
+            <MapPin className="h-5 w-5 text-action-blue" aria-hidden="true" />
+          </div>
+          <div className="font-mono text-mono-lg tabular-nums text-text-main">48 bãi</div>
+          <span className="text-label-sm text-success">46 trực tuyến • 2 ngoại tuyến</span>
+        </article>
+
+        <article className="flex flex-col gap-2 rounded-lg border border-border-default bg-surface p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-body-sm text-text-secondary">Phiên gửi đang mở</span>
+            <Car className="h-5 w-5 text-primary-navy" aria-hidden="true" />
+          </div>
+          <div className="font-mono text-mono-lg tabular-nums text-text-main">2.846 lượt</div>
+          <span className="text-label-sm text-text-secondary">Tỷ lệ lấp đầy 74% toàn mạng</span>
+        </article>
+
+        <article className="flex flex-col gap-2 rounded-lg border border-border-default bg-surface p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-body-sm text-text-secondary">Doanh thu qua ví hôm nay</span>
+            <Wallet className="h-5 w-5 text-success" aria-hidden="true" />
+          </div>
+          <div className="font-mono text-mono-lg tabular-nums text-text-main">184.520.000 ₫</div>
+          <span className="text-label-sm text-success">+12,4% so với hôm qua</span>
+        </article>
+
+        <article className="flex flex-col gap-2 rounded-lg border border-border-default bg-surface p-5 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-body-sm text-text-secondary">Việc chờ phê duyệt</span>
+            <ClipboardCheck className="h-5 w-5 text-warning-text" aria-hidden="true" />
+          </div>
+          <div className="font-mono text-mono-lg tabular-nums text-text-main">7 hồ sơ</div>
+          <span className="text-label-sm text-warning-text">3 đối tác mới • 4 xác minh xe</span>
+        </article>
       </section>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="flex flex-col gap-4 rounded-xl border border-border-default bg-surface p-5 lg:col-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-title text-base font-semibold text-primary-navy">
-              Tình trạng sức chứa theo bãi xe
+      {/* Network Capacity Table — Exact 1:1 Stitch V22 S02 */}
+      <section className="overflow-hidden rounded-lg border border-border-default bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default p-5">
+          <div>
+            <h2 className="font-title text-section-title text-text-main">
+              Sức chứa mạng lưới bãi xe trọng điểm
             </h2>
-            <Link href="/lots" className="text-sm font-semibold text-action-blue hover:underline">
-              Xem tất cả bãi &amp; phiên →
-            </Link>
+            <p className="text-body-sm text-text-secondary">
+              Dữ liệu đồng bộ theo sức chứa thực tế (không chia ô đỗ cá nhân).
+            </p>
           </div>
-          <div className="flex flex-col gap-4">
-            {INITIAL_LOTS.map((lot) => (
-              <div key={lot.id} className="rounded-lg border border-border-default bg-surface-bg p-4">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <div className="font-semibold text-text-main">{lot.name}</div>
-                    <div className="text-xs text-text-secondary">
-                      {lot.partnerName} • {lot.indoor ? "Trong nhà" : "Ngoài trời"}
-                    </div>
-                  </div>
-                  <StatusBadge tone={lot.status === "ONLINE" ? "success" : "warning"}>
-                    {lot.status === "ONLINE" ? "Trực tuyến" : "Cảnh báo thiết bị"}
-                  </StatusBadge>
-                </div>
-                <CapacityBar snapshot={lot.snapshot} />
-              </div>
-            ))}
+          <div role="tablist" aria-label="Lọc mô hình bãi xe" className="flex items-center gap-2">
+            {(
+              [
+                { key: "all", label: "Tất cả (48)" },
+                { key: "commercial", label: "Thương mại" },
+                { key: "residential", label: "Cư dân" },
+              ] as const
+            ).map((tab) => {
+              const selected = lotFilter === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setLotFilter(tab.key)}
+                  className={`rounded-sm px-3 py-1.5 text-label-sm transition-colors ${
+                    selected
+                      ? "bg-action-tint text-on-action-tint"
+                      : "bg-surface-subtle text-on-surface-subtle hover:bg-border-default"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
-        </section>
+        </div>
 
-        <section className="flex flex-col gap-4 rounded-xl border border-border-default bg-surface p-5">
-          <h2 className="font-title text-base font-semibold text-primary-navy">
-            Hàng đợi công việc ưu tiên
-          </h2>
-          <ul className="flex flex-col gap-3 text-sm">
-            <li className="rounded-lg border border-border-default p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">Duyệt bãi hộ gia đình Ngõ 68</span>
-                <StatusBadge tone="warning">Chờ duyệt</StatusBadge>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-border-default bg-surface-subtle">
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-subtle">
+                  Bãi xe / Mô hình
+                </th>
+                <th scope="col" className="px-4 py-3 text-right font-label text-label-md text-on-surface-subtle">
+                  Tổng sức chứa
+                </th>
+                <th scope="col" className="px-4 py-3 text-right font-label text-label-md text-on-surface-subtle">
+                  Đang đỗ
+                </th>
+                <th scope="col" className="px-4 py-3 text-right font-label text-label-md text-on-surface-subtle">
+                  Đặt trước
+                </th>
+                <th scope="col" className="px-4 py-3 text-right font-label text-label-md text-on-surface-subtle">
+                  Còn trống
+                </th>
+                <th scope="col" className="px-4 py-3 font-label text-label-md text-on-surface-subtle">
+                  Trạng thái
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-default">
+              {visibleLots.map((lot) => (
+                <tr key={lot.name} className="hover:bg-surface-bg">
+                  <td className="px-4 py-3">
+                    <div className="font-label text-label-md text-text-main">{lot.name}</div>
+                    <div className="text-body-sm text-text-secondary">{lot.sub}</div>
+                  </td>
+                  <td className="px-4 py-3 text-right font-mono text-mono-md tabular-nums text-text-main">
+                    {lot.capacity}
+                  </td>
+                  <td className="px-4 py-3 text-right font-mono text-mono-md tabular-nums text-text-main">
+                    {lot.present}
+                  </td>
+                  <td className="px-4 py-3 text-right font-mono text-mono-md tabular-nums text-text-main">
+                    {lot.held}
+                  </td>
+                  <td className={`px-4 py-3 text-right font-mono text-mono-md tabular-nums ${lot.availTone}`}>
+                    {lot.available}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="inline-flex items-center rounded-sm bg-success-bg px-2 py-1 text-label-sm text-on-success-bg">
+                      {lot.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Export Daily Report Modal — Exact 1:1 Stitch V22 S02 */}
+      {exportOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="export-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-text-main/50 p-4"
+        >
+          <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-border-default bg-surface p-6 shadow-lg">
+            <div className="flex items-center justify-between">
+              <h2 id="export-title" className="font-title text-card-title text-text-main">
+                Xuất báo cáo vận hành ngày
+              </h2>
+              <button
+                type="button"
+                onClick={() => setExportOpen(false)}
+                aria-label="Đóng"
+                className="rounded-sm p-2 hover:bg-surface-subtle"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <form onSubmit={handleExportSubmit} className="flex flex-col gap-4">
+              <label className="flex flex-col gap-2">
+                <span className="font-label text-label-md text-text-main">Ngày báo cáo</span>
+                <input
+                  type="date"
+                  value={reportDate}
+                  onChange={(e) => setReportDate(e.target.value)}
+                  className="min-h-[44px] w-full rounded-md border border-border-strong bg-surface px-3 text-body-sm"
+                />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-label text-label-md text-text-main">Định dạng tệp</span>
+                <select
+                  value={reportFormat}
+                  onChange={(e) => setReportFormat(e.target.value)}
+                  className="min-h-[44px] w-full rounded-md border border-border-strong bg-surface px-3 text-body-sm"
+                >
+                  <option value="xlsx">Excel (.xlsx) — Kèm bảng sức chứa &amp; doanh thu</option>
+                  <option value="csv">CSV (.csv) — Dữ liệu thô kiểm toán</option>
+                </select>
+              </label>
+              {exportSuccess ? (
+                <div role="alert" className="rounded-md bg-success-bg p-3 text-body-sm text-on-success-bg">
+                  Đã khởi tạo tệp báo cáo ngày {reportDate} và ghi nhận lịch sử xuất dữ liệu.
+                </div>
+              ) : null}
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setExportOpen(false)}
+                  className="min-h-[44px] rounded-md border border-border-strong px-4 py-2 text-label-sm"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  className="min-h-[44px] rounded-md bg-action-blue px-4 py-2 font-label text-label-sm text-on-action-blue"
+                >
+                  Tạo báo cáo
+                </button>
               </div>
-              <p className="mt-1 text-xs text-text-secondary">Chủ bãi: Phạm Minh Tuấn • Chế độ thủ công</p>
-              <Link href="/partners" className="mt-2 inline-block text-xs font-semibold text-action-blue hover:underline">
-                Mở hồ sơ phê duyệt →
-              </Link>
-            </li>
-            <li className="rounded-lg border border-border-default p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">Tài khoản nợ quá hạn &gt; 30 ngày</span>
-                <StatusBadge tone="error">Công nợ</StatusBadge>
-              </div>
-              <p className="mt-1 text-xs text-text-secondary">Trần Quốc Bảo (SP-772104) • 285.000 ₫</p>
-              <Link href="/postpaid" className="mt-2 inline-block text-xs font-semibold text-action-blue hover:underline">
-                Xử lý công nợ →
-              </Link>
-            </li>
-            <li className="rounded-lg border border-border-default p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">Phiên ngoại lệ chưa đóng cổng</span>
-                <StatusBadge tone="info">Ngoại lệ</StatusBadge>
-              </div>
-              <p className="mt-1 text-xs text-text-secondary">#SES-905 • 29-E1 999.01 • An Phát</p>
-              <Link href="/lots" className="mt-2 inline-block text-xs font-semibold text-action-blue hover:underline">
-                Kiểm tra phiên gửi xe →
-              </Link>
-            </li>
-          </ul>
-        </section>
-      </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
     </ControlShell>
   );
 }

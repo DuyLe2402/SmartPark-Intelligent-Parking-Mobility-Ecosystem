@@ -139,21 +139,30 @@ async function main() {
 
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    await runCase("E2E-CTL-01 (S01 Login & 2FA validation)", async () => {
+    await runCase("E2E-CTL-01 (S01 Login & 2FA validation + S02 Export Modal)", async () => {
       await page.goto(`${BASE_URL}/login`, { waitUntil: "domcontentloaded" });
-      await page.getByRole("button", { name: /Tiếp tục xác thực 2FA/i }).click();
+      await page.getByRole("button", { name: /Đăng nhập Control/i }).click();
       const err1 = await page.locator("main [role='alert']").first().innerText();
       if (!err1.includes("6 ký tự")) throw new Error(`Expected short password error, got: ${err1}`);
       await page.getByPlaceholder("Nhập mật khẩu quản trị").fill("SmartPark@2026");
-      await page.getByRole("button", { name: /Tiếp tục xác thực 2FA/i }).click();
-      await page.getByPlaceholder("123456").fill("12");
-      await page.getByRole("button", { name: /Xác nhận đăng nhập/i }).click();
+      await page.getByPlaceholder("Nhập 6 chữ số").fill("12");
+      await page.getByRole("button", { name: /Đăng nhập Control/i }).click();
       const err2 = await page.locator("main [role='alert']").first().innerText();
       if (!err2.includes("6 chữ số")) throw new Error(`Expected 6-digit OTP error, got: ${err2}`);
-      await page.getByPlaceholder("123456").fill("123456");
-      await page.getByRole("button", { name: /Xác nhận đăng nhập/i }).click();
+      await page.getByPlaceholder("Nhập 6 chữ số").fill("482910");
+      await page.getByRole("button", { name: /Đăng nhập Control/i }).click();
       await page.waitForURL(`${BASE_URL}/`);
-      return "Negative validation + 2FA login redirect to / PASS";
+      // Verify Stitch S02 lot filter tabs & Export Report modal
+      await page.getByRole("tab", { name: "Cư dân" }).click();
+      const tbl = await page.locator("table").innerText();
+      if (!tbl.includes("An Phát") || tbl.includes("SmartPark Cầu Giấy")) {
+        throw new Error("S02 Residential tab filter failed");
+      }
+      await page.getByRole("button", { name: /Xuất báo cáo ngày/i }).click();
+      await page.getByRole("button", { name: "Tạo báo cáo" }).click();
+      const expOk = await page.locator("main [role='alert']").first().innerText();
+      if (!expOk.includes("Đã khởi tạo tệp báo cáo")) throw new Error("Export modal confirmation missing");
+      return "S01 2FA validation + redirect + S02 tab filter + Export modal PASS";
     });
 
     await runCase("E2E-CTL-02 (S22/S23 Filter PAID_PENDING_EXIT & EmptyState)", async () => {
