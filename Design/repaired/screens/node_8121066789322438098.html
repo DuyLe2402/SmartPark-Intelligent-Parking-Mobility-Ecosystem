@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U05 / MOBILE / SMARTPASS READY FOR ENTRY — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div id="go-shell" class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <!-- GO MOBILE TOPBAR -->
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center justify-between gap-sp-3">
+      <div class="flex items-center gap-sp-3">
+        <a href="./node_287626579754530567.html" aria-label="Quay lại Trang chủ" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-title text-card-title text-on-primary-navy" data-design-text-token="card-title">SmartPass vào cổng (U05)</h1>
+          <p class="font-mono text-label-sm text-on-primary-navy/80" data-design-text-token="label-sm">SP-849201 • Nguyễn Minh An</p>
+        </div>
+      </div>
+      <span id="conn-badge" class="px-sp-3 min-h-[36px] rounded-full bg-success-bg text-on-success-bg font-label text-label-sm flex items-center gap-sp-1 shrink-0">
+        <i data-lucide="wifi" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Trực tuyến</span>
+      </span>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <div id="u05-demo-banner" class="hidden p-sp-3 rounded-xl bg-yellow-tint text-on-yellow-tint text-label-sm font-label"></div>
+
+      <!-- Vehicle Selector (including Family Shared Vehicle U23) -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">Chọn xe sử dụng vào bãi</span>
+          <a href="./node_1481049108221868232.html" class="text-label-sm font-label text-action-blue underline">Quản lý xe</a>
+        </div>
+        <div class="grid grid-cols-1 gap-sp-2" role="radiogroup" aria-label="Chọn phương tiện SmartPass">
+          <button type="button" onclick="selectVehicle(&#39;29-B1 123.45&#39;, &#39;Xe máy • Honda AirBlade (Chính chủ)&#39;, &#39;Vé lượt / Auto-Pay&#39;, &#39;&#39;, this)" class="veh-btn min-h-[52px] p-sp-3 rounded-lg border-2 border-action-blue bg-action-tint text-left flex items-center justify-between gap-sp-2">
+            <div>
+              <div class="font-mono text-mono-md text-on-action-tint font-bold">29-B1 123.45</div>
+              <div class="text-label-sm text-on-action-tint">Xe máy • Chính chủ (Nguyễn Minh An • SP-849201)</div>
+            </div>
+            <span class="text-label-sm font-label text-action-blue">Mặc định</span>
+          </button>
+          <button type="button" onclick="selectVehicle(&#39;30H-456.78&#39;, &#39;Ô tô • Mazda 3 (Xe chia sẻ U23)&#39;, &#39;Vé tháng • Chia sẻ U23&#39;, &#39;Chủ xe: Trần Thị Bình (SP-901234) • Người dùng được ủy quyền: Nguyễn Minh An (SP-849201) • Phạm vi: Dùng chung SmartPass &amp; Vé tháng SmartPark Cầu Giấy.&#39;, this)" class="veh-btn min-h-[52px] p-sp-3 rounded-lg border border-border-default bg-surface text-left flex items-center justify-between gap-sp-2">
+            <div>
+              <div class="font-mono text-mono-md text-text-main font-bold">30H-456.78</div>
+              <div class="text-label-sm text-on-surface-subtle">Ô tô • Chủ xe: Trần Thị Bình (SP-901234) • Ủy quyền U23</div>
+            </div>
+            <span class="text-label-sm font-label text-primary-navy">Xe chia sẻ</span>
+          </button>
+          <button type="button" onclick="selectVehicle(&#39;29-C1 888.66&#39;, &#39;Xe máy • Honda Vision (Chính chủ)&#39;, &#39;Vé lượt&#39;, &#39;&#39;, this)" class="veh-btn min-h-[52px] p-sp-3 rounded-lg border border-border-default bg-surface text-left flex items-center justify-between gap-sp-2">
+            <div>
+              <div class="font-mono text-mono-md text-text-main font-bold">29-C1 888.66</div>
+              <div class="text-label-sm text-on-surface-subtle">Xe máy • Chính chủ (Nguyễn Minh An • SP-849201)</div>
+            </div>
+            <span class="text-label-sm font-label text-on-surface-subtle">Chính chủ</span>
+          </button>
+        </div>
+        <div id="shared-ctx" class="hidden p-sp-3 rounded-lg bg-primary-tint text-on-primary-tint text-body-sm"></div>
+      </section>
+
+      <!-- Live SmartPass QR Card (Single valid business state per session) -->
+      <section id="qr-card" class="bg-brand-yellow text-on-brand-yellow rounded-2xl p-sp-5 flex flex-col items-center gap-sp-4 shadow-sm">
+        <div class="w-full flex items-center justify-between gap-sp-2">
+          <span id="qr-status-pill" class="px-sp-3 py-sp-1 rounded-full bg-surface text-primary-navy font-label text-label-sm flex items-center gap-sp-1">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-success" aria-hidden="true"></i>
+            <span>QR Online • Sẵn sàng vào cổng</span>
+          </span>
+          <span id="pass-mode-badge" class="font-label text-label-sm text-on-brand-yellow">Vé lượt / Auto-Pay</span>
+        </div>
+
+        <div id="qr-inner-box" class="bg-surface p-sp-5 rounded-2xl border border-border-default flex flex-col items-center gap-sp-3 w-full">
+          <div id="qr-visual" class="w-44 h-44 rounded-xl bg-surface-bg border-2 border-dashed border-primary-navy flex flex-col items-center justify-center gap-sp-2">
+            <i data-lucide="qr-code" class="w-28 h-28 text-primary-navy" aria-hidden="true"></i>
+            <span id="qr-code-text" class="font-mono text-label-sm text-primary-navy tabular-nums">SP-QR-849201-IN-01</span>
+          </div>
+          <div id="qr-state-msg" class="hidden text-center text-body-sm text-on-surface-subtle"></div>
+          <div class="text-center">
+            <div id="selected-plate" class="font-mono text-mono-lg text-primary-navy">29-B1 123.45</div>
+            <div id="selected-desc" class="text-body-sm text-on-surface-subtle">Xe máy • Honda AirBlade (Chính chủ)</div>
+          </div>
+          <p class="text-[11px] text-text-secondary text-center">Mô phỏng hiển thị QR (Sandbox) — không phải mã ký số mật mã thực tế.</p>
+        </div>
+
+        <!-- Online Refresh Bar (Hidden when expired/locked/offline) -->
+        <div id="qr-online-footer" class="w-full flex items-center justify-between text-label-sm">
+          <span>QR động hạn 60s (1 lần) • Còn <strong id="qr-timer" class="font-mono tabular-nums">60s</strong></span>
+          <button id="refresh-qr-btn" type="button" onclick="refreshQr()" class="font-label underline flex items-center gap-sp-1 min-h-[40px]">
+            <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Làm mới mã</span>
+          </button>
+        </div>
+        <div id="qr-refresh-status" class="hidden w-full p-sp-2 rounded-lg bg-surface text-text-main text-label-sm text-center"></div>
+        <div id="qr-invalidated-log" class="hidden w-full p-sp-2 rounded-lg bg-surface/80 text-text-secondary text-[11px] font-mono text-center"></div>
+
+        <!-- Expired / Locked / Offline Action Footer -->
+        <div id="qr-alt-footer" class="hidden w-full flex flex-col gap-sp-2"></div>
+      </section>
+
+      <!-- Security & Pre-entry Checklist -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <h2 class="font-title text-card-title text-text-main" data-design-text-token="card-title">Bảo mật QR &amp; Trạng thái tài khoản</h2>
+        <p class="text-body-sm text-on-surface-subtle">Mã QR động có hiệu lực 60 giây, dùng 1 lần, tự tăng độ sáng màn hình. Khóa/mở khóa QR yêu cầu xác thực lại mật khẩu (FR-M1-09).</p>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-on-surface-subtle">Số dư ví chính</span>
+          <span class="font-mono font-bold text-text-main tabular-nums">345.000 ₫</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-on-surface-subtle">Bãi gần nhất gợi ý</span>
+          <span class="font-label text-primary-navy">SmartPark Cầu Giấy (24/120 chỗ)</span>
+        </div>
+        <div class="grid grid-cols-2 gap-sp-2 pt-sp-1">
+          <a href="./node_3578183165740388962.html" class="min-h-[48px] rounded-lg border border-border-strong text-text-main font-label text-label-sm flex items-center justify-center">Xem phiên đang gửi</a>
+          <a href="./node_8121066789322438098.html" class="min-h-[48px] rounded-lg bg-primary-navy text-on-primary-navy font-label text-label-sm flex items-center justify-center">Tìm bãi gần đây</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5-ITEM GO BOTTOM NAV -->
+    <nav aria-label="Điều hướng SmartPark Go" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="./node_287626579754530567.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Trang chủ</span>
+      </a>
+      <a href="./node_8121066789322438098.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Tìm bãi</span>
+      </a>
+      <a href="./node_16666629726945737791.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-primary-navy">
+        <span class="w-9 h-9 rounded-full bg-brand-yellow flex items-center justify-center">
+          <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="text-label-sm font-semibold">SmartPass</span>
+      </a>
+      <a href="./node_5485157272939902710.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Ví</span>
+      </a>
+      <a href="./node_12686529828463610411.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Cá nhân</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    let qrSeq = 1;
+    let currentCredential = 'SP-QR-849201-IN-01';
+    let currentState = 'online';
+    let remainingSeconds = 60;
+    let countdownTimer = null;
+    const invalidatedCredentials = [];
+    let unlockAttempts = 0;
+    const SANDBOX_UNLOCK_PW = 'SmartPark@2026';
+
+    function stopCountdown() {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    }
+
+    function renderInvalidatedLog() {
+      const el = document.getElementById('qr-invalidated-log');
+      if (!el) return;
+      if (invalidatedCredentials.length === 0) {
+        el.classList.add('hidden');
+        return;
+      }
+      el.textContent = 'Mã đã vô hiệu: ' + invalidatedCredentials.join(', ');
+      el.classList.remove('hidden');
+    }
+
+    function expireCurrentCredential() {
+      stopCountdown();
+      if (!invalidatedCredentials.includes(currentCredential)) {
+        invalidatedCredentials.push(currentCredential);
+      }
+      setQrState('expired');
+      renderInvalidatedLog();
+    }
+
+    function startCountdown(seconds) {
+      stopCountdown();
+      remainingSeconds = typeof seconds === 'number' ? seconds : 60;
+      const timerEl = document.getElementById('qr-timer');
+      if (timerEl) timerEl.textContent = remainingSeconds + 's';
+      countdownTimer = setInterval(() => {
+        if (currentState !== 'online' && currentState !== 'refresh_fail') {
+          stopCountdown();
+          return;
+        }
+        remainingSeconds -= 1;
+        if (remainingSeconds <= 0) {
+          expireCurrentCredential();
+          return;
+        }
+        const el = document.getElementById('qr-timer');
+        if (el) el.textContent = remainingSeconds + 's';
+      }, 1000);
+    }
+
+    const vehicleRegistry = {
+      '29-B1 123.45': { authorized: true, shared: false },
+      '30H-456.78': { authorized: true, shared: true },
+      '29-C1 888.66': { authorized: true, shared: false }
+    };
+
+    function setVehicleSharingStatus(plate, isAuthorized) {
+      if (!vehicleRegistry[plate]) vehicleRegistry[plate] = { authorized: isAuthorized, shared: true };
+      vehicleRegistry[plate].authorized = isAuthorized;
+    }
+
+    function selectVehicle(plate, desc, mode, sharedInfo, btn, opts) {
+      document.querySelectorAll('.veh-btn').forEach(b => {
+        b.className = 'veh-btn min-h-[52px] p-sp-3 rounded-lg border border-border-default bg-surface text-left flex items-center justify-between gap-sp-2';
+      });
+      if (btn) {
+        btn.className = 'veh-btn min-h-[52px] p-sp-3 rounded-lg border-2 border-action-blue bg-action-tint text-left flex items-center justify-between gap-sp-2';
+      }
+      document.getElementById('selected-plate').textContent = plate;
+      document.getElementById('selected-desc').textContent = desc;
+      document.getElementById('pass-mode-badge').textContent = mode;
+      const ctx = document.getElementById('shared-ctx');
+      if (sharedInfo) {
+        ctx.innerHTML = sharedInfo;
+        ctx.classList.remove('hidden');
+      } else {
+        ctx.classList.add('hidden');
+      }
+
+      const prevCred = currentCredential;
+      if (prevCred && !invalidatedCredentials.includes(prevCred)) {
+        invalidatedCredentials.push(prevCred);
+      }
+
+      const vInfo = vehicleRegistry[plate] || { authorized: false };
+      const rs = document.getElementById('qr-refresh-status');
+      const pill = document.getElementById('qr-status-pill');
+      const visual = document.getElementById('qr-visual');
+      const msg = document.getElementById('qr-state-msg');
+      const onlineFooter = document.getElementById('qr-online-footer');
+
+      if (!vInfo.authorized || (opts && opts.revoked)) {
+        stopCountdown();
+        currentState = 'unauthorized';
+        pill.className = 'px-sp-3 py-sp-1 rounded-full bg-error-bg text-on-error-bg font-label text-label-sm flex items-center gap-sp-1';
+        pill.textContent = 'Không có quyền sử dụng xe';
+        visual.classList.add('hidden');
+        msg.textContent = 'Quyền sử dụng / chia sẻ xe ' + plate + ' đã bị thu hồi hoặc chưa được duyệt. Mã cũ (' + prevCred + ') đã vô hiệu.';
+        msg.classList.remove('hidden');
+        onlineFooter.classList.add('hidden');
+        rs.className = 'w-full p-sp-2 rounded-lg bg-error-bg text-on-error-bg text-label-sm text-center';
+        rs.textContent = 'Từ chối cấp mã QR cho xe ' + plate + ' (Quyền U23 đã thu hồi).';
+        rs.classList.remove('hidden');
+        renderInvalidatedLog();
+        return;
+      }
+
+      if (opts && opts.simulateFailure) {
+        stopCountdown();
+        visual.classList.add('hidden');
+        msg.textContent = 'Không thể cấp mã QR cho xe ' + plate + ' do lỗi kết nối Sandbox. Mã cũ (' + prevCred + ') đã vô hiệu.';
+        msg.classList.remove('hidden');
+        onlineFooter.classList.add('hidden');
+        rs.className = 'w-full p-sp-2 rounded-lg bg-error-bg text-on-error-bg text-label-sm text-center';
+        rs.textContent = 'Lỗi cấp mã QR cho xe ' + plate + ' (Sandbox). Vui lòng thử lại.';
+        rs.classList.remove('hidden');
+        renderInvalidatedLog();
+        return;
+      }
+
+      qrSeq += 1;
+      const plateTag = plate.replace(/[^A-Z0-9]/gi, '').slice(-4) || 'VEH';
+      currentCredential = 'SP-QR-849201-' + plateTag + '-' + String(qrSeq).padStart(2, '0');
+      if (currentState === 'offline') {
+        setQrState('offline');
+      } else {
+        setQrState('online');
+      }
+      rs.className = 'w-full p-sp-2 rounded-lg bg-success-bg text-on-success-bg text-label-sm text-center';
+      rs.textContent = 'Đã đổi sang xe ' + plate + ' • Cấp mã mới ' + currentCredential + ' (hủy mã cũ ' + prevCred + ').';
+      rs.classList.remove('hidden');
+    }
+
+    function updateConnectivity(isOnline) {
+      const badge = document.getElementById('conn-badge');
+      if (isOnline) {
+        badge.className = 'px-sp-3 min-h-[36px] rounded-full bg-success-bg text-on-success-bg font-label text-label-sm flex items-center gap-sp-1 shrink-0';
+        badge.innerHTML = '<i data-lucide="wifi" class="w-4 h-4" aria-hidden="true"></i><span>Trực tuyến</span>';
+      } else {
+        badge.className = 'px-sp-3 min-h-[36px] rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm flex items-center gap-sp-1 shrink-0';
+        badge.innerHTML = '<i data-lucide="wifi-off" class="w-4 h-4" aria-hidden="true"></i><span>Ngoại tuyến</span>';
+      }
+      if (typeof lucide !== 'undefined') window.lucide && window.lucide.createIcons();
+    }
+
+    function setQrState(st) {
+      currentState = st;
+      const card = document.getElementById('qr-card');
+      const pill = document.getElementById('qr-status-pill');
+      const visual = document.getElementById('qr-visual');
+      const codeText = document.getElementById('qr-code-text');
+      const msg = document.getElementById('qr-state-msg');
+      const onlineFooter = document.getElementById('qr-online-footer');
+      const refreshStatus = document.getElementById('qr-refresh-status');
+      const altFooter = document.getElementById('qr-alt-footer');
+      refreshStatus.classList.add('hidden');
+
+      if (st === 'online' || st === 'refresh_fail') {
+        updateConnectivity(true);
+        card.className = 'bg-brand-yellow text-on-brand-yellow rounded-2xl p-sp-5 flex flex-col items-center gap-sp-4 shadow-sm';
+        pill.className = 'px-sp-3 py-sp-1 rounded-full bg-surface text-primary-navy font-label text-label-sm flex items-center gap-sp-1';
+        pill.textContent = 'QR Online • Sẵn sàng vào cổng';
+        visual.classList.remove('hidden');
+        codeText.textContent = currentCredential;
+        msg.classList.add('hidden');
+        onlineFooter.classList.remove('hidden');
+        altFooter.classList.add('hidden');
+        startCountdown(60);
+      } else if (st === 'expired') {
+        stopCountdown();
+        updateConnectivity(true);
+        card.className = 'bg-warning-bg text-on-warning-bg rounded-2xl p-sp-5 flex flex-col items-center gap-sp-4 border border-warning';
+        pill.className = 'px-sp-3 py-sp-1 rounded-full bg-surface text-on-warning-bg font-label text-label-sm flex items-center gap-sp-1';
+        pill.textContent = 'QR đã hết hạn (quá 60 giây)';
+        visual.classList.add('hidden');
+        msg.textContent = 'Mã ' + currentCredential + ' đã hết hiệu lực và không thể dùng lại. Vui lòng tạo mã QR mới.';
+        msg.classList.remove('hidden');
+        onlineFooter.classList.add('hidden');
+        altFooter.classList.remove('hidden');
+        altFooter.innerHTML = '<button type="button" onclick="refreshQrFromExpired()" class="w-full min-h-[48px] rounded-xl bg-action-blue text-on-action-blue font-label text-label-md">Tạo mã QR động mới</button>';
+      } else if (st === 'locked') {
+        stopCountdown();
+        updateConnectivity(true);
+        card.className = 'bg-error-bg text-on-error-bg rounded-2xl p-sp-5 flex flex-col items-center gap-sp-4 border border-error';
+        pill.className = 'px-sp-3 py-sp-1 rounded-full bg-surface text-on-error-bg font-label text-label-sm flex items-center gap-sp-1';
+        pill.textContent = 'QR đang bị khóa bảo mật';
+        visual.classList.add('hidden');
+        msg.textContent = 'SmartPass đang tạm khóa theo yêu cầu chủ tài khoản hoặc cảnh báo thiết bị (U25). Nhập mật khẩu đăng nhập (Sandbox: SmartPark@2026) để mở khóa.';
+        msg.classList.remove('hidden');
+        onlineFooter.classList.add('hidden');
+        altFooter.classList.remove('hidden');
+        altFooter.innerHTML = '<div class="flex flex-col gap-sp-2"><div class="flex gap-sp-2"><input id="unlock-pw" type="password" aria-label="Mật khẩu mở khóa SmartPass" placeholder="Mật khẩu mở khóa (Sandbox)" autocomplete="off" class="flex-1 min-h-[44px] px-sp-3 rounded-lg bg-surface border border-border-strong text-text-main text-body-sm"><button type="button" onclick="attemptUnlockQr()" class="min-h-[44px] px-sp-4 rounded-lg bg-primary-navy text-on-primary-navy font-label text-label-sm shrink-0">Mở khóa</button></div><div id="unlock-feedback" class="hidden text-label-sm font-label"></div></div>';
+      } else {
+        stopCountdown();
+        updateConnectivity(false);
+        card.className = 'bg-surface-subtle text-text-main rounded-2xl p-sp-5 flex flex-col items-center gap-sp-4 border border-border-strong';
+        pill.className = 'px-sp-3 py-sp-1 rounded-full bg-surface text-text-main font-label text-label-sm flex items-center gap-sp-1';
+        pill.textContent = 'Ngoại tuyến • Phiếu dự phòng đã duyệt';
+        visual.classList.remove('hidden');
+        codeText.textContent = 'OFF-849-201 (Phiếu dự phòng Sandbox)';
+        msg.textContent = 'Đã tắt làm mới QR online do mất kết nối mạng. Bảo vệ quét mã dự phòng ngoại tuyến này tại A17.';
+        msg.classList.remove('hidden');
+        onlineFooter.classList.add('hidden');
+        altFooter.classList.remove('hidden');
+        altFooter.innerHTML = '<a href="./node_16933917271016208800.html" class="w-full min-h-[48px] rounded-xl bg-primary-navy text-on-primary-navy font-label text-label-md flex items-center justify-center">Mở chi tiết Phiếu dự phòng Offline (U16) →</a>';
+      }
+      renderInvalidatedLog();
+    }
+
+    function attemptUnlockQr() {
+      const pw = (document.getElementById('unlock-pw').value || '').trim();
+      const fb = document.getElementById('unlock-feedback');
+      fb.classList.remove('hidden');
+      if (!pw) {
+        fb.className = 'text-label-sm font-label text-error';
+        fb.textContent = 'Vui lòng nhập mật khẩu để xác thực mở khóa QR (FR-M1-09).';
+        return;
+      }
+      if (pw !== SANDBOX_UNLOCK_PW) {
+        unlockAttempts += 1;
+        if (unlockAttempts >= 3) {
+          fb.className = 'text-label-sm font-label text-error';
+          fb.textContent = 'Sandbox: Sai mật khẩu quá 3 lần. Tài khoản tạm khóa mở QR 15 phút.';
+          document.getElementById('unlock-pw').disabled = true;
+        } else {
+          fb.className = 'text-label-sm font-label text-error';
+          fb.textContent = 'Sandbox: Mật khẩu không chính xác (còn ' + (3 - unlockAttempts) + ' lần thử).';
+        }
+        return;
+      }
+      unlockAttempts = 0;
+      const oldCred = currentCredential;
+      if (!invalidatedCredentials.includes(oldCred)) invalidatedCredentials.push(oldCred);
+      qrSeq += 1;
+      currentCredential = 'SP-QR-849201-IN-' + String(qrSeq).padStart(2, '0');
+      setQrState('online');
+      const rs = document.getElementById('qr-refresh-status');
+      rs.className = 'w-full p-sp-2 rounded-lg bg-success-bg text-on-success-bg text-label-sm text-center';
+      rs.textContent = 'Mở khóa Sandbox thành công • Cấp mã mới ' + currentCredential + ' (hủy mã cũ ' + oldCred + ').';
+      rs.classList.remove('hidden');
+    }
+
+    function refreshQrFromExpired() {
+      const oldCred = currentCredential;
+      if (!invalidatedCredentials.includes(oldCred)) invalidatedCredentials.push(oldCred);
+      qrSeq += 1;
+      currentCredential = 'SP-QR-849201-IN-' + String(qrSeq).padStart(2, '0');
+      setQrState('online');
+      const rs = document.getElementById('qr-refresh-status');
+      rs.className = 'w-full p-sp-2 rounded-lg bg-success-bg text-on-success-bg text-label-sm text-center';
+      rs.textContent = 'Đã cấp mã mới ' + currentCredential + ' (hạn 60s) • Mã cũ ' + oldCred + ' đã vô hiệu.';
+      rs.classList.remove('hidden');
+    }
+
+    function refreshQr(opts) {
+      const btn = document.getElementById('refresh-qr-btn');
+      const rs = document.getElementById('qr-refresh-status');
+      btn.disabled = true;
+      rs.className = 'w-full p-sp-2 rounded-lg bg-action-tint text-on-action-tint text-label-sm text-center';
+      rs.textContent = 'Đang yêu cầu cấp mã QR động mới (Sandbox)...';
+      rs.classList.remove('hidden');
+
+      if (currentState === 'refresh_fail' || (opts && opts.simulateFailure)) {
+        btn.disabled = false;
+        rs.className = 'w-full p-sp-2 rounded-lg bg-error-bg text-on-error-bg text-label-sm text-center';
+        rs.textContent = 'Lỗi làm mới mã QR (Sandbox): Không thể kết nối máy chủ. Mã cũ chưa bị thay thế; có thể chuyển sang Phiếu dự phòng Offline nếu mất mạng.';
+        return;
+      }
+
+      const prevCred = currentCredential;
+      if (!invalidatedCredentials.includes(prevCred)) invalidatedCredentials.push(prevCred);
+      qrSeq += 1;
+      currentCredential = 'SP-QR-849201-IN-' + String(qrSeq).padStart(2, '0');
+      document.getElementById('qr-code-text').textContent = currentCredential;
+      startCountdown(60);
+      renderInvalidatedLog();
+      rs.className = 'w-full p-sp-2 rounded-lg bg-success-bg text-on-success-bg text-label-sm text-center';
+      rs.textContent = 'Đã cấp ' + currentCredential + ' (hạn 60s) • Mã trước đó (' + prevCred + ') đã bị hủy hiệu lực.';
+      btn.disabled = false;
+    }
+
+    (function initU05DemoState() {
+      const st = new URLSearchParams(window.location.search).get('demoState');
+      if (st && ['online', 'expired', 'locked', 'offline', 'refresh_fail'].includes(st)) {
+        const b = document.getElementById('u05-demo-banner');
+        b.textContent = 'CHẾ ĐỘ DEMO QA (từ QaDemoWorkspace): Đang mô phỏng trạng thái "' + st + '". Khách hàng thực chỉ thấy trạng thái hợp lệ hiện hành.';
+        b.classList.remove('hidden');
+        setQrState(st);
+      } else {
+        setQrState('online');
+      }
+    })();
+  </script>
+
+
+</body></html>

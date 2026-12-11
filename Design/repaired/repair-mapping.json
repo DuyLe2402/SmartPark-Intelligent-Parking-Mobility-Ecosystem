@@ -1,0 +1,578 @@
+{
+  "generated_at_utc": "2026-12-11T05:17:07.971Z",
+  "baseline_preserved": true,
+  "stitch_sync_status": "PENDING_HUMAN_APPROVAL",
+  "repairs_applied": {
+    "DEF_001_relative_links_rewritten": 1480,
+    "DEF_001_unique_targets_mapped": 112,
+    "DEF_001_unique_targets_unmapped": 2,
+    "DEF_002_lucide_offline_guards": 160,
+    "DEF_004_html_titles_aligned": 7
+  },
+  "unmapped_hrefs": [
+    "../gate-g02-display/GateDisplay.html",
+    "../gate-g01-simulator/GateSimulator.html"
+  ],
+  "link_mapping": {
+    "../control-s02-dashboard/ControlDashboard.html": {
+      "target": "node_1437820164804706316",
+      "title": "CONTROL / S02 / DESKTOP / DEFAULT",
+      "score": 113
+    },
+    "../control-s18-partner360/ControlPartner360.html": {
+      "target": "node_5022235477781533474",
+      "title": "CONTROL / S18 / DESKTOP / PARTNER-DIRECTORY",
+      "score": 73
+    },
+    "../control-s22-sessions/ControlSessions.html": {
+      "target": "node_4199672999403102409",
+      "title": "CONTROL / S21-S24-S50 / DESKTOP / SESSIONS",
+      "score": 100
+    },
+    "../control-s25-customers/ControlCustomers.html": {
+      "target": "node_6737856968066337485",
+      "title": "CONTROL / S25-S28 / DESKTOP / USERS-RBAC",
+      "score": 58
+    },
+    "../control-s30-finance/ControlFinance.html": {
+      "target": "node_6864985248073836899",
+      "title": "CONTROL / S30-S37 / DESKTOP / FINANCE",
+      "score": 66
+    },
+    "../control-s38-support-mkt/ControlSupportMarketing.html": {
+      "target": "node_3953479063846087027",
+      "title": "CONTROL / S38-S41 / DESKTOP / SUPPORT-MKT",
+      "score": 74
+    },
+    "../control-s42-tech-security/ControlTechSecurity.html": {
+      "target": "node_8067079640364546682",
+      "title": "CONTROL / S42-S48 / DESKTOP / TECH-SECURITY",
+      "score": 74
+    },
+    "../control-s01-auth/ControlAuth.html": {
+      "target": "node_15296988126044719137",
+      "title": "CONTROL / S01 / DESKTOP / AUTH",
+      "score": 81
+    },
+    "../control-s16-workcenter/ControlWorkCenter.html": {
+      "target": "node_14896654492229763591",
+      "title": "CONTROL / S16-S17 / DESKTOP / WORK-CENTER",
+      "score": 58
+    },
+    "../partner-a01-desktop/PartnerDesktopDashboard.html": {
+      "target": "node_2037338623909492695",
+      "title": "PARTNER / A01 / DESKTOP / DEFAULT",
+      "score": 73
+    },
+    "../partner-a02-operations/PartnerOperations.html": {
+      "target": "node_4223319350630992402",
+      "title": "PARTNER / A02 / DESKTOP / FACILITY-INFO",
+      "score": 58
+    },
+    "../partner-a13-customers/PartnerCustomersResidential.html": {
+      "target": "node_5514227465442112429",
+      "title": "PARTNER / A13-A19-A44-A49 / DESKTOP / CUSTOMERS-RESIDENTIAL",
+      "score": 51
+    },
+    "../partner-a20-finance/PartnerFinance.html": {
+      "target": "node_13851275216317356933",
+      "title": "PARTNER / A20 / DESKTOP / COMPLAINT-DETAIL",
+      "score": 58
+    },
+    "../partner-a28-services-staff/PartnerServicesStaff.html": {
+      "target": "node_18188702194916381368",
+      "title": "PARTNER / A28-A35 / DESKTOP / SERVICES-STAFF",
+      "score": 59
+    },
+    "../partner-a36-settings-devices/PartnerSettingsDevices.html": {
+      "target": "node_121362984494524655",
+      "title": "PARTNER / A36-A42 / DESKTOP / SETTINGS-DEVICES",
+      "score": 59
+    },
+    "../partner-a00-auth/PartnerAuth.html": {
+      "target": "node_4735598591713623326",
+      "title": "PARTNER / A00 / DESKTOP / AUTH",
+      "score": 66
+    },
+    "../partner-a07-exit/PartnerMobileExit.html": {
+      "target": "node_4411588282608944603",
+      "title": "PARTNER / A05-A06 / MOBILE / VEHICLE-EXIT",
+      "score": 73
+    },
+    "../partner-a44-residential/PartnerDesktopResidential.html": {
+      "target": "node_6605143496200799420",
+      "title": "PARTNER / A44 / DESKTOP / ROOM-DETAIL",
+      "score": 73
+    },
+    "../partner-a06-entry/PartnerMobileEntry.html": {
+      "target": "node_11855133237828773989",
+      "title": "PARTNER / A06 / MOBILE / VEHICLE-ENTRY",
+      "score": 131
+    },
+    "../partner-a04-mobile-lookup/PartnerMobileLookup.html": {
+      "target": "node_5704602200959499601",
+      "title": "PARTNER / A04 / MOBILE / ACTIVE-VEHICLES",
+      "score": 73
+    },
+    "../partner-a07-mobile-temp-ticket/PartnerMobileTempTicket.html": {
+      "target": "node_4989851634955451107",
+      "title": "PARTNER / A07 / MOBILE / TEMP-TICKET",
+      "score": 89
+    },
+    "../partner-a26-mobile-topup/PartnerMobileTopup.html": {
+      "target": "node_2532848987535438461",
+      "title": "PARTNER / A26 / MOBILE / ASSISTED-TOPUP",
+      "score": 81
+    },
+    "../partner-a46-mobile-fees/PartnerMobileResidentialFees.html": {
+      "target": "node_6391489782712751987",
+      "title": "PARTNER / A46 / MOBILE / RESIDENTIAL-FEES",
+      "score": 81
+    },
+    "../partner-a43-mobile-home/PartnerMobileHome.html": {
+      "target": "node_1993024854006893902",
+      "title": "PARTNER / A43 / MOBILE / OWNER",
+      "score": 113
+    },
+    "../partner-a43-mobile-ops/PartnerMobileOps.html": {
+      "target": "node_12123057034421973508",
+      "title": "PARTNER / A43 / MOBILE / OPS-TAB",
+      "score": 121
+    },
+    "../partner-a43-mobile-customers/PartnerMobileCustomers.html": {
+      "target": "node_568096374730410222",
+      "title": "PARTNER / A43 / MOBILE / CUSTOMERS-TAB",
+      "score": 121
+    },
+    "../partner-a43-mobile-finance/PartnerMobileFinance.html": {
+      "target": "node_12439737410320558094",
+      "title": "PARTNER / A43 / MOBILE / FINANCE-TAB",
+      "score": 121
+    },
+    "../partner-a43-mobile-more/PartnerMobileMore.html": {
+      "target": "node_6062582853043411659",
+      "title": "PARTNER / A43 / MOBILE / MORE-TAB",
+      "score": 121
+    },
+    "../go-u13-notifications/GoMobileNotifications.html": {
+      "target": "node_9542588718989635468",
+      "title": "GO / U13 / MOBILE / NOTIFICATIONS",
+      "score": 81
+    },
+    "../go-u19-topup/GoMobileTopup.html": {
+      "target": "node_15706737315730918787",
+      "title": "GO / U19 / MOBILE / TOPUP-PACKAGES",
+      "score": 81
+    },
+    "../go-u29-smartpass/GoMobileSmartPass.html": {
+      "target": "node_16666629726945737791",
+      "title": "GO / U29 / MOBILE / ACTIVE-SESSION",
+      "score": 73
+    },
+    "../go-u10-payment/GoMobilePayment.html": {
+      "target": "node_2805287465808881934",
+      "title": "GO / U10 / MOBILE / PAYMENT",
+      "score": 81
+    },
+    "../go-u05-discover/GoMobileDiscover.html": {
+      "target": "node_8121066789322438098",
+      "title": "GO / U05 / MOBILE / SMARTPASS READY FOR ENTRY",
+      "score": 73
+    },
+    "../go-u18-booking/GoMobileBooking.html": {
+      "target": "node_4613376078170215109",
+      "title": "GO / U18-U24 / MOBILE / BOOKING-CHECKOUT",
+      "score": 66
+    },
+    "../go-u12-passes-vehicles/GoMobilePassesVehicles.html": {
+      "target": "node_1481049108221868232",
+      "title": "GO / U09-U12-U25-U28 / MOBILE / PASSES-VEHICLES",
+      "score": 74
+    },
+    "../go-u40-residential/GoMobileResidential.html": {
+      "target": "node_836093093199239198",
+      "title": "GO / U40 / MOBILE / RESIDENTIAL ROOM ASSOCIATION & APPROVAL",
+      "score": 81
+    },
+    "../go-u20-packages/GoMobilePackages.html": {
+      "target": "node_16187231924955365400",
+      "title": "GO / U20-U21-U35 / MOBILE / PACKAGES-SERVICES",
+      "score": 66
+    },
+    "../go-u33-utilities/GoMobileUtilities.html": {
+      "target": "node_14360150252471914755",
+      "title": "GO / U33 / MOBILE / UTILITIES",
+      "score": 81
+    },
+    "../go-u00-home/GoMobileHome.html": {
+      "target": "node_287626579754530567",
+      "title": "GO / U00 / MOBILE / DEFAULT",
+      "score": 113
+    },
+    "../go-u17-wallet/GoMobileWallet.html": {
+      "target": "node_5485157272939902710",
+      "title": "GO / U17 / MOBILE / WALLET",
+      "score": 81
+    },
+    "../go-u30-profile/GoMobileProfile.html": {
+      "target": "node_12686529828463610411",
+      "title": "GO / U30 / MOBILE / CREDIT-REPAYMENT",
+      "score": 73
+    },
+    "../go-u09-parking-history/GoMobileParkingHistory.html": {
+      "target": "node_894250011957075766",
+      "title": "GO / U09 / MOBILE / PARKING-HISTORY",
+      "score": 89
+    },
+    "../go-u15-pickup-auth/GoMobilePickupAuth.html": {
+      "target": "node_16786119984548024939",
+      "title": "GO / U15 / MOBILE / PICKUP-AUTH",
+      "score": 89
+    },
+    "../go-u16-offline-voucher/GoMobileOfflineVoucher.html": {
+      "target": "node_16933917271016208800",
+      "title": "GO / U16 / MOBILE / OFFLINE-VOUCHER",
+      "score": 89
+    },
+    "../go-u11-transactions/GoMobileTransactions.html": {
+      "target": "node_1003296288287014686",
+      "title": "GO / U11-U31-U38 / MOBILE / TRANSACTIONS-RECEIPTS",
+      "score": 66
+    },
+    "../go-u30-credit/GoMobileCredit.html": {
+      "target": "node_12686529828463610411",
+      "title": "GO / U30 / MOBILE / CREDIT-REPAYMENT",
+      "score": 81
+    },
+    "../go-u32-smartpay/GoMobileSmartPay.html": {
+      "target": "node_2805287465808882808",
+      "title": "GO / U32 / MOBILE / PUBLIC-SMARTPAY",
+      "score": 81
+    },
+    "../partner-a17-mobile-offline/PartnerMobileOffline.html": {
+      "target": "node_9333253274647189718",
+      "title": "PARTNER / A17-A40 / MOBILE / OFFLINE-SYNC",
+      "score": 66
+    },
+    "../partner-a13-mobile-ops-utils/PartnerMobileOpsUtils.html": {
+      "target": "node_408083445799156966",
+      "title": "PARTNER / A13-A41 / MOBILE / OPS-UTILITIES",
+      "score": 66
+    },
+    "../partner-a05-mobile-session/PartnerMobileSessionDetail.html": {
+      "target": "node_1839469372082599463",
+      "title": "PARTNER / A05 / MOBILE / SESSION-DETAIL",
+      "score": 81
+    },
+    "../partner-a44-mobile-rooms/PartnerMobileRooms.html": {
+      "target": "node_490228884004563021",
+      "title": "PARTNER / A44 / MOBILE / ROOMS",
+      "score": 81
+    },
+    "../partner-a45-mobile-residents/PartnerMobileResidents.html": {
+      "target": "node_13974060570578866085",
+      "title": "PARTNER / A45 / MOBILE / RESIDENTS-VEHICLES",
+      "score": 81
+    },
+    "../partner-a10-mobile-passes/PartnerMobilePasses.html": {
+      "target": "node_688376996027387921",
+      "title": "PARTNER / A10-A35 / MOBILE / PASSES-RENEWAL",
+      "score": 66
+    },
+    "../partner-a47-mobile-visitors/PartnerMobileVisitors.html": {
+      "target": "node_4575633671482224676",
+      "title": "PARTNER / A47 / MOBILE / VISITORS",
+      "score": 81
+    },
+    "../partner-a48-mobile-room-change/PartnerMobileRoomChange.html": {
+      "target": "node_15014701382237635845",
+      "title": "PARTNER / A48 / MOBILE / ROOM-CHANGE-MOVEOUT",
+      "score": 89
+    },
+    "../partner-a49-mobile-reminders/PartnerMobileReminders.html": {
+      "target": "node_13310764026130229251",
+      "title": "PARTNER / A49 / MOBILE / FEE-REMINDERS",
+      "score": 81
+    },
+    "../partner-a18-mobile-shifts/PartnerMobileShifts.html": {
+      "target": "node_559512773525294931",
+      "title": "PARTNER / A18-A34 / MOBILE / SHIFTS-CASH",
+      "score": 66
+    },
+    "../partner-a27-mobile-manager/PartnerMobileManagerHome.html": {
+      "target": "node_4341543660319019353",
+      "title": "PARTNER / A27-A43 / MOBILE / MANAGER-HOME",
+      "score": 66
+    },
+    "../partner-a27-mobile-guard/PartnerMobileGuardHome.html": {
+      "target": "node_18437614202878094431",
+      "title": "PARTNER / A27-A43 / MOBILE / GUARD-HOME",
+      "score": 66
+    },
+    "../go-u03-forgot-password/GoMobileForgotPassword.html": {
+      "target": "node_7617780839519688302",
+      "title": "GO / U03 / MOBILE / FORGOT-PASSWORD",
+      "score": 89
+    },
+    "../go-u25-security/GoMobileSecurity.html": {
+      "target": "node_2389351076645822686",
+      "title": "GO / U14-U25-U34-U37 / MOBILE / SECURITY-SUPPORT",
+      "score": 66
+    },
+    "../go-u01-register/GoMobileRegister.html": {
+      "target": "node_2623880042176547124",
+      "title": "GO / U01 / MOBILE / REGISTER",
+      "score": 81
+    },
+    "../go-u39-connectivity/GoMobileConnectivity.html": {
+      "target": "node_3416595549421994066",
+      "title": "GO / U39 / MOBILE / CONNECTIVITY",
+      "score": 81
+    },
+    "../go-u26-facility-detail/GoMobileFacilityDetail.html": {
+      "target": "node_8894950704002109840",
+      "title": "GO / U26-U28 / MOBILE / FACILITY-RESERVATIONS",
+      "score": 74
+    },
+    "../go-u12-monthly-pass-purchase/GoMobileMonthlyPassPurchase.html": {
+      "target": "node_2978311463885042051",
+      "title": "GO / U12 / MOBILE / MONTHLY PASS PURCHASE & RENEWAL",
+      "score": 97
+    },
+    "../go-u04-account-detail/GoMobileAccountDetail.html": {
+      "target": "node_9150993099315958563",
+      "title": "GO / U04 / MOBILE / PROFILE-SMARTID",
+      "score": 73
+    },
+    "../go-u23-family/GoMobileFamily.html": {
+      "target": "node_16090786899767020349",
+      "title": "GO / U23 / MOBILE / FAMILY-SHARING",
+      "score": 81
+    },
+    "../go-u22-loyalty/GoMobileLoyalty.html": {
+      "target": "node_7230519999773064953",
+      "title": "GO / U22-U24-U36 / MOBILE / LOYALTY-REVIEWS",
+      "score": 66
+    },
+    "../go-u01-auth/GoMobileAuth.html": {
+      "target": "node_2623880042176547124",
+      "title": "GO / U01 / MOBILE / REGISTER",
+      "score": 73
+    },
+    "../partner-a06-desktop-gate/PartnerDesktopGate.html": {
+      "target": "node_2815571989904623096",
+      "title": "PARTNER / A06 / DESKTOP / GATE-EXCEPTION",
+      "score": 81
+    },
+    "../partner-a21-settlements/PartnerDesktopSettlements.html": {
+      "target": "node_713098862771685306",
+      "title": "PARTNER / A20-A27 / DESKTOP / FINANCE-SETTLEMENTS",
+      "score": 58
+    },
+    "../partner-a28-pricing-services/PartnerDesktopPricingServices.html": {
+      "target": "node_6777023043456261803",
+      "title": "PARTNER / A28-A32 / DESKTOP / PRICING-SERVICES",
+      "score": 74
+    },
+    "../partner-a33-staff-shifts/PartnerDesktopStaffShifts.html": {
+      "target": "node_3912915889141797818",
+      "title": "PARTNER / A33-A35 / DESKTOP / STAFF-SHIFTS",
+      "score": 74
+    },
+    "../partner-a36-facility-devices/PartnerDesktopFacilityDevices.html": {
+      "target": "node_7538386839451545720",
+      "title": "PARTNER / A36-A40 / DESKTOP / FACILITY-DEVICES",
+      "score": 74
+    },
+    "../partner-a41-reports-support/PartnerDesktopReportsSupport.html": {
+      "target": "node_9013687502405354841",
+      "title": "PARTNER / A11-A12-A41-A42 / DESKTOP / REPORTS-SUPPORT",
+      "score": 74
+    },
+    "../partner-a13-passes/PartnerDesktopPasses.html": {
+      "target": "node_7906659632763650371",
+      "title": "PARTNER / A13-A19 / DESKTOP / PASSES-CUSTOMERS",
+      "score": 66
+    },
+    "../go-u19-assisted-topup/GoMobileAssistedTopup.html": {
+      "target": "node_15706737315730918787",
+      "title": "GO / U19 / MOBILE / TOPUP-PACKAGES",
+      "score": 81
+    },
+    "../go-u19-topup-review/GoMobileTopupReview.html": {
+      "target": "node_15706737315730918787",
+      "title": "GO / U19 / MOBILE / TOPUP-PACKAGES",
+      "score": 81
+    },
+    "../control-accountant-finance/ControlAccountantFinance.html": {
+      "target": "node_13797803821174204921",
+      "title": "CONTROL / S30-S37 / DESKTOP / ACCOUNTANT-SESSION",
+      "score": 100
+    },
+    "../control-support-agent/ControlSupportAgent.html": {
+      "target": "node_3379361739522196778",
+      "title": "CONTROL / S38-S41 / DESKTOP / SUPPORT-SESSION",
+      "score": 100
+    },
+    "../go-u05-smartpass-entry/GoMobileSmartPassEntry.html": {
+      "target": "node_8121066789322438098",
+      "title": "GO / U05 / MOBILE / SMARTPASS READY FOR ENTRY",
+      "score": 89
+    },
+    "../go-u40-residential-association/GoMobileResidentialAssociation.html": {
+      "target": "node_836093093199239198",
+      "title": "GO / U40 / MOBILE / RESIDENTIAL ROOM ASSOCIATION & APPROVAL",
+      "score": 89
+    },
+    "../control-c10-employee-directory/ControlEmployeeDirectory.html": {
+      "target": "node_6150162496731308386",
+      "title": "CONTROL / S28 / DESKTOP / EMPLOYEE-DIRECTORY",
+      "score": 31
+    },
+    "../control-c02-owner-directory/ControlOwnerDirectory.html": {
+      "target": "node_12401228145323002958",
+      "title": "CONTROL / S04 / DESKTOP / OWNER-DIRECTORY",
+      "score": 31
+    },
+    "../control-c03-account-detail/ControlAccountDetail.html": {
+      "target": "node_7337618562189412300",
+      "title": "CONTROL / S04 / DESKTOP / ACCOUNT-DETAIL",
+      "score": 31
+    },
+    "../control-c01-customer-directory/ControlCustomerDirectory.html": {
+      "target": "node_14611621120572892609",
+      "title": "CONTROL / S04 / DESKTOP / CUSTOMER-DIRECTORY",
+      "score": 31
+    },
+    "../control-s03-contracts-lots/ControlContractsLots.html": {
+      "target": "node_15198865406317517445",
+      "title": "CONTROL / S03-S04-S49 / DESKTOP / CONTRACTS-LOTS",
+      "score": 74
+    },
+    "../control-c05-lot-approval/ControlLotApprovalDetail.html": {
+      "target": "node_4840938329470607138",
+      "title": "CONTROL / S03 / DESKTOP / LOT-APPROVAL",
+      "score": 31
+    },
+    "../control-c04-lot-applications/ControlLotApplications.html": {
+      "target": "node_12814880513350832373",
+      "title": "CONTROL / S03 / DESKTOP / LOT-APPLICATIONS",
+      "score": 31
+    },
+    "../control-c07-contract-detail/ControlContractDetail.html": {
+      "target": "node_6177632501151404543",
+      "title": "CONTROL / S19 / DESKTOP / CONTRACT-DETAIL",
+      "score": 31
+    },
+    "../control-c06-partner-directory/ControlPartnerDirectory.html": {
+      "target": "node_12401228145323002958",
+      "title": "CONTROL / S04 / DESKTOP / OWNER-DIRECTORY",
+      "score": 100
+    },
+    "../control-c09-commission-config/ControlCommissionConfig.html": {
+      "target": "node_17847426503204946884",
+      "title": "CONTROL / S09 / DESKTOP / COMMISSION-CONFIG",
+      "score": 31
+    },
+    "../control-c08-platform-packages/ControlPlatformPackages.html": {
+      "target": "node_17847426503204949196",
+      "title": "CONTROL / S09 / DESKTOP / PLATFORM-PACKAGES",
+      "score": 31
+    },
+    "../control-c12-permission-matrix/ControlPermissionMatrix.html": {
+      "target": "node_9925166442438470030",
+      "title": "CONTROL / S28 / DESKTOP / PERMISSION-MATRIX",
+      "score": 31
+    },
+    "../control-c11-employee-role/ControlEmployeeRole.html": {
+      "target": "node_4225927560751908559",
+      "title": "CONTROL / S28 / DESKTOP / EMPLOYEE-ROLE",
+      "score": 31
+    },
+    "../partner-p02-gate-config/PartnerGateConfig.html": {
+      "target": "node_4796161504633156130",
+      "title": "PARTNER / A02 / DESKTOP / GATE-CONFIG",
+      "score": 100
+    },
+    "../partner-p01-facility-info/PartnerFacilityInfo.html": {
+      "target": "node_4223319350630992402",
+      "title": "PARTNER / A02 / DESKTOP / FACILITY-INFO",
+      "score": 100
+    },
+    "../partner-p04-employee-role/PartnerEmployeeRole.html": {
+      "target": "node_14056743067802401337",
+      "title": "PARTNER / A03 / DESKTOP / EMPLOYEE-ROLE",
+      "score": 100
+    },
+    "../partner-p03-employee-directory/PartnerEmployeeDirectory.html": {
+      "target": "node_11600165486484766031",
+      "title": "PARTNER / A03 / DESKTOP / EMPLOYEE-DIRECTORY",
+      "score": 100
+    },
+    "../partner-p09-vehicle-evidence/PartnerVehicleEvidence.html": {
+      "target": "node_5786984152464003652",
+      "title": "PARTNER / A14-A16 / DESKTOP / VEHICLE-EVIDENCE",
+      "score": 100
+    },
+    "../partner-p05-session-detail/PartnerSessionDetail.html": {
+      "target": "node_17233639373891255371",
+      "title": "PARTNER / A05 / DESKTOP / SESSION-DETAIL",
+      "score": 100
+    },
+    "../partner-p20-room-change-confirm/PartnerRoomChangeConfirm.html": {
+      "target": "node_17445384411878884120",
+      "title": "PARTNER / A48 / DESKTOP / ROOM-CHANGE-CONFIRM",
+      "score": 100
+    },
+    "../partner-p19-resident-profile/PartnerResidentProfile.html": {
+      "target": "node_4522418501201299254",
+      "title": "PARTNER / A45 / DESKTOP / RESIDENT-PROFILE",
+      "score": 100
+    },
+    "../partner-p18-room-detail/PartnerRoomDetail.html": {
+      "target": "node_6605143496200799420",
+      "title": "PARTNER / A44 / DESKTOP / ROOM-DETAIL",
+      "score": 100
+    },
+    "../partner-m01-mobile-login/PartnerMobileLogin.html": {
+      "target": "node_8011158810745211443",
+      "title": "PARTNER / A00 / MOBILE / LOGIN",
+      "score": 100
+    },
+    "../partner-m04-session-detail/PartnerMobileSessionDetail.html": {
+      "target": "node_1839469372082599463",
+      "title": "PARTNER / A05 / MOBILE / SESSION-DETAIL",
+      "score": 81
+    },
+    "../partner-m03-active-vehicles/PartnerMobileActiveVehicles.html": {
+      "target": "node_12123057034421973508",
+      "title": "PARTNER / A43 / MOBILE / OPS-TAB",
+      "score": 50
+    },
+    "../partner-m05-camera-capture/PartnerMobileCameraCapture.html": {
+      "target": "node_6682015284357970784",
+      "title": "PARTNER / A16 / MOBILE / CAMERA-CAPTURE",
+      "score": 81
+    },
+    "../partner-m06-exit-receipt/PartnerMobileExitReceipt.html": {
+      "target": "node_5364328856969330465",
+      "title": "PARTNER / A05-A06 / MOBILE / EXIT-RECEIPT",
+      "score": 81
+    },
+    "../go-u08-active-session-detail/GoMobileActiveSessionDetail.html": {
+      "target": "node_3578183165740388962",
+      "title": "GO / U08 / MOBILE / ACTIVE SESSION DETAIL",
+      "score": 97
+    },
+    "../go-u17-autopay-config/GoMobileAutopayConfig.html": {
+      "target": "node_790959659566425165",
+      "title": "GO / U17 / MOBILE / AUTOPAY CONFIG & AUTHORIZATION",
+      "score": 89
+    },
+    "../go-u41-residential-visitor/GoMobileResidentialVisitor.html": {
+      "target": "node_14487015905891539176",
+      "title": "GO / U40-U41 / MOBILE / RESIDENTIAL-VISITORS",
+      "score": 74
+    }
+  }
+}

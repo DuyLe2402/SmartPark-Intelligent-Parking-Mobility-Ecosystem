@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U17 / MOBILE / AUTOPAY CONFIG &amp; AUTHORIZATION — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+      <a href="./node_5485157272939902710.html" aria-label="Quay lại Ví SmartPark" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+      </a>
+      <div>
+        <h1 class="font-title text-card-title text-on-primary-navy" data-design-text-token="card-title">Cấu hình Auto-Pay (U17)</h1>
+        <p class="text-label-sm text-on-primary-navy/80" data-design-text-token="label-sm">Tự động trừ ví khi xe ra khỏi cổng</p>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <div id="autopay-banner" class="hidden p-sp-4 rounded-xl bg-success-bg text-on-success-bg text-body-sm"></div>
+
+      <!-- Master Toggle -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex items-center justify-between gap-sp-3">
+        <div>
+          <h2 class="font-title text-card-title text-text-main">Kích hoạt Auto-Pay qua cổng</h2>
+          <p class="text-body-sm text-on-surface-subtle">Không cần mở app xác nhận lại cho mỗi lượt gửi dưới hạn mức.</p>
+        </div>
+        <button id="ap-toggle" type="button" role="switch" aria-label="Bật hoặc tắt tự động thanh toán ví" aria-checked="true" onclick="toggleAutopay(this)" class="w-14 h-8 rounded-full bg-action-blue p-1 flex items-center justify-end shrink-0">
+          <span class="w-6 h-6 rounded-full bg-surface shadow-sm"></span>
+        </button>
+      </section>
+
+      <!-- Per-session & Daily Limits & Source (D03 / S05) -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <div class="flex items-start justify-between gap-sp-2">
+          <h2 class="font-title text-card-title text-text-main">Hạn mức &amp; Nguồn tiền ủy quyền</h2>
+          <span class="px-sp-2 py-sp-1 rounded-sm bg-yellow-tint text-on-yellow-tint font-label text-label-sm shrink-0">Đề xuất D03</span>
+        </div>
+
+        <div class="p-sp-3 rounded-lg bg-surface-subtle text-on-surface-subtle text-body-sm">
+          <strong>Mặc định đề xuất (Quyết định D03):</strong> <span class="font-mono font-semibold text-text-main">100.000 ₫/lần</span> và <span class="font-mono font-semibold text-text-main">300.000 ₫/ngày</span> (chưa phải mức chốt vĩnh viễn). Bạn chỉ được điều chỉnh trong phạm vi trần tối đa do Quản trị viên cấu hình tại <strong>S05</strong>.
+        </div>
+
+        <label class="flex flex-col gap-sp-1">
+          <span id="ap-session-label" class="text-label-sm font-label text-text-main">Hạn mức mỗi lần qua cổng (Trần S05: 200.000 ₫/lần)</span>
+          <select id="ap-session-limit" onchange="updatePinRequirementUI()" class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md"></select>
+        </label>
+
+        <label class="flex flex-col gap-sp-1">
+          <span id="ap-daily-label" class="text-label-sm font-label text-text-main">Tổng hạn mức mỗi ngày (Trần S05: 500.000 ₫/ngày)</span>
+          <select id="ap-daily-limit" onchange="updatePinRequirementUI()" class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md"></select>
+        </label>
+
+        <div class="p-sp-3 rounded-lg bg-action-tint text-on-action-tint flex items-center justify-between">
+          <div>
+            <div class="font-label text-label-md">Nguồn tiền chính: Ví SmartPark</div>
+            <div class="text-body-sm">Số dư hiện tại: <span class="font-mono font-bold">345.000 ₫</span></div>
+          </div>
+          <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+
+        <p class="text-label-sm text-text-secondary">
+          Bảo vệ: QR động 60 giây dùng 1 lần, khớp biển số và tôn trọng Khóa bảo mật QR. Nếu thiếu số dư hoặc vượt hạn mức, hệ thống chuyển sang yêu cầu mã PIN thanh toán (hoặc Ví trả sau nếu đủ điều kiện).
+        </p>
+      </section>
+
+      <!-- Authorized Vehicles -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <h2 class="font-title text-card-title text-text-main">Xe được phép trừ tiền tự động</h2>
+        <label class="p-sp-3 rounded-lg border border-border-default flex items-center justify-between cursor-pointer">
+          <div>
+            <div class="font-mono text-mono-md text-text-main">29-B1 123.45</div>
+            <div class="text-label-sm text-on-surface-subtle">Xe máy • Honda AirBlade</div>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-action-blue">
+        </label>
+        <label class="p-sp-3 rounded-lg border border-border-default flex items-center justify-between cursor-pointer">
+          <div>
+            <div class="font-mono text-mono-md text-text-main">30H-456.78</div>
+            <div class="text-label-sm text-on-surface-subtle">Ô tô • Mazda 3 (Xe gia đình)</div>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-action-blue">
+        </label>
+      </section>
+
+      <!-- PIN Authorization -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <div id="ap-pin-wrap" class="flex flex-col gap-sp-1">
+          <label class="flex flex-col gap-sp-1">
+            <span id="ap-pin-label" class="text-label-sm font-label text-text-main">Mã PIN thanh toán 6 số (chỉ bắt buộc khi Bật Auto-Pay hoặc Tăng hạn mức)</span>
+            <input id="ap-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-lg text-center tracking-widest">
+          </label>
+          <span class="text-label-sm text-text-secondary">Kiểm tra định dạng không thay thế xác thực máy chủ. Trong Sandbox: <code class="font-mono">888888</code> hợp lệ; mã khác bị từ chối; sai 5 lần khóa 30 phút. Tắt Auto-Pay hoặc giảm hạn mức không cần PIN.</span>
+        </div>
+        <button id="ap-save-btn" type="button" onclick="saveAutopay()" class="w-full min-h-[52px] rounded-xl bg-action-blue text-on-action-blue font-label text-label-lg flex items-center justify-center gap-sp-2">
+          <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+          <span id="ap-save-text">Lưu cấu hình Auto-Pay</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- 5-ITEM GO BOTTOM NAV -->
+    <nav aria-label="Điều hướng SmartPark Go" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="./node_287626579754530567.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Trang chủ</span>
+      </a>
+      <a href="./node_8121066789322438098.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Tìm bãi</span>
+      </a>
+      <a href="./node_16666629726945737791.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-primary-navy">
+        <span class="w-9 h-9 rounded-full bg-brand-yellow flex items-center justify-center">
+          <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="text-label-sm font-semibold">SmartPass</span>
+      </a>
+      <a href="./node_5485157272939902710.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue">
+        <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm font-semibold">Ví</span>
+      </a>
+      <a href="./node_12686529828463610411.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Cá nhân</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    const S05_CONFIG = {
+      perSessionMax: 200000,
+      dailyMax: 500000,
+      proposedSessionDefault: 100000,
+      proposedDailyDefault: 300000,
+      sessionSteps: [50000, 100000, 150000, 200000],
+      dailySteps: [200000, 300000, 500000]
+    };
+    const SANDBOX_VALID_PIN = '888888';
+    const WEAK_PINS = ['000000', '111111', '123456', '654321'];
+    let savedState = { enabled: true, sessionLimit: 100000, dailyLimit: 300000 };
+    let pendingEnabled = true;
+    let pinFailCount = 0;
+    let pinLocked = false;
+
+    function fmtVnd(n) { return n.toLocaleString('vi-VN') + ' ₫'; }
+
+    function populateLimitSelects() {
+      document.getElementById('ap-session-label').textContent = 'Hạn mức mỗi lần qua cổng (Trần S05: ' + fmtVnd(S05_CONFIG.perSessionMax) + '/lần)';
+      document.getElementById('ap-daily-label').textContent = 'Tổng hạn mức mỗi ngày (Trần S05: ' + fmtVnd(S05_CONFIG.dailyMax) + '/ngày)';
+      const sSel = document.getElementById('ap-session-limit');
+      sSel.innerHTML = S05_CONFIG.sessionSteps.filter(v => v <= S05_CONFIG.perSessionMax).map(v => {
+        const tag = v === S05_CONFIG.proposedSessionDefault ? ' (Mặc định đề xuất D03)' : (v === S05_CONFIG.perSessionMax ? ' (Trần tối đa S05)' : '');
+        return '<option value="' + v + '"' + (v === savedState.sessionLimit ? ' selected' : '') + '>' + fmtVnd(v) + ' / lần' + tag + '</option>';
+      }).join('');
+      const dSel = document.getElementById('ap-daily-limit');
+      dSel.innerHTML = S05_CONFIG.dailySteps.filter(v => v <= S05_CONFIG.dailyMax).map(v => {
+        const tag = v === S05_CONFIG.proposedDailyDefault ? ' (Mặc định đề xuất D03)' : (v === S05_CONFIG.dailyMax ? ' (Trần tối đa S05)' : '');
+        return '<option value="' + v + '"' + (v === savedState.dailyLimit ? ' selected' : '') + '>' + fmtVnd(v) + ' / ngày' + tag + '</option>';
+      }).join('');
+      updatePinRequirementUI();
+    }
+
+    function needsPinForChange() {
+      const nextSession = Number(document.getElementById('ap-session-limit').value);
+      const nextDaily = Number(document.getElementById('ap-daily-limit').value);
+      if (!savedState.enabled && pendingEnabled) return true; // Enable
+      if (pendingEnabled && (nextSession > savedState.sessionLimit || nextDaily > savedState.dailyLimit)) return true; // Increase limit
+      return false; // Disable or decrease/unchanged
+    }
+
+    function updatePinRequirementUI() {
+      const req = needsPinForChange();
+      const lbl = document.getElementById('ap-pin-label');
+      const btnText = document.getElementById('ap-save-text');
+      if (req) {
+        lbl.textContent = 'BẮT BUỘC nhập mã PIN 6 số (Bật Auto-Pay hoặc Tăng hạn mức)';
+        btnText.textContent = 'Xác thực PIN & Lưu cấu hình';
+      } else if (!pendingEnabled) {
+        lbl.textContent = 'Tắt Auto-Pay không yêu cầu mã PIN';
+        btnText.textContent = 'Tắt Auto-Pay (Không cần PIN)';
+      } else {
+        lbl.textContent = 'Giảm / giữ nguyên hạn mức không yêu cầu mã PIN';
+        btnText.textContent = 'Lưu thay đổi (Không cần PIN)';
+      }
+    }
+
+    function toggleAutopay(btn) {
+      pendingEnabled = !(btn.getAttribute('aria-checked') === 'true');
+      btn.setAttribute('aria-checked', String(pendingEnabled));
+      btn.className = pendingEnabled
+        ? 'w-14 h-8 rounded-full bg-action-blue p-1 flex items-center justify-end shrink-0'
+        : 'w-14 h-8 rounded-full bg-border-strong p-1 flex items-center justify-start shrink-0';
+      updatePinRequirementUI();
+    }
+
+    function saveAutopay() {
+      const nextSession = Number(document.getElementById('ap-session-limit').value);
+      const nextDaily = Number(document.getElementById('ap-daily-limit').value);
+      const b = document.getElementById('autopay-banner');
+      b.classList.remove('hidden');
+
+      if (nextSession > S05_CONFIG.perSessionMax || nextDaily > S05_CONFIG.dailyMax) {
+        b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+        b.innerHTML = '<strong>Vượt trần cấu hình S05.</strong> Hạn mức không được vượt quá trần Quản trị viên.';
+        return;
+      }
+
+      const requirePin = needsPinForChange();
+      if (requirePin) {
+        if (pinLocked) {
+          b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+          b.innerHTML = '<strong>PIN đang bị tạm khóa 30 phút</strong> do nhập sai quá 5 lần.';
+          return;
+        }
+        const pin = (document.getElementById('ap-pin').value || '').trim();
+        if (!/^\d{6}$/.test(pin) || WEAK_PINS.includes(pin)) {
+          b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+          b.innerHTML = '<strong>Định dạng PIN 6 số không hợp lệ hoặc quá yếu.</strong> Không dùng chuỗi dễ đoán (123456, 000000).';
+          return;
+        }
+        if (pin !== SANDBOX_VALID_PIN) {
+          pinFailCount += 1;
+          if (pinFailCount >= 5) pinLocked = true;
+          b.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+          b.innerHTML = '<strong>Xác thực PIN thất bại (Sandbox cần <code class="font-mono">888888</code>).</strong> Sai ' + pinFailCount + '/5 lần.';
+          return;
+        }
+      }
+
+      savedState = { enabled: pendingEnabled, sessionLimit: nextSession, dailyLimit: nextDaily };
+      document.getElementById('ap-pin').value = '';
+      pinFailCount = 0;
+      updatePinRequirementUI();
+
+      b.className = 'p-sp-4 rounded-xl bg-success-bg text-on-success-bg text-body-sm';
+      if (!savedState.enabled) {
+        b.innerHTML = '<strong>Đã tắt Auto-Pay</strong> (không yêu cầu PIN). Các lượt qua cổng sẽ yêu cầu xác nhận thanh toán thủ công.';
+      } else if (requirePin) {
+        b.innerHTML = '<strong>Đã xác thực PIN &amp; cập nhật Auto-Pay.</strong> Hạn mức áp dụng: <strong class="font-mono">' + fmtVnd(nextSession) + '/lần</strong> và <strong class="font-mono">' + fmtVnd(nextDaily) + '/ngày</strong>.';
+      } else {
+        b.innerHTML = '<strong>Đã cập nhật hạn mức Auto-Pay (không cần PIN).</strong> Hạn mức áp dụng: <strong class="font-mono">' + fmtVnd(nextSession) + '/lần</strong> và <strong class="font-mono">' + fmtVnd(nextDaily) + '/ngày</strong>.';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', populateLimitSelects);
+  </script>
+
+
+</body></html>

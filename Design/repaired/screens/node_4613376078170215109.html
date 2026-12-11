@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U18-U24 / MOBILE / BOOKING-CHECKOUT — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <!-- TASK FLOW: BOOKING & CHECKOUT (U18-U27) -->
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col justify-between pb-sp-6">
+    <div>
+      <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+        <a href="./node_8894950704002109840.html" aria-label="Quay lại Chi tiết bãi" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5 text-on-primary-navy" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-title text-card-title text-on-primary-navy" data-design-text-token="card-title">Đặt giữ chỗ &amp; Thanh toán (U18–U27)</h1>
+          <div class="text-label-sm text-on-primary-navy/80" data-design-text-token="label-sm">SmartPark Cầu Giấy • Còn 24/120 chỗ</div>
+        </div>
+      </header>
+
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;booking-ok-dialog&#39;).showModal();" class="p-sp-4 flex flex-col gap-sp-4">
+        <!-- Vehicle Selection -->
+        <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">1. Chọn xe của bạn</span>
+          <div class="p-sp-3 rounded-md bg-action-tint border border-action-blue flex items-center justify-between">
+            <div>
+              <div class="font-mono text-mono-lg text-on-action-tint tabular-nums" data-design-text-token="mono-lg">29-B1 123.45</div>
+              <div class="text-body-sm text-on-action-tint" data-design-text-token="body-sm">Xe máy • Honda Vision</div>
+            </div>
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-action-blue" aria-hidden="true"></i>
+          </div>
+        </section>
+
+        <!-- Arrival Time -->
+        <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">2. Giờ dự kiến đến bãi</span>
+          <div class="grid grid-cols-2 gap-sp-3">
+            <label class="flex flex-col gap-sp-1">
+              <span class="text-label-sm text-text-secondary" data-design-text-token="label-sm">Ngày</span>
+              <input type="text" value="10/12/2026" required class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md text-text-main">
+            </label>
+            <label class="flex flex-col gap-sp-1">
+              <span class="text-label-sm text-text-secondary" data-design-text-token="label-sm">Giờ đến</span>
+              <input type="text" value="14:00" required class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md text-text-main">
+            </label>
+          </div>
+          <p class="text-body-sm text-text-secondary" data-design-text-token="body-sm">Bãi giữ chỗ theo tổng sức chứa chung của bãi, áp dụng theo chính sách từng bãi xe.</p>
+        </section>
+
+        <!-- Payment Summary (U27) -->
+        <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+          <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">3. Thanh toán đặt chỗ (U27)</span>
+          <div class="flex items-center justify-between text-body-sm text-text-secondary">
+            <span data-design-text-token="body-sm">Phí giữ chỗ tạm ứng</span>
+            <span class="font-mono text-mono-md text-text-main tabular-nums" data-design-text-token="mono-md">10.000 ₫</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-success">
+            <span data-design-text-token="body-sm">Ưu đãi (CAUGIAY20)</span>
+            <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">-2.000 ₫</span>
+          </div>
+          <div class="pt-sp-3 border-t border-border-default flex items-center justify-between">
+            <span class="font-label text-label-lg text-text-main" data-design-text-token="label-lg">Tổng thanh toán</span>
+            <span class="font-mono text-mono-lg text-action-blue tabular-nums" data-design-text-token="mono-lg">8.000 ₫</span>
+          </div>
+        </section>
+
+        <div id="bk-state-banner" class="hidden p-sp-3 rounded-lg text-body-sm"></div>
+
+        <button type="submit" class="w-full min-h-[52px] px-sp-5 py-sp-3 rounded-xl bg-brand-yellow text-on-brand-yellow font-label text-label-lg flex items-center justify-center gap-sp-2 shadow-sm">
+          <i data-lucide="calendar-check" class="w-5 h-5" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Xác nhận đặt chỗ • 8.000 ₫</span>
+        </button>
+      </form>
+    </div>
+
+    <dialog id="booking-ok-dialog" role="dialog" aria-modal="true" aria-labelledby="bk-title" class="rounded-2xl border border-border-default bg-surface p-0 w-[calc(100%-32px)] max-w-[398px] shadow-xl backdrop:bg-primary-navy/50">
+      <div class="p-sp-4 border-b border-border-default flex items-center justify-between">
+        <h2 id="bk-title" class="font-title text-card-title text-text-main" data-design-text-token="card-title">Đặt giữ chỗ thành công</h2>
+        <button type="button" onclick="document.getElementById(&#39;booking-ok-dialog&#39;).close()" aria-label="Đóng" class="w-10 h-10 rounded-md hover:bg-surface-bg flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-sp-4 flex flex-col gap-sp-3">
+        <p class="text-body-sm text-text-main" data-design-text-token="body-sm">Đã giữ chỗ tại SmartPark Cầu Giấy lúc 14:00 (10/12/2026). Vui lòng quét SmartPass khi đến cổng.</p>
+        <div class="grid grid-cols-2 gap-sp-2">
+          <a href="./node_8894950704002109840.html" class="min-h-[48px] rounded-md border border-border-strong text-text-main font-label text-label-sm flex items-center justify-center">Quản lý đặt chỗ (U28)</a>
+          <a href="./node_16666629726945737791.html" class="min-h-[48px] rounded-md bg-action-blue text-on-action-blue font-label text-label-sm flex items-center justify-center">Mở SmartPass</a>
+        </div>
+      </div>
+    </dialog>
+  </div>
+  <script>
+    function setBkState(st) {
+      const b = document.getElementById('bk-state-banner');
+      b.classList.add('hidden');
+      if (st === 'pending') {
+        b.textContent = 'Đang xử lý thanh toán giữ chỗ... Vui lòng chờ xác nhận.';
+        b.className = 'p-sp-3 rounded-lg bg-action-tint text-on-action-tint text-body-sm';
+      } else if (st === 'failed') {
+        b.textContent = 'Thanh toán đặt chỗ thất bại. Chưa trừ tiền trong Ví chính.';
+        b.className = 'p-sp-3 rounded-lg bg-error-bg text-on-error-bg text-body-sm';
+      } else if (st === 'full') {
+        b.textContent = 'Bãi xe vừa hết chỉ tiêu đặt trước. Vui lòng chọn giờ khác hoặc bãi lân cận.';
+        b.className = 'p-sp-3 rounded-lg bg-warning-bg text-on-warning-bg text-body-sm';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNER / A04 / MOBILE / ACTIVE-VEHICLES — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center justify-between gap-sp-3">
+      <div class="flex items-center gap-sp-3">
+        <a href="./node_1993024854006893902.html" aria-label="Quay lại" class="min-h-[48px] min-w-[48px] rounded-md bg-primary-navy-hover flex items-center justify-center"><i data-lucide="arrow-left" class="w-5 h-5"></i></a>
+        <div><h1 class="font-title text-card-title">Xe đang gửi trong bãi (84)</h1><div class="text-label-sm text-on-primary-navy/75">SmartPark Cầu Giấy</div></div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <input id="m03-q" type="search" aria-label="Tìm biển số, mã phiên hoặc tên khách" oninput="filterM03()" placeholder="Tìm biển số, mã phiên, tên khách..." class="w-full min-h-[48px] px-sp-4 rounded-xl bg-surface border border-border-strong text-body-md">
+
+      <div class="flex flex-col gap-sp-3">
+        <a href="./node_1839469372082599463.html" class="m03-item bg-surface rounded-xl border border-border-default p-sp-4 flex items-center justify-between min-h-[72px]">
+          <div>
+            <div class="font-mono text-mono-lg text-text-main">29-B1 123.45</div>
+            <div class="text-body-sm text-on-surface-subtle">#SES-901 • Vào 08:15 (02h 30m)</div>
+          </div>
+          <div class="text-right">
+            <div class="font-mono text-label-md text-action-blue tabular-nums">25.000 ₫</div>
+            <span class="text-label-sm text-on-surface-subtle">Vãng lai →</span>
+          </div>
+        </a>
+
+        <a href="./node_1839469372082599463.html" class="m03-item bg-surface rounded-xl border border-border-default p-sp-4 flex items-center justify-between min-h-[72px]">
+          <div>
+            <div class="font-mono text-mono-lg text-text-main">30H-456.78</div>
+            <div class="text-body-sm text-on-surface-subtle">#SES-902 • Trần Thị Bình (Vé tháng)</div>
+          </div>
+          <div class="text-right">
+            <div class="font-mono text-label-md text-success tabular-nums">0 ₫</div>
+            <span class="text-label-sm text-success">Miễn phí vé tháng →</span>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <nav aria-label="Điều hướng Partner Mobile" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="./node_1993024854006893902.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle"><i data-lucide="home" class="w-5 h-5"></i><span class="text-label-sm">Trang chủ</span></a>
+      <a href="./node_12123057034421973508.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue"><i data-lucide="car-front" class="w-5 h-5"></i><span class="text-label-sm font-semibold">Vận hành</span></a>
+      <a href="./node_568096374730410222.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle"><i data-lucide="users" class="w-5 h-5"></i><span class="text-label-sm">Khách hàng</span></a>
+      <a href="./node_12439737410320558094.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle"><i data-lucide="wallet" class="w-5 h-5"></i><span class="text-label-sm">Tài chính</span></a>
+      <a href="./node_6062582853043411659.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-on-surface-subtle"><i data-lucide="menu" class="w-5 h-5"></i><span class="text-label-sm">Thêm</span></a>
+    </nav>
+  </div>
+  <script>
+    function filterM03() {
+      const q = (document.getElementById('m03-q')?.value || '').trim().toLowerCase();
+      document.querySelectorAll('.m03-item').forEach(el => el.classList.toggle('hidden', q && !el.textContent.toLowerCase().includes(q)));
+    }
+  </script>
+
+
+</body></html>

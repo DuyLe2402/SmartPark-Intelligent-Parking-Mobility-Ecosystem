@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — SmartPark Sunny Mobility</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body p-sp-8 max-w-5xl mx-auto">
+
+  <header class="mb-sp-12">
+    <h1 class="font-title text-page-title text-text-main mb-sp-2" data-design-text-token="page-title">Trường nhập liệu (Input Field)</h1>
+    <p class="text-body-md text-text-secondary" data-design-text-token="body-md">
+      Ô nhập liệu chuẩn cho biển số xe, số điện thoại, số tiền và tìm kiếm — chiều cao tối thiểu 48px, chữ rõ nét.
+    </p>
+  </header>
+
+  <section class="mb-sp-12 bg-surface p-sp-6 rounded-lg border border-border-default">
+    <h2 class="font-title text-section-title text-text-main mb-sp-2" data-design-text-token="section-title">Nhập văn bản / Biển số (Text)</h2>
+    <p class="text-body-sm text-text-secondary mb-sp-6" data-design-text-token="body-sm">
+      Dùng cho nhập biển số xe, họ tên cư dân, mã phòng hoặc ghi chú giao dịch.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-sp-6">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sp-2">
+        <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">Biển số xe</span>
+        <input type="text" placeholder="Ví dụ: 29-B1 123.45" aria-describedby="input-field-text-1-hint" class="w-full min-h-[48px] px-sp-4 py-sp-3 rounded-md bg-surface border border-border-strong text-body-md font-mono text-text-main placeholder:text-text-secondary focus:border-action-blue focus:ring-2 focus:ring-action-blue/20">
+        <span id="input-field-text-1-hint" class="text-body-sm text-text-secondary" data-design-text-token="body-sm">Nhập liền hoặc có dấu gạch ngang theo đúng đăng ký xe.</span>
+      </label>
+
+      <!-- COMPONENT: input-field-error -->
+      <label data-component-id="input-field-error" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sp-2">
+        <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">Số điện thoại khách hàng</span>
+        <input type="tel" value="0912" aria-invalid="true" aria-describedby="input-text-1-error" class="w-full min-h-[48px] px-sp-4 py-sp-3 rounded-md bg-surface border border-error text-body-md text-text-main focus:border-error focus:ring-2 focus:ring-error/20">
+        <span id="input-text-1-error" role="alert" class="text-body-sm text-error" data-design-text-token="body-sm">Số điện thoại cần đủ 10 chữ số (ví dụ: 0912 345 678).</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-sp-12 bg-surface p-sp-6 rounded-lg border border-border-default">
+    <h2 class="font-title text-section-title text-text-main mb-sp-2" data-design-text-token="section-title">Ô nhập có biểu tượng (With Icon / Search)</h2>
+    <p class="text-body-sm text-text-secondary mb-sp-6" data-design-text-token="body-sm">
+      Dùng cho thanh tìm kiếm toàn cục, tra cứu biển số hoặc nhập số điện thoại.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-sp-2">
+        <span class="font-label text-label-md text-text-main" data-design-text-token="label-md">Tra cứu nhanh</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="absolute left-sp-3 text-text-secondary pointer-events-none">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </span>
+          <input type="search" placeholder="Tìm biển số, SmartID, số điện thoại..." class="w-full min-h-[48px] pl-sp-10 pr-sp-4 py-sp-3 rounded-md bg-surface border border-border-strong text-body-md text-text-main placeholder:text-text-secondary focus:border-action-blue focus:ring-2 focus:ring-action-blue/20">
+        </div>
+        <span class="text-body-sm text-text-secondary" data-design-text-token="body-sm">Hỗ trợ tìm theo SmartID (SP-849201) hoặc biển số xe.</span>
+      </label>
+    </div>
+  </section>
+
+
+
+</body></html>

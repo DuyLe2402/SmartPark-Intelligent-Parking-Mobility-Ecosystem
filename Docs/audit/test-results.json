@@ -1,0 +1,165 @@
+{
+  "generated_at_utc": "2026-12-11T05:18:37.308Z",
+  "branch": "review/design-acceptance-v4.2",
+  "baseline_srs_sha256": "5201a2ecde6df1c9a63d9aab7996e172b9610a2896c4595b19857634d263f839",
+  "baseline_plan_sha256": "1d5f427f8f353c6e073268bc613b4b7ea1af515b24dfa71a919238abebd4cc30",
+  "suites": [
+    {
+      "test_id": "PW-BASELINE-ONLINE-541",
+      "requirement_id": "UX-RESPONSIVE-A11Y-ALL-160",
+      "viewport": "MOBILE(360,390,430) / DESKTOP(1024,1280,1440,1920) / BOARD(1024,1280)",
+      "baseline_hash": "67cc71181543e16f288416884e968405e66426af04ad15135d7d36dc5e00ebb2",
+      "command": "node scripts/run-playwright-audit.js baseline <out>",
+      "expected": "0 horizontal overflow, 0 console/page errors, 0 unlabelled inputs, 0 empty accessible names, 0 broken relative links across 160 screens (541 viewport checks)",
+      "actual": "tailwind_loaded=160/160, overflow=0/541, console_errors=0/160, page_errors=0/160, unlabelled_inputs=0, empty_names=0, dup_ids=0, broken_relative_links=1454 across 143 screens",
+      "status": "FAIL",
+      "evidence": "Docs/audit/screen-inventory.csv; Docs/audit/defects.csv (DEF-001)"
+    },
+    {
+      "test_id": "PW-BASELINE-OFFLINE-541",
+      "requirement_id": "NFR-OFFLINE-RESILIENCE",
+      "viewport": "MOBILE(360,390,430) / DESKTOP(1024,1280,1440,1920) / BOARD(1024,1280)",
+      "baseline_hash": "67cc71181543e16f288416884e968405e66426af04ad15135d7d36dc5e00ebb2",
+      "command": "node scripts/run-playwright-audit.js baseline <out> (sandbox offline)",
+      "expected": "0 uncaught JS pageErrors when external CDN is unreachable",
+      "actual": "page_errors=160/160 (ReferenceError: lucide is not defined)",
+      "status": "FAIL",
+      "evidence": "Docs/audit/defects.csv (DEF-002)"
+    },
+    {
+      "test_id": "PW-REPAIRED-OFFLINE-541",
+      "requirement_id": "NFR-OFFLINE-RESILIENCE; UX-NAV-PROTOTYPE",
+      "viewport": "MOBILE(360,390,430) / DESKTOP(1024,1280,1440,1920) / BOARD(1024,1280)",
+      "baseline_hash": "67cc71181543e16f288416884e968405e66426af04ad15135d7d36dc5e00ebb2",
+      "command": "node scripts/run-playwright-audit.js repaired <out> + targeted retest of 4 screens",
+      "expected": "0 uncaught JS pageErrors offline; broken relative links reduced to only unmapped Gate targets",
+      "actual": "0/160 offline pageErrors after final lucide guard fix; broken relative links reduced from 1,454 (143 screens) to 6 (5 screens — DEF-006 missing Gate targets)",
+      "status": "PASS",
+      "evidence": "Design/repaired/repair-mapping.json; Docs/audit/defects.csv"
+    },
+    {
+      "test_id": "JT-01",
+      "requirement_id": "FR-M2-U16",
+      "viewport": "390x844",
+      "repaired_file": "Design/repaired/screens/node_16933917271016208800.html",
+      "file_sha256": "9137b7fc1f3629fbebe894c300d0bcf787d7ee5d2cd11836dc1adb2def6c774b",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "All 4 offline voucher states (valid, unavailable, expired, used) transition cleanly with 0 JS errors [MOCK_PROTOTYPE]",
+      "actual": "States=[Không khả dụng, Đã hết hạn, Đã sử dụng, Sẵn sàng dự phòng], errors=0 [MOCK_PROTOTYPE]",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_16933917271016208800.html"
+    },
+    {
+      "test_id": "JT-02",
+      "requirement_id": "BR-PAID-NOT-EXITED",
+      "viewport": "390x844",
+      "repaired_file": "Design/repaired/screens/node_5364328856969330465.html",
+      "file_sha256": "fe0b93f82ea8106630de268101162bce1b5f2545a91f19c86173b44016da1567",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "Displays explicit PAID != EXITED rule and confirms Step 2 gate exit on click with 0 JS errors [MOCK_PROTOTYPE]",
+      "actual": "hasRule=true, step2ConfirmedVisible=true, errors=0 [MOCK_PROTOTYPE]",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_5364328856969330465.html"
+    },
+    {
+      "test_id": "JT-03",
+      "requirement_id": "FR-M4-A26",
+      "viewport": "390x844",
+      "repaired_file": "Design/repaired/screens/node_14008533235019611872.html",
+      "file_sha256": "47afc7afac605ca94cc58f497a6d532139508d12d5f59f27efd503cb7af23a46",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "Confirms assisted top-up for SP-849201 (200.000 d) and displays ledger notice with 0 JS errors [MOCK_PROTOTYPE]",
+      "actual": "visible=true, msg=\"Đã cộng 200.000 ₫ vào Ví chính SP-849201 và ghi nhận công nợ ca trực.\", errors=0 [MOCK_PROTOTYPE]",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_14008533235019611872.html"
+    },
+    {
+      "test_id": "JT-04",
+      "requirement_id": "FR-M2-A16",
+      "viewport": "390x844",
+      "repaired_file": "Design/repaired/screens/node_6682015284357970784.html",
+      "file_sha256": "a78dfff9eccac5106fc4dbc089260274a524a8ae8430fdca76c028b8c31a7217",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "Captures vehicle evidence and reveals confirmation banner with 0 JS errors [MOCK_PROTOTYPE]",
+      "actual": "evidenceSavedBannerVisible=true, errors=0 [MOCK_PROTOTYPE]",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_6682015284357970784.html"
+    },
+    {
+      "test_id": "JT-05",
+      "requirement_id": "NAV-CONTROL-S02",
+      "viewport": "1280x800",
+      "repaired_file": "Design/repaired/screens/node_1437820164804706316.html",
+      "file_sha256": "3b32fd0958b97a533c1a4db481f8da8ee0c64bda88bfa50c1abd67cd26ff78a3",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "Clicking repaired sidebar link from CONTROL S02 navigates with HTTP 200 and 0 JS errors",
+      "actual": "clicked=./node_1437820164804706316.html, httpStatus=200, landedTitle=\"CONTROL / S02 / DESKTOP / DEFAULT — SmartPark V4.2\", errors=0",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_1437820164804706316.html"
+    },
+    {
+      "test_id": "JT-06",
+      "requirement_id": "NAV-PARTNER-A43",
+      "viewport": "390x844",
+      "repaired_file": "Design/repaired/screens/node_1993024854006893902.html",
+      "file_sha256": "bbce127f9ac6f0419a42aa4e177a0944186df0f1af66ede5161e03acb6ca7f1a",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "Bottom nav link on PARTNER A43 Mobile navigates with HTTP 200 and 0 JS errors",
+      "actual": "clicked=./node_12123057034421973508.html, httpStatus=200, landedTitle=\"PARTNER / A43 / MOBILE / OPS-TAB — SmartPark V4.2\", errors=0",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_1993024854006893902.html"
+    },
+    {
+      "test_id": "JT-07",
+      "requirement_id": "NAV-GO-DRIVER",
+      "viewport": "390x844",
+      "repaired_file": "Design/repaired/screens/node_287626579754530567.html",
+      "file_sha256": "f0a40906f33cad664600bc20984915a1f8c89fce51bde4fee187ec67878f7f7d",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "Driver bottom nav from GO U00 navigates with HTTP 200 and 0 JS errors",
+      "actual": "clicked=./node_16666629726945737791.html, httpStatus=200, landedTitle=\"GO / U29 / MOBILE / ACTIVE-SESSION — SmartPark V4.2\", errors=0",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_287626579754530567.html"
+    },
+    {
+      "test_id": "JT-08",
+      "requirement_id": "QA-DEMO-SIMULATOR",
+      "viewport": "1280x800",
+      "repaired_file": "Design/repaired/screens/node_9925279249674976890.html",
+      "file_sha256": "38c89d247baf7e2aadde4f716a52f8b7218cdcf51db465c5309821d7e9a158d4",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "QA Demo Simulator loads cleanly at 1280x800 with interactive controls and 0 JS errors [MOCK_PROTOTYPE]",
+      "actual": "title=\"QA / DEMO-SIMULATOR / DESKTOP — SmartPark V4.2\", buttons=25, errors=0 [MOCK_PROTOTYPE]",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_9925279249674976890.html"
+    },
+    {
+      "test_id": "JT-09",
+      "requirement_id": "NEG-MISSING-GATE-TARGET",
+      "viewport": "1280x800",
+      "repaired_file": "Design/repaired/screens/node_9925279249674976890.html",
+      "file_sha256": "38c89d247baf7e2aadde4f716a52f8b7218cdcf51db465c5309821d7e9a158d4",
+      "command": "node scripts/run-journey-tests.js",
+      "expected": "Missing gate-g01-simulator/GateSimulator.html returns HTTP 404 (confirms DEF-006 without inventing screens)",
+      "actual": "HTTP status=404 (confirmed missing Gate screen DEF-006)",
+      "status": "PASS",
+      "evidence": "Design/repaired/screens/node_9925279249674976890.html"
+    }
+  ],
+  "summary": {
+    "srs_fr_total": 181,
+    "traceability_status_counts": {
+      "PASS": 159,
+      "FAIL": 2,
+      "BLOCKED": 0,
+      "NOT_APPLICABLE_TO_PROTOTYPE": 20,
+      "NOT_RUN": 0
+    },
+    "journey_tests_total": 9,
+    "journey_tests_passed": 9,
+    "journey_tests_failed": 0,
+    "defects_total": 7,
+    "defects_fixed_locally": 3,
+    "defects_open": 4
+  }
+}

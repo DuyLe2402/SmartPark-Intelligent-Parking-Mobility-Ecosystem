@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO / U01 / MOBILE / REGISTER — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-sp-6">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center gap-sp-3">
+      <a href="./node_2623880042176547124.html" aria-label="Quay lại Đăng nhập" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center shrink-0">
+        <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+      <div>
+        <h1 class="font-title text-card-title text-on-primary-navy">Đăng ký tài khoản (U01)</h1>
+        <p class="text-label-sm text-on-primary-navy/80">Tạo SmartID cá nhân trong 1 phút</p>
+      </div>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <!-- Registration States Switcher -->
+      <div class="flex flex-wrap gap-sp-2" role="group" aria-label="Trạng thái đăng ký U01">
+        <button type="button" onclick="setRegState(&#39;form&#39;, this)" class="rg-btn px-sp-3 py-sp-1 rounded-full bg-primary-navy text-on-primary-navy text-label-sm font-label">Biểu mẫu</button>
+        <button type="button" onclick="setRegState(&#39;duplicate&#39;, this)" class="rg-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-text-main text-label-sm">Trùng SĐT</button>
+        <button type="button" onclick="setRegState(&#39;invalid&#39;, this)" class="rg-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-text-main text-label-sm">Lỗi nhập liệu</button>
+        <button type="button" onclick="setRegState(&#39;otpfail&#39;, this)" class="rg-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-text-main text-label-sm">Sai OTP</button>
+        <button type="button" onclick="setRegState(&#39;success&#39;, this)" class="rg-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-text-main text-label-sm">Thành công</button>
+      </div>
+
+      <div id="reg-alert" class="hidden p-sp-4 rounded-xl text-body-sm"></div>
+
+      <form id="reg-form" onsubmit="event.preventDefault(); document.getElementById(&#39;otp-step&#39;).classList.remove(&#39;hidden&#39;);" class="bg-surface rounded-2xl border border-border-default p-sp-5 flex flex-col gap-sp-4">
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-md text-text-main">Họ và tên <span class="text-error">*</span></span>
+          <input type="text" required value="Nguyễn Minh An" class="w-full min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-md text-text-main">Số điện thoại <span class="text-error">*</span></span>
+          <input type="tel" required value="0988 123 456" class="w-full min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-md">
+        </label>
+
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-md text-text-main">Email (không bắt buộc)</span>
+          <input type="email" placeholder="minhan@example.vn" class="w-full min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-sp-1">
+          <span class="font-label text-label-md text-text-main">Mật khẩu <span class="text-error">*</span></span>
+          <input type="password" required value="SmartPark2026" class="w-full min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong text-body-md">
+          <span class="text-label-sm text-text-secondary">Tối thiểu 8 ký tự, gồm chữ hoa, chữ thường và số.</span>
+        </label>
+
+        <label class="flex items-start gap-sp-3 p-sp-3 rounded-lg bg-surface-bg cursor-pointer">
+          <input type="checkbox" required checked class="w-5 h-5 mt-0.5 rounded-sm border-border-strong text-action-blue">
+          <span class="text-body-sm text-text-main">Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo vệ dữ liệu cá nhân SmartPark.</span>
+        </label>
+
+        <button type="submit" class="w-full min-h-[52px] rounded-xl bg-action-blue text-on-action-blue font-label text-label-lg">Tiếp tục xác minh OTP</button>
+      </form>
+
+      <!-- OTP Verification Step -->
+      <section id="otp-step" class="hidden bg-surface rounded-2xl border border-border-default p-sp-5 flex flex-col gap-sp-3">
+        <h2 class="font-title text-card-title text-text-main">Xác minh số điện thoại</h2>
+        <p class="text-body-sm text-text-secondary">Nhập mã OTP 6 số vừa gửi đến 0988 123 456.</p>
+        <input type="text" maxlength="6" value="123456" aria-label="Mã OTP 6 số xác minh số điện thoại" class="w-full min-h-[52px] px-sp-4 rounded-md bg-surface-bg border border-border-strong font-mono text-mono-lg text-center tracking-widest">
+        <button type="button" onclick="setRegState(&#39;success&#39;, document.querySelectorAll(&#39;.rg-btn&#39;)[4])" class="w-full min-h-[52px] rounded-xl bg-success text-on-success font-label text-label-lg">Hoàn tất đăng ký</button>
+      </section>
+
+      <!-- Success Card -->
+      <section id="reg-success" class="hidden bg-surface rounded-2xl border border-border-default p-sp-5 flex flex-col items-center text-center gap-sp-3">
+        <div class="w-14 h-14 rounded-full bg-success-bg text-success flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-8 h-8" aria-hidden="true"></i>
+        </div>
+        <h2 class="font-title text-section-title text-text-main">Đăng ký thành công!</h2>
+        <p class="text-body-sm text-text-secondary">Mã SmartID của bạn là <strong class="font-mono text-primary-navy">SP-849201</strong>.</p>
+        <a href="./node_1481049108221868232.html" class="w-full min-h-[52px] rounded-xl bg-action-blue text-on-action-blue font-label text-label-lg flex items-center justify-center">Thêm biển số xe ngay (U06)</a>
+        <a href="./node_287626579754530567.html" class="w-full min-h-[48px] rounded-xl border border-border-strong text-text-main font-label text-label-md flex items-center justify-center">Vào Trang chủ Go (U00)</a>
+      </section>
+    </main>
+  </div>
+  <script>
+    function setRegState(st, btn) {
+      document.querySelectorAll('.rg-btn').forEach(b => b.className = 'rg-btn px-sp-3 py-sp-1 rounded-full bg-surface border border-border-default text-text-main text-label-sm');
+      if (btn) btn.className = 'rg-btn px-sp-3 py-sp-1 rounded-full bg-primary-navy text-on-primary-navy text-label-sm font-label';
+      const alertBox = document.getElementById('reg-alert');
+      const form = document.getElementById('reg-form');
+      const suc = document.getElementById('reg-success');
+      const otp = document.getElementById('otp-step');
+      alertBox.classList.add('hidden');
+      form.classList.remove('hidden');
+      suc.classList.add('hidden');
+      otp.classList.add('hidden');
+      if (st === 'duplicate') {
+        alertBox.innerHTML = 'Số điện thoại này đã được đăng ký tài khoản SmartPark. <a href="./node_2623880042176547124.html" class="underline font-semibold">Đăng nhập ngay</a>.';
+        alertBox.className = 'p-sp-4 rounded-xl bg-warning-bg text-on-warning-bg text-body-sm';
+      } else if (st === 'invalid') {
+        alertBox.textContent = 'Thông tin chưa hợp lệ: Mật khẩu cần có ít nhất 1 chữ số và 8 ký tự.';
+        alertBox.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+      } else if (st === 'otpfail') {
+        otp.classList.remove('hidden');
+        alertBox.textContent = 'Mã OTP không đúng hoặc đã hết hiệu lực. Vui lòng yêu cầu gửi lại mã.';
+        alertBox.className = 'p-sp-4 rounded-xl bg-error-bg text-on-error-bg text-body-sm';
+      } else if (st === 'success') {
+        form.classList.add('hidden');
+        suc.classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

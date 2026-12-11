@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNER / A05-A06 / MOBILE / SESSION-EXCEPTIONS — SmartPark V4.2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d106418adceface8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D50',
+        'on-primary': '#FFFFFF',
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-hover': '#1E3F6E',
+        'primary-tint': '#ECF0FF',
+        'on-primary-tint': '#142D50',
+        'brand-yellow': '#FFD43B',
+        'on-brand-yellow': '#142D50',
+        'yellow-tint': '#FFF0CA',
+        'on-yellow-tint': '#3C2F00',
+        'action-blue': '#2563EB',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-hover': '#1D4ED8',
+        'action-tint': '#EEF0FF',
+        'on-action-tint': '#002A78',
+        'surface-bg': '#F5F7FA',
+        'on-surface-bg': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#44474E',
+        'border-default': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'text-main': '#0F172A',
+        'text-secondary': '#64748B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-bg': '#DCFCE7',
+        'on-success-bg': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'on-warning-bg': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FEE2E2',
+        'on-error-bg': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'sp-1': '4px',
+        'sp-2': '8px',
+        'sp-3': '12px',
+        'sp-4': '16px',
+        'sp-5': '20px',
+        'sp-6': '24px',
+        'sp-8': '32px',
+        'sp-10': '40px',
+        'sp-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'page-title-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());</script>
+</head>
+<body class="bg-surface-bg text-text-main font-body antialiased">
+  <div class="min-h-screen max-w-[430px] mx-auto bg-surface-bg flex flex-col pb-24">
+    <header class="bg-primary-navy text-on-primary-navy px-sp-4 py-sp-3 flex items-center justify-between gap-sp-3">
+      <a href="./node_5704602200959499601.html" aria-label="Quay lại Tra cứu" class="w-11 h-11 rounded-md bg-primary-navy-hover flex items-center justify-center">
+        <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+      <div class="text-center">
+        <h1 class="font-title text-card-title text-on-primary-navy">Chi tiết phiên &amp; Ngoại lệ (A05–A06)</h1>
+        <p class="text-label-sm text-on-primary-navy/80">Mã phiên: SES-2026-904</p>
+      </div>
+      <a href="./node_4411588282608944603.html" aria-label="Chuyển sang Cho xe ra" class="w-11 h-11 rounded-md bg-action-blue flex items-center justify-center">
+        <i data-lucide="arrow-up-circle" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+    </header>
+
+    <main class="flex-1 p-sp-4 flex flex-col gap-sp-4">
+      <!-- Session Detail Card (A05) -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="font-mono text-mono-lg text-text-main">30A-888.99</div>
+            <div class="text-body-sm text-text-secondary">Ô tô • Trần Thị Mai (SP-512098)</div>
+          </div>
+          <span class="px-sp-2 py-sp-1 rounded-sm bg-action-tint text-on-action-tint text-label-sm font-label">Đang gửi</span>
+        </div>
+        <div class="grid grid-cols-2 gap-sp-3 py-sp-3 border-y border-border-default text-body-sm">
+          <div><span class="text-text-secondary block text-label-sm">Giờ vào cổng</span><span class="font-mono tabular-nums">10/12 09:05</span></div>
+          <div class="text-right"><span class="text-text-secondary block text-label-sm">Cổng vào</span><span class="font-mono">Cổng A • ANPR</span></div>
+          <div><span class="text-text-secondary block text-label-sm">Kiểm tra danh sách (A19)</span><span class="text-success font-label">Hợp lệ • Không bị chặn</span></div>
+          <div class="text-right"><span class="text-text-secondary block text-label-sm">Phí tạm tính</span><span class="font-mono font-bold text-action-blue tabular-nums">45.000 ₫</span></div>
+        </div>
+        <div class="grid grid-cols-2 gap-sp-2">
+          <button type="button" onclick="document.getElementById(&#39;photo-msg&#39;).classList.remove(&#39;hidden&#39;)" class="min-h-[48px] px-sp-3 rounded-md border border-border-strong font-label text-label-sm flex items-center justify-center gap-sp-2">
+            <i data-lucide="camera" class="w-4 h-4 text-action-blue" aria-hidden="true"></i>
+            <span>Chụp ảnh xe (A16)</span>
+          </button>
+          <a href="./node_4411588282608944603.html" class="min-h-[48px] px-sp-3 rounded-md bg-action-blue text-on-action-blue font-label text-label-sm flex items-center justify-center gap-sp-2">
+            <i data-lucide="arrow-up-circle" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Thu phí &amp; Cho ra</span>
+          </a>
+        </div>
+        <div id="photo-msg" class="hidden p-sp-3 rounded-md bg-success-bg text-on-success-bg text-body-sm">Đã lưu ảnh chụp phương tiện lúc 10:45 vào hồ sơ phiên A05.</div>
+      </section>
+
+      <!-- Gate Exception Simulator / Selector (A06 — 11 States) -->
+      <section class="bg-surface rounded-xl border border-border-default p-sp-4 flex flex-col gap-sp-3">
+        <h2 class="font-title text-card-title text-text-main">Xử lý ngoại lệ cổng (A06 • 11 tình huống)</h2>
+        <label class="flex flex-col gap-sp-1">
+          <span class="text-label-sm font-label text-text-secondary">Chọn tình huống ngoại lệ để xem hướng xử lý</span>
+          <select id="exc-select" onchange="showException(this.value)" class="min-h-[48px] px-sp-3 rounded-md bg-surface-bg border border-border-strong text-body-sm">
+            <option value="full">1. Bãi xe đã đầy sức chứa</option>
+            <option value="invalid_qr">2. Mã QR không hợp lệ</option>
+            <option value="expired_qr">3. Mã QR đã hết hạn</option>
+            <option value="used_qr">4. Mã QR đã được sử dụng</option>
+            <option value="dup_session">5. Trùng phiên gửi xe đang hoạt động</option>
+            <option value="mismatch">6. Biển số không khớp với phiên</option>
+            <option value="lost_ticket">7. Mất vé giấy tạm (A07)</option>
+            <option value="blocked">8. Xe thuộc danh sách bị chặn (A19)</option>
+            <option value="no_cam">9. Camera ANPR không khả dụng</option>
+            <option value="no_device">10. Barrier / Đầu đọc không phản hồi</option>
+            <option value="offline">11. Mất kết nối mạng (A17)</option>
+          </select>
+        </label>
+
+        <div id="exc-box" class="p-sp-4 rounded-lg bg-error-bg text-on-error-bg flex flex-col gap-sp-2">
+          <div id="exc-title" class="font-title text-card-title">Bãi xe đã đầy sức chứa (120/120)</div>
+          <p id="exc-desc" class="text-body-sm">Không thể nhận thêm xe vãng lai khi sức chứa khả dụng bằng 0. Hệ thống không tự động bỏ qua giới hạn.</p>
+          <div id="exc-action" class="text-label-sm font-label pt-sp-2 border-t border-on-error-bg/20">Hành động được phép: Từ chối nhận xe hoặc kiểm tra lại xe đã ra thực tế (A29).</div>
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Điều hướng Partner Mobile" class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-surface border-t border-border-default px-sp-2 py-sp-2 grid grid-cols-5">
+      <a href="./node_1993024854006893902.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Trang chủ</span>
+      </a>
+      <a href="./node_12123057034421973508.html" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue">
+        <i data-lucide="scan-line" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm font-semibold">Vận hành</span>
+      </a>
+      <a href="./node_568096374730410222.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary">
+        <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Khách hàng</span>
+      </a>
+      <a href="./node_12439737410320558094.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary">
+        <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Tài chính</span>
+      </a>
+      <a href="./node_6062582853043411659.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="text-label-sm">Thêm</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    const excMap = {
+      full: ['Bãi xe đã đầy sức chứa (120/120)', 'Không thể nhận thêm xe vãng lai khi sức chứa khả dụng bằng 0.', 'Hành động: Từ chối nhận xe hoặc đối soát hiện diện (A29).'],
+      invalid_qr: ['Mã QR không hợp lệ', 'Mã QR không thuộc hệ thống SmartPark hoặc bị sai định dạng.', 'Hành động: Chuyển sang tra cứu biển số thủ công (A04).'],
+      expired_qr: ['Mã QR đã hết hạn', 'Mã SmartPass động đã quá thời gian hiệu lực.', 'Hành động: Yêu cầu tài xế làm mới mã trên SmartPark Go hoặc nhập biển số.'],
+      used_qr: ['Mã QR đã được sử dụng', 'Mã QR này đã khớp cho một lượt ra/vào trước đó.', 'Hành động: Kiểm tra phiên đang gửi (A04) để tránh tạo phiên trùng.'],
+      dup_session: ['Trùng phiên gửi xe đang hoạt động', 'Biển số 30A-888.99 đang có phiên mở tại bãi.', 'Hành động: Mở chi tiết phiên cũ (A05) trước khi ghi nhận lượt mới.'],
+      mismatch: ['Biển số không khớp với phiên', 'Biển số chụp tại cổng ra khác với biển số lúc vào.', 'Hành động: Yêu cầu Quản lý/Chủ bãi kiểm tra ảnh A16 và xác nhận thủ công.'],
+      lost_ticket: ['Mất vé giấy tạm (A07)', 'Khách vãng lai làm mất thẻ/vé giấy tạm khi ra bãi.', 'Hành động: Đối chiếu ảnh vào (A16), lập biên bản ngoại lệ (cần quyền Quản lý).'],
+      blocked: ['Xe thuộc danh sách bị chặn (A19)', 'Phương tiện có cảnh báo vi phạm hoặc nợ phí chưa tất toán.', 'Hành động: Không mở cổng tự động; báo Chủ bãi/Quản lý xử lý.'],
+      no_cam: ['Camera ANPR không khả dụng', 'Không nhận được ảnh từ camera Cổng A.', 'Hành động: Nhập biển số thủ công và chụp ảnh bằng điện thoại (A16).'],
+      no_device: ['Barrier / Đầu đọc không phản hồi', 'Thiết bị cổng mất tín hiệu điều khiển.', 'Hành động: Mở cổng thủ công tại chỗ và ghi nhận nhật ký thiết bị (A39).'],
+      offline: ['Mất kết nối mạng (A17)', 'Thiết bị đang hoạt động ngoại tuyến.', 'Hành động: Ghi nhận vào hàng đợi Offline PWA (A17/A40) để đồng bộ sau.']
+    };
+    function showException(k) {
+      const [t, d, a] = excMap[k];
+      document.getElementById('exc-title').textContent = t;
+      document.getElementById('exc-desc').textContent = d;
+      document.getElementById('exc-action').textContent = a;
+    }
+    (function applyGuardContinuity() {
+      const isGuard = new URLSearchParams(location.search).get('role') === 'guard' || sessionStorage.getItem('sp_partner_role') === 'guard';
+      if (!isGuard) return;
+      try { sessionStorage.setItem('sp_partner_role', 'guard'); } catch(e) {}
+      document.querySelectorAll('a[href*="PartnerMobileLookup.html"], a[href*="PartnerMobileExit.html"]').forEach(a => {
+        if (!a.href.includes('role=guard')) a.href += '?role=guard';
+      });
+      const nav = document.querySelector('nav[aria-label="Điều hướng Partner Mobile"]');
+      if (nav) {
+        nav.setAttribute('aria-label', 'Điều hướng Bảo vệ (GUARD)');
+        nav.innerHTML = `
+          <a href="./node_18437614202878094431.html" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Trang chủ</span></a>
+          <a href="./node_11855133237828773989.html?role=guard" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="arrow-down-circle" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Xe vào</span></a>
+          <a href="./node_4411588282608944603.html?role=guard" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="arrow-up-circle" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Xe ra</span></a>
+          <a href="./node_5704602200959499601.html?role=guard" aria-current="page" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-action-blue"><i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm font-semibold">Tra cứu</span></a>
+          <a href="./node_559512773525294931.html?role=guard" class="flex flex-col items-center justify-center gap-sp-1 min-h-[48px] text-text-secondary"><i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i><span class="text-label-sm">Ca trực</span></a>
+        `;
+        if (window.lucide) window.lucide && window.lucide.createIcons();
+      }
+    })();
+  </script>
+
+
+</body></html>
