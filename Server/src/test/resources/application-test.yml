@@ -1,0 +1,21 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+smartpark:
+  security:
+    jwt:
+      secret: smartpark-automated-test-jwt-secret-key-256-bits-minimum-len
+      access-ttl-seconds: 600
+      refresh-ttl-seconds: 3600
+      refresh-cookie-secure: false
+    pin-pepper: smartpark-automated-test-pin-pepper
+  seed:
+    enabled: false

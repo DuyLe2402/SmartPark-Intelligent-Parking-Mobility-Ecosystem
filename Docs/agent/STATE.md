@@ -1,9 +1,9 @@
 # Persistent project state
-Version: 1.5 | 2026-12-11
-UTC Updated: 2026-12-11T07:26:00Z
-Status: READY_FOR_REVIEW (All 3 Frontend Portals implemented & verified: Control, Partner, Go)
-Stage: frontend implementation complete (MVP UI matching Stitch V22 Sunny Mobility; awaiting PR review & Backend phase)
-Branch: feat/frontend-partner-go-v4.2 (branched from feat/frontend-control-v4.2 79c9c66)
+Version: 1.6 | 2026-12-14
+UTC Updated: 2026-12-14T17:40:00Z
+Status: BACKEND_TEST_CHECK_COMPLETED_WITH_FINDINGS
+Stage: backend foundation (Server/ on feat/backend-base-v4.2, untracked) verified against SRS V4.2
+Branch: feat/backend-base-v4.2 (branched from feat/frontend-partner-go-v4.2 2d96be5)
 Baseline main: c3f75c8f3e6c4efb2e8adaaf1a4ab3b2155fe668
 Prior review branches:
 - review/design-acceptance-v4.2 (9296876)
@@ -28,5 +28,13 @@ Completed across all 3 Frontend Portals (Client/ pnpm monorepo + @smartpark/ui):
    - Enforces senior-friendly A+ large text toggle (>=44x44px), Active/Idle session switch, SmartPass QR refresh + Find My Car note, 4-state Offline Exit Voucher, Wallet Auto-Pay + Napthe.vn-style quick top-up, and Session Payment with explicit PAID !== EXITED notice; zero technical SRS tags on UI.
    - Quality Gates: tsc 0 | lint 0 | next build 13/13 | Playwright E2E (node scripts/test-go-e2e.js): 10 routes x 30 viewport checks (360/390/430) + 5/5 E2E cases PASS (Docs/audit/go-e2e-results.json).
 
+4. Backend Foundation Test Check & Error Handling (`Server/` on `feat/backend-base-v4.2`):
+   - Scope implemented: Flyway `V001..V008`, `identity` (`/api/v1/auth/*`, `/api/v1/me/profile`, `/api/v1/super-admin/system-overview`), `partner` (`/api/v1/partner/lots/{lotId}/workspace`, `/capacity`), `parking` (`ParkingOccupancyQueryAdapter`), `audit` (`AuditService`). Modules `residential`, `pricing`, `wallet`, `settlement` and remaining `V.6` APIs are not yet implemented.
+   - Error Handling & Vietnamese Messages (`SRS V.6 / V.8`): Added canonical Vietnamese default messages to all 22 `ErrorCode` entries, expanded `GlobalExceptionHandler` (missing param/header, type mismatch, unreadable JSON, `405`, `415`, `404`, concurrency/integrity `409`, DB/dependency `503`, `401`/`403`/`500` without internal leaks), and Vietnamese `@Size` messages in `AuthDtos`.
+   - Blocker adjusted in `V001__identity_grants_lot.sql`: replaced PG15-only `UNIQUE NULLS NOT DISTINCT` with PG14+ partial unique indexes (`uq_user_roles_platform`, `uq_user_roles_lot`).
+   - Added 6 unit test suites + 1 extended integration test suite (`BackendSecurityAndContractIntegrationTest.java`):
+     - Unit test & `mvn validate` run (`mvn.cmd validate test -o "-Dtest=*UnitTest,DomainInvariantsTest"`): **33/33 PASS** (`CommonApiAndHandlerUnitTest` 3, `CommonConfigUnitTest` 4, `DomainEdgeCasesUnitTest` 5, `DomainInvariantsTest` 5, `JwtAndFilterUnitTest` 3, `SecurityAndAuthorizationUnitTest` 5, `AuditServiceUnitTest` 1, `IdentityUnitTest` 5, `PartnerAndParkingUnitTest` 2).
+     - Full integration run (`27` tests before final `ErrorCode`/`GlobalExceptionHandler` unit additions): **23 PASS, 4 FAIL** in `BackendSecurityAndContractIntegrationTest` confirming 4 open defects in original Java code (user enumeration `403` before password check on suspended account [`FR-M1-04`], Control 2FA wrong `totpCode` missing 5-attempt lockout [`FR-M1-06`], concurrent `/auth/refresh` race `[200, 200]` [`BE-03`], and suspended user JWT not invalidated in `AuthSessionVerifierImpl` [`BE-03`]).
+
 Next action:
-- Human owner reviews all 3 live portals (Control :3001, Partner :3002, Go :3003) and PR on feat/frontend-partner-go-v4.2; upon approval, proceed to Backend phase (Spring Boot Java 21 modular monolith, PostgreSQL, Redis, Flyway) and live API integration.
+- Fix the 4 verified auth/security defects in `AuthService.java`, `AuthSessionRepository.java`, and `AuthSessionVerifierImpl.java`, rerun full `mvn test` until all unit + integration tests pass, then implement remaining SRS V4.2 backend modules (`BE-05..BE-11`, `V.6` APIs, Redis, and `IT41-01..IT41-08`).

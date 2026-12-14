@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    password: ${SPRING_DATASOURCE_PASSWORD:smartpark_dev_change_me}
+
+smartpark:
+  security:
+    jwt:
+      secret: ${SMARTPARK_JWT_SECRET:smartpark-local-dev-only-jwt-secret-key-at-least-32-bytes}
+      refresh-cookie-secure: false
+    pin-pepper: ${SMARTPARK_PIN_PEPPER:smartpark-local-dev-only-pin-pepper}
+  seed:
+    enabled: true
