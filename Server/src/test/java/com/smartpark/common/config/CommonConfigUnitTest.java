@@ -112,12 +112,12 @@ class CommonConfigUnitTest {
         runner.run(null);
         verify(jdbc, never()).update(anyString(), any(Object[].class));
 
-        // Empty DB -> seeds users, lots, roles, capacities, capabilities, wallet
+        // Empty DB -> seeds rich synthetic dataset (users, lots, roles, capacities, 6x13 capabilities, gates, tariffs, vehicles, wallets, txns, reservations, holds, sessions, audits)
         when(jdbc.queryForObject("SELECT COUNT(*) FROM users", Long.class)).thenReturn(0L);
         when(encoder.encode(anyString())).thenReturn("hashed");
         runner.run(null);
         verify(encoder, times(2)).encode(anyString());
-        verify(jdbc, times(6)).update(anyString(), any(Object[].class));
+        verify(jdbc, times(99)).update(anyString(), any(Object[].class));
         verify(jdbc, times(2)).queryForObject(eq("SELECT COUNT(*) FROM users"), eq(Long.class));
     }
 }
