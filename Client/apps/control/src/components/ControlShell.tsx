@@ -69,7 +69,19 @@ export function ControlShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const { role, setRole } = useControlRole();
+  const {
+    role,
+    setRole,
+    liveLots,
+    liveSessions,
+    liveCustomers,
+    livePartners,
+    liveKycVehicles,
+    livePostpaid,
+    liveDisputes,
+    liveMonitoring,
+    livePolicies,
+  } = useControlRole();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [navSearch, setNavSearch] = useState("");
   const [globalSearch, setGlobalSearch] = useState("");
@@ -80,6 +92,48 @@ export function ControlShell({
   const filteredNav = CONTROL_NAV_ITEMS.filter((i) =>
     i.label.toLowerCase().includes(navSearch.trim().toLowerCase())
   );
+
+  const q = globalSearch.trim().toLowerCase();
+  const searchResults = q.length >= 2
+    ? [
+        ...liveLots
+          .filter((l) => l.name.toLowerCase().includes(q) || l.address.toLowerCase().includes(q))
+          .slice(0, 3)
+          .map((l) => ({ key: `lot-${l.id}`, label: l.name, sub: `Bãi xe • Còn ${l.available}/${l.capacity}`, href: "/lots" })),
+        ...liveSessions
+          .filter((s) => s.plate.toLowerCase().includes(q) || s.smartId.toLowerCase().includes(q))
+          .slice(0, 3)
+          .map((s) => ({ key: `ses-${s.id}`, label: s.plate, sub: `Phiên • ${s.lotName} (${s.status})`, href: "/lots" })),
+        ...liveCustomers
+          .filter((c) => c.fullName.toLowerCase().includes(q) || c.smartId.toLowerCase().includes(q) || c.email.toLowerCase().includes(q))
+          .slice(0, 3)
+          .map((c) => ({ key: `cus-${c.userId}`, label: `${c.fullName} (${c.smartId})`, sub: `Khách hàng • ${c.email}`, href: "/customers" })),
+      ]
+    : [];
+
+  const pendingPartners = livePartners.filter((p) => p.status === "PENDING_APPROVAL").length;
+  const pendingKyc = liveKycVehicles.filter((v) => v.status === "PENDING").length;
+  const overduePostpaid = livePostpaid.filter((a) => a.creditStatus === "OVERDUE" || a.creditStatus === "SUSPENDED").length;
+  const openDisputes = liveDisputes.filter((d) => d.status === "OPEN" || d.status === "IN_PROGRESS").length;
+  const warnDevices = liveMonitoring?.warningDevices ?? 0;
+
+  const liveNotifications = [
+    pendingPartners > 0
+      ? { key: "partners", href: "/partners", title: `${pendingPartners} hồ sơ đối tác mới`, desc: "đang chờ phê duyệt kích hoạt." }
+      : null,
+    pendingKyc > 0
+      ? { key: "kyc", href: "/customers", title: `${pendingKyc} hồ sơ KYC phương tiện`, desc: "đang chờ kiểm duyệt giấy đăng ký xe." }
+      : null,
+    overduePostpaid > 0
+      ? { key: "postpaid", href: "/postpaid", title: `${overduePostpaid} tài khoản Ví trả sau`, desc: "đang quá hạn hoặc tạm khóa cần đối soát." }
+      : null,
+    openDisputes > 0
+      ? { key: "disputes", href: "/support", title: `${openDisputes} phiếu tranh chấp / CSKH`, desc: "đang mở chờ xử lý." }
+      : null,
+    warnDevices > 0
+      ? { key: "devices", href: "/monitoring", title: `${warnDevices} thiết bị cổng cảnh báo`, desc: "độ trễ vượt ngưỡng hoặc đang bảo trì." }
+      : null,
+  ].filter((x): x is { key: string; href: string; title: string; desc: string } => x !== null);
 
   const renderSidebarBody = () => (
     <>
@@ -220,9 +274,24 @@ export function ControlShell({
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 aria-label="Tìm kiếm toàn cục"
-                placeholder="Tìm kiếm toàn cục: Biển số, SmartID, Đối tác, Giao dịch..."
+                placeholder="Tìm kiếm toàn cục: Biển số, SmartID, Đối tác, Bãi xe..."
                 className="min-h-[40px] w-full rounded-md border border-border-default bg-surface-bg py-2 pl-10 pr-4 text-body-sm text-text-main placeholder:text-text-secondary focus:border-action-blue focus:outline-none focus:ring-2 focus:ring-action-blue/20"
               />
+              {searchResults.length > 0 ? (
+                <div className="absolute left-0 right-0 top-11 z-50 rounded-xl border border-border-default bg-surface p-2 shadow-lg">
+                  {searchResults.map((r) => (
+                    <Link
+                      key={r.key}
+                      href={r.href}
+                      onClick={() => setGlobalSearch("")}
+                      className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs hover:bg-surface-bg"
+                    >
+                      <span className="font-semibold text-primary-navy">{r.label}</span>
+                      <span className="text-text-secondary">{r.sub}</span>
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </div>
 
@@ -249,15 +318,19 @@ export function ControlShell({
               className="relative flex h-10 w-10 items-center justify-center rounded-md border border-border-default bg-surface hover:bg-surface-subtle"
             >
               <Bell className="h-5 w-5 text-text-main" aria-hidden="true" />
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-error text-label-sm text-on-error">
-                4
-              </span>
+              {liveNotifications.length > 0 ? (
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-error text-label-sm text-on-error">
+                  {liveNotifications.length}
+                </span>
+              ) : null}
             </button>
 
             {notifOpen ? (
               <div className="absolute right-0 top-12 z-40 w-80 rounded-xl border border-border-default bg-surface p-4 shadow-lg">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-title text-sm font-semibold text-text-main">Thông báo hệ thống</span>
+                  <span className="font-title text-sm font-semibold text-text-main">
+                    Cảnh báo vận hành ({liveNotifications.length})
+                  </span>
                   <button
                     type="button"
                     onClick={() => setNotifOpen(false)}
@@ -266,17 +339,25 @@ export function ControlShell({
                     Đóng
                   </button>
                 </div>
-                <ul className="flex flex-col gap-2 text-xs text-text-secondary">
-                  <li className="rounded-md bg-surface-bg p-2.5">
-                    <strong className="text-text-main">3 hồ sơ đối tác mới</strong> đang chờ phê duyệt.
-                  </li>
-                  <li className="rounded-md bg-surface-bg p-2.5">
-                    <strong className="text-text-main">CAM-HZ-IN02</strong> độ trễ nhận diện vượt ngưỡng 3s.
-                  </li>
-                  <li className="rounded-md bg-surface-bg p-2.5">
-                    <strong className="text-text-main">Lê Thanh Hoa (SP-DRV-0005)</strong> quá hạn công nợ ví trả sau cần đối soát.
-                  </li>
-                </ul>
+                {liveNotifications.length === 0 ? (
+                  <p className="rounded-md bg-surface-bg p-3 text-xs text-text-secondary">
+                    Hệ thống hoạt động ổn định, không có cảnh báo tồn đọng.
+                  </p>
+                ) : (
+                  <ul className="flex flex-col gap-2 text-xs text-text-secondary">
+                    {liveNotifications.map((n) => (
+                      <li key={n.key}>
+                        <Link
+                          href={n.href}
+                          onClick={() => setNotifOpen(false)}
+                          className="block rounded-md bg-surface-bg p-2.5 hover:bg-surface-subtle"
+                        >
+                          <strong className="text-text-main">{n.title}</strong> {n.desc}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ) : null}
           </div>
@@ -284,6 +365,11 @@ export function ControlShell({
 
         {/* Main Content — Stitch V22 Breadcrumb + Page Header + Content (khung cuộn độc lập) */}
         <main className="flex min-h-0 flex-1 flex-col gap-6 p-6 xl:overflow-y-auto">
+          {livePolicies?.announcementActive && livePolicies.systemAnnouncement ? (
+            <div className="rounded-lg border border-action-blue/25 bg-primary-tint px-4 py-2.5 text-xs font-medium text-on-primary-tint">
+              <strong>Thông báo nền tảng:</strong> {livePolicies.systemAnnouncement}
+            </div>
+          ) : null}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <nav

@@ -1,20 +1,35 @@
 "use client";
 
-// SRS Traceability: S03 (Partner Approval), S18-S20 (Partner 360 & Suspend)
-import { useEffect, useState } from "react";
+// SRS Traceability: S03 (Partner Approval), S18-S20 (Partner 360, Onboarding & Suspend)
+import { useEffect, useState, type FormEvent } from "react";
 import { AlertBanner, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
 import type { PartnerItem } from "@/lib/mock-data";
 
 export default function ControlPartnersPage() {
-  const { role, backendConnected, livePartners, appendAuditLog, updatePartnerStatusLive } = useControlRole();
+  const { role, backendConnected, livePartners, updatePartnerStatusLive, createPartnerLotLive } = useControlRole();
   const [partners, setPartners] = useState<PartnerItem[]>([]);
+  const [statusFilter, setStatusFilter] = useState<"ALL" | "ACTIVE" | "PENDING_APPROVAL" | "SUSPENDED">("ALL");
+  const [search, setSearch] = useState("");
+  const [showCreateForm, setShowCreateForm] = useState(false);
   const [confirmSuspendId, setConfirmSuspendId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
+  // Create form state
+  const [lotName, setLotName] = useState("");
+  const [address, setAddress] = useState("");
+  const [ownerFullName, setOwnerFullName] = useState("");
+  const [ownerEmail, setOwnerEmail] = useState("");
+  const [ownerPhone, setOwnerPhone] = useState("");
+  const [lotType, setLotType] = useState("COMMERCIAL");
+  const [operatingMode, setOperatingMode] = useState("MANUAL");
+  const [environment, setEnvironment] = useState("OUTDOOR");
+  const [motorbikeCapacity, setMotorbikeCapacity] = useState("80");
+  const [carCapacity, setCarCapacity] = useState("20");
+
   useEffect(() => {
-    if (!backendConnected || livePartners.length === 0) return;
+    if (!backendConnected) return;
     setPartners(
       livePartners.map((p) => ({
         id: p.lotId,
@@ -29,31 +44,52 @@ export default function ControlPartnersPage() {
     );
   }, [backendConnected, livePartners]);
 
+  const isAdmin = role === "SYS_ADMIN";
+
+  async function handleCreatePartner(e: FormEvent) {
+    e.preventDefault();
+    if (!isAdmin) {
+      setFeedback({ tone: "error", text: "Chỉ Quản trị hệ thống mới có quyền thêm đối tác & bãi xe mới." });
+      return;
+    }
+    const res = await createPartnerLotLive({
+      lotName: lotName.trim(),
+      address: address.trim(),
+      ownerFullName: ownerFullName.trim(),
+      ownerEmail: ownerEmail.trim(),
+      ownerPhone: ownerPhone.trim(),
+      lotType,
+      operatingMode,
+      environment,
+      motorbikeCapacity: Number(motorbikeCapacity) || 50,
+      carCapacity: Number(carCapacity) || 0,
+    });
+    if (res.ok) {
+      setLotName("");
+      setAddress("");
+      setOwnerFullName("");
+      setOwnerEmail("");
+      setOwnerPhone("");
+      setShowCreateForm(false);
+    }
+    setFeedback({ tone: res.ok ? "success" : "error", text: res.message });
+  }
+
   async function approvePartner(id: string) {
-    if (role !== "SYS_ADMIN") {
+    if (!isAdmin) {
       setFeedback({
         tone: "error",
         text: "Không có quyền thực hiện: Chỉ Quản trị hệ thống mới được phê duyệt đối tác mới.",
       });
       return;
     }
-    setPartners((prev) => prev.map((p) => (p.id === id ? { ...p, status: "ACTIVE" } : p)));
-    if (backendConnected && !id.startsWith("PTN-")) {
-      const res = await updatePartnerStatusLive(id, "ACTIVE");
-      if (!res.ok) {
-        setFeedback({ tone: "error", text: res.message });
-        return;
-      }
-      setFeedback({ tone: "success", text: res.message });
-      return;
-    }
-    appendAuditLog("Đối tác", "Phê duyệt đối tác mới", id);
-    setFeedback({ tone: "success", text: `Đã phê duyệt đối tác ${id} và lưu vào nhật ký hệ thống.` });
+    const res = await updatePartnerStatusLive(id, "ACTIVE");
+    setFeedback({ tone: res.ok ? "success" : "error", text: res.message });
   }
 
   async function confirmSuspend() {
     if (!confirmSuspendId) return;
-    if (role !== "SYS_ADMIN") {
+    if (!isAdmin) {
       setFeedback({
         tone: "error",
         text: "Không có quyền thực hiện: Chỉ Quản trị hệ thống mới được tạm ngưng đối tác.",
@@ -62,30 +98,194 @@ export default function ControlPartnersPage() {
       return;
     }
     const targetId = confirmSuspendId;
-    setPartners((prev) => prev.map((p) => (p.id === targetId ? { ...p, status: "SUSPENDED" } : p)));
     setConfirmSuspendId(null);
-    if (backendConnected && !targetId.startsWith("PTN-")) {
-      const res = await updatePartnerStatusLive(targetId, "SUSPENDED");
-      if (!res.ok) {
-        setFeedback({ tone: "error", text: res.message });
-        return;
-      }
-      setFeedback({ tone: "success", text: res.message });
-      return;
-    }
-    appendAuditLog("Đối tác", "Tạm ngưng đối tác", targetId);
-    setFeedback({
-      tone: "success",
-      text: `Đã tạm ngưng đối tác ${targetId} và dừng nhận đặt chỗ mới.`,
-    });
+    const res = await updatePartnerStatusLive(targetId, "SUSPENDED");
+    setFeedback({ tone: res.ok ? "success" : "error", text: res.message });
   }
+
+  const q = search.trim().toLowerCase();
+  const filtered = partners.filter((p) => {
+    const matchStatus = statusFilter === "ALL" || p.status === statusFilter;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.ownerName.toLowerCase().includes(q);
+    return matchStatus && matchQ;
+  });
 
   return (
     <ControlShell
       title="Quản lý đối tác & Phê duyệt bãi xe"
-      subtitle="Theo dõi hồ sơ đăng ký mới, hoạt động đối tác và trạng thái hợp tác"
+      subtitle="Tiếp nhận đối tác mới, phê duyệt hồ sơ đăng ký và quản trị trạng thái hợp tác"
+      actions={
+        <button
+          type="button"
+          disabled={!isAdmin}
+          onClick={() => setShowCreateForm((v) => !v)}
+          className="min-h-[40px] rounded-md bg-action-blue px-4 text-xs font-semibold text-white hover:bg-action-blue-hover disabled:opacity-50"
+        >
+          {showCreateForm ? "Đóng biểu mẫu" : "+ Thêm đối tác / Bãi xe"}
+        </button>
+      }
     >
       {feedback ? <AlertBanner tone={feedback.tone}>{feedback.text}</AlertBanner> : null}
+
+      {showCreateForm ? (
+        <section className="rounded-xl border border-border-default bg-surface p-5">
+          <h2 className="mb-3 font-title text-base font-semibold text-primary-navy">
+            Đăng ký đối tác &amp; Khởi tạo bãi xe mới
+          </h2>
+          <form onSubmit={handleCreatePartner} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Tên bãi xe *</span>
+              <input
+                type="text"
+                required
+                value={lotName}
+                onChange={(e) => setLotName(e.target.value)}
+                placeholder="Bãi xe SmartPark Mỹ Đình"
+                className="min-h-[40px] rounded-md border border-border-strong px-3 text-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs lg:col-span-2">
+              <span className="font-semibold">Địa chỉ</span>
+              <input
+                type="text"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="Số 18 Lê Đức Thọ, Nam Từ Liêm, Hà Nội"
+                className="min-h-[40px] rounded-md border border-border-strong px-3 text-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Loại hình bãi</span>
+              <select
+                value={lotType}
+                onChange={(e) => setLotType(e.target.value)}
+                className="min-h-[40px] rounded-md border border-border-strong bg-surface px-3 text-sm"
+              >
+                <option value="COMMERCIAL">Thương mại</option>
+                <option value="HOUSEHOLD">Hộ gia đình</option>
+                <option value="MINI_APARTMENT">Chung cư mini</option>
+                <option value="RESIDENTIAL">Chung cư / Cư dân</option>
+                <option value="OFFICE">Văn phòng</option>
+                <option value="PUBLIC">Công cộng</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Tên chủ bãi</span>
+              <input
+                type="text"
+                value={ownerFullName}
+                onChange={(e) => setOwnerFullName(e.target.value)}
+                placeholder="Nguyễn Văn Mới"
+                className="min-h-[40px] rounded-md border border-border-strong px-3 text-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Email chủ bãi *</span>
+              <input
+                type="email"
+                required
+                value={ownerEmail}
+                onChange={(e) => setOwnerEmail(e.target.value)}
+                placeholder="owner.new@smartpark.local"
+                className="min-h-[40px] rounded-md border border-border-strong px-3 text-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Số điện thoại *</span>
+              <input
+                type="text"
+                required
+                value={ownerPhone}
+                onChange={(e) => setOwnerPhone(e.target.value)}
+                placeholder="0912345678"
+                className="min-h-[40px] rounded-md border border-border-strong px-3 text-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Chế độ vận hành</span>
+              <select
+                value={operatingMode}
+                onChange={(e) => setOperatingMode(e.target.value)}
+                className="min-h-[40px] rounded-md border border-border-strong bg-surface px-3 text-sm"
+              >
+                <option value="MANUAL">Thủ công</option>
+                <option value="SEMI_AUTOMATED">Bán tự động</option>
+                <option value="AUTOMATED">Tự động</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Môi trường bãi</span>
+              <select
+                value={environment}
+                onChange={(e) => setEnvironment(e.target.value)}
+                className="min-h-[40px] rounded-md border border-border-strong bg-surface px-3 text-sm"
+              >
+                <option value="OUTDOOR">Ngoài trời</option>
+                <option value="INDOOR">Trong nhà / Hầm</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Sức chứa xe máy</span>
+              <input
+                type="number"
+                min={10}
+                value={motorbikeCapacity}
+                onChange={(e) => setMotorbikeCapacity(e.target.value)}
+                className="min-h-[40px] rounded-md border border-border-strong px-3 text-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs">
+              <span className="font-semibold">Sức chứa ô tô</span>
+              <input
+                type="number"
+                min={0}
+                value={carCapacity}
+                onChange={(e) => setCarCapacity(e.target.value)}
+                className="min-h-[40px] rounded-md border border-border-strong px-3 text-sm"
+              />
+            </label>
+            <div className="flex items-end">
+              <button
+                type="submit"
+                className="min-h-[40px] w-full rounded-md bg-primary-navy px-4 text-xs font-semibold text-white"
+              >
+                Lưu &amp; Kích hoạt bãi mới
+              </button>
+            </div>
+          </form>
+        </section>
+      ) : null}
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex flex-wrap gap-1 rounded-lg border border-border-default bg-surface p-1">
+          {(
+            [
+              ["ALL", `Tất cả (${partners.length})`],
+              ["ACTIVE", "Đang hoạt động"],
+              ["PENDING_APPROVAL", "Chờ duyệt"],
+              ["SUSPENDED", "Tạm ngưng"],
+            ] as const
+          ).map(([val, label]) => (
+            <button
+              key={val}
+              type="button"
+              onClick={() => setStatusFilter(val)}
+              className={`min-h-[36px] rounded-md px-3 text-xs font-semibold ${
+                statusFilter === val ? "bg-primary-navy text-white" : "text-text-secondary hover:bg-surface-bg"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Tìm theo tên bãi xe hoặc chủ bãi..."
+          className="min-h-[40px] w-72 rounded-md border border-border-strong bg-surface px-3 text-sm"
+        />
+      </div>
 
       <section className="overflow-x-auto rounded-xl border border-border-default bg-surface">
         <table className="w-full border-collapse text-left text-sm">
@@ -100,12 +300,12 @@ export default function ControlPartnersPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">
-            {partners.map((p) => (
+            {filtered.map((p) => (
               <tr key={p.id} className="hover:bg-surface-bg">
                 <td className="px-4 py-3">
                   <div className="font-semibold text-text-main">{p.name}</div>
                   <div className="font-mono text-xs text-text-secondary">
-                    {p.id} • {p.ownerName}
+                    {p.id.slice(0, 8).toUpperCase()} • {p.ownerName}
                   </div>
                 </td>
                 <td className="px-4 py-3 text-xs">
@@ -136,7 +336,7 @@ export default function ControlPartnersPage() {
                     <button
                       type="button"
                       onClick={() => approvePartner(p.id)}
-                      className="min-h-[40px] rounded-md bg-action-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-action-blue-hover"
+                      className="min-h-[38px] rounded-md bg-action-blue px-3 py-1.5 text-xs font-semibold text-white hover:bg-action-blue-hover"
                     >
                       Phê duyệt
                     </button>
@@ -144,7 +344,7 @@ export default function ControlPartnersPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmSuspendId(p.id)}
-                      className="min-h-[40px] rounded-md border border-error px-3 py-1.5 text-xs font-semibold text-error hover:bg-error-bg"
+                      className="min-h-[38px] rounded-md border border-error px-3 py-1.5 text-xs font-semibold text-error hover:bg-error-bg"
                     >
                       Tạm ngưng
                     </button>
@@ -152,7 +352,7 @@ export default function ControlPartnersPage() {
                     <button
                       type="button"
                       onClick={() => approvePartner(p.id)}
-                      className="min-h-[40px] rounded-md border border-action-blue px-3 py-1.5 text-xs font-semibold text-action-blue hover:bg-primary-tint"
+                      className="min-h-[38px] rounded-md border border-action-blue px-3 py-1.5 text-xs font-semibold text-action-blue hover:bg-primary-tint"
                     >
                       Kích hoạt lại
                     </button>

@@ -128,6 +128,194 @@ export interface LiveMaintenanceState {
   effectiveAt: string;
 }
 
+export interface LiveControlStaff {
+  roleGrantId: string;
+  userId: string;
+  smartId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  role: "SYS_ADMIN" | "SYS_ACCOUNTANT" | "SYS_SUPPORT";
+  status: "ACTIVE" | "SUSPENDED" | "REVOKED";
+  twoFaEnabled: boolean;
+  mustChangePassword?: boolean;
+  createdAt: string;
+}
+
+export interface LiveSettlementItem {
+  settlementId: string | null;
+  lotId: string;
+  lotName: string;
+  ownerName: string;
+  grossAmount: number;
+  refundAmount?: number;
+  commissionAmount: number;
+  netPayoutAmount: number;
+  unsettledGrossAmount?: number;
+  unsettledRefundAmount?: number;
+  unsettledNetAmount?: number;
+  status: string;
+  transferRef: string | null;
+  paidAt: string | null;
+}
+
+export interface LiveLedgerEntry {
+  id: string;
+  createdAt: string;
+  smartId: string;
+  customerName: string;
+  balanceType: string;
+  type: string;
+  delta: number;
+  balanceAfter: number;
+}
+
+export interface LiveFinanceOverview {
+  commissionRatePercent: number;
+  totalGrossVnd: number;
+  totalRefundVnd?: number;
+  totalCommissionVnd: number;
+  totalNetPayoutVnd: number;
+  totalPaidOutVnd: number;
+  totalUnsettledNetVnd?: number;
+  settlements: LiveSettlementItem[];
+  recentLedger: LiveLedgerEntry[];
+}
+
+export interface LivePaymentGatewayConfig {
+  code: string;
+  name: string;
+  enabled: boolean;
+  feePercent: number;
+  note: string;
+}
+
+export interface LiveTopupDenominationConfig {
+  pay: number;
+  main: number;
+  bonus: number;
+  points: number;
+  label: string;
+  active: boolean;
+}
+
+export interface LivePaymentConfig {
+  version: number;
+  effectiveAt: string;
+  gateways: LivePaymentGatewayConfig[];
+  denominations: LiveTopupDenominationConfig[];
+}
+
+export interface LivePostpaidHistoryItem {
+  id: string;
+  timestamp: string;
+  category?: string;
+  kind: string;
+  actor: string;
+  detail: string;
+  amountVnd: number;
+}
+
+export interface LiveDisputeTicket {
+  id: string;
+  code: string;
+  createdAt: string;
+  userId: string;
+  customerName: string;
+  smartId: string;
+  lotId: string | null;
+  lotName: string;
+  subject: string;
+  status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED";
+  escalated: boolean;
+  latestMessage: string | null;
+  messageCount: number;
+  closedAt: string | null;
+}
+
+export interface LiveCampaignItem {
+  id: string;
+  code: string;
+  title?: string;
+  partnerName: string;
+  scope: string;
+  discountType: "FIXED_VND" | "PERCENT";
+  discountValue: number;
+  maxDiscount: number | null;
+  usageLimit: number | null;
+  redeemedCount?: number;
+  validFrom: string;
+  validUntil: string;
+  active: boolean;
+}
+
+export interface LiveLoyaltyMember {
+  accountId: string;
+  smartId: string;
+  fullName: string;
+  tier: string;
+  pointsBalance: number;
+  lifetimePoints: number;
+}
+
+export interface LiveMarketingOverview {
+  activeCampaigns: number;
+  goldPlusMembers: number;
+  totalLoyaltyPoints: number;
+  vouchersIssued: number;
+  campaigns: LiveCampaignItem[];
+  loyaltyMembers: LiveLoyaltyMember[];
+}
+
+export interface LiveMonitoringDevice {
+  id: string;
+  name: string;
+  lotId: string;
+  lotName: string;
+  gateCode: string;
+  connectionType: string;
+  status: "ACTIVE" | "DEGRADED" | "MAINTENANCE" | "OFFLINE";
+  latencyMs: number | null;
+  telemetryMode?: string;
+  pendingCommand?: string | null;
+  lastHeartbeatAt?: string | null;
+  lastSeenAt: string | null;
+}
+
+export interface LiveMonitoringOverview {
+  totalDevices: number;
+  onlineDevices: number;
+  warningDevices: number;
+  avgLatencySec: number | null;
+  openIncidents: number;
+  hasLiveHardwareTelemetry?: boolean;
+  devices: LiveMonitoringDevice[];
+}
+
+export interface LiveAuthSessionItem {
+  id: string;
+  userId: string;
+  smartId: string;
+  fullName: string;
+  email: string;
+  portal: string;
+  deviceLabel: string;
+  createdAt: string;
+  expiresAt: string;
+  active: boolean;
+}
+
+export interface LivePlatformPolicies {
+  version: number;
+  effectiveAt: string;
+  commissionRatePercent: number;
+  defaultHoldMinutes: number;
+  defaultPostpaidLimitVnd: number;
+  overdueLockDays: number;
+  announcementActive: boolean;
+  systemAnnouncement: string;
+}
+
 export interface LiveResidentRoom {
   billingItemId: string;
   unitId: string;

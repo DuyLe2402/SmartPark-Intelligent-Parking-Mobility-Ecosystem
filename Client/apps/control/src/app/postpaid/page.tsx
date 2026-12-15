@@ -3,7 +3,7 @@
 // SRS Traceability: S15 (Postpaid Wallet & Debt), FR-M6-13, FR-M6-14, BE-10, Policy D01 (Sandbox)
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Download, Lock, Search, ShieldAlert, Unlock, X } from "lucide-react";
-import { AlertBanner, KpiCard, StatusBadge, formatVnd } from "@smartpark/ui";
+import { AlertBanner, KpiCard, StatusBadge, formatShortVnTime, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
 import type { PostpaidAccountItem } from "@/lib/mock-data";
@@ -18,7 +18,15 @@ interface HistoryEntry {
 }
 
 export default function ControlPostpaidPage() {
-  const { role, backendConnected, livePostpaid, appendAuditLog, updatePostpaidLive } = useControlRole();
+  const {
+    role,
+    backendConnected,
+    livePostpaid,
+    appendAuditLog,
+    updatePostpaidLive,
+    sendPostpaidReminderLive,
+    fetchPostpaidHistoryLive,
+  } = useControlRole();
   const [accounts, setAccounts] = useState<PostpaidAccountItem[]>([]);
   const [historyMap, setHistoryMap] = useState<Record<string, HistoryEntry[]>>({});
   const [query, setQuery] = useState("");
@@ -51,6 +59,28 @@ export default function ControlPostpaidPage() {
   function findLiveUserId(smartId: string): string | null {
     return livePostpaid.find((p) => p.smartId === smartId)?.userId ?? null;
   }
+
+  useEffect(() => {
+    if (!backendConnected || !selectedId) return;
+    const uid = livePostpaid.find((p) => p.smartId === selectedId)?.userId;
+    if (!uid) return;
+    let active = true;
+    void fetchPostpaidHistoryLive(uid).then((rows) => {
+      if (!active) return;
+      setHistoryMap((prev) => ({
+        ...prev,
+        [selectedId]: rows.map((r) => ({
+          id: r.id,
+          time: formatShortVnTime(r.timestamp),
+          actor: r.actor,
+          detail: r.amountVnd !== 0 ? `${r.detail} (${formatVnd(r.amountVnd)})` : r.detail,
+        })),
+      }));
+    });
+    return () => {
+      active = false;
+    };
+  }, [backendConnected, selectedId, livePostpaid, fetchPostpaidHistoryLive]);
 
   const selectedAccount = accounts.find((a) => a.smartId === selectedId) ?? null;
 
@@ -224,12 +254,18 @@ export default function ControlPostpaidPage() {
     setFeedback({ tone: "success", text: `Đã khôi phục tính năng ví trả sau cho ${smartId}.` });
   }
 
-  function sendReminder(smartId: string) {
+  async function sendReminder(smartId: string) {
     if (role === "SYS_SUPPORT") {
       setFeedback({
         tone: "error",
         text: "Không có quyền thực hiện: Vai trò CSKH không có quyền thao tác công nợ.",
       });
+      return;
+    }
+    const liveUid = findLiveUserId(smartId);
+    if (backendConnected && liveUid) {
+      const res = await sendPostpaidReminderLive(liveUid);
+      setFeedback({ tone: res.ok ? "success" : "error", text: res.message });
       return;
     }
     appendAuditLog("Ví trả sau", "Gửi nhắc nợ tự động", smartId);

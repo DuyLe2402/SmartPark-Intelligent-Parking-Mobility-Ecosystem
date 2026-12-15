@@ -140,18 +140,32 @@ class IdentityUnitTest {
         assertThat(revocable.getRevokedAt()).isEqualTo(firstRevoke);
         assertThat(revocable.isActiveAt(NOW.plusSeconds(6))).isFalse();
 
-        AuthSessionVerifierImpl verifier = new AuthSessionVerifierImpl(authSessionRepository, FIXED_CLOCK);
+        AuthSessionVerifierImpl verifier = new AuthSessionVerifierImpl(authSessionRepository, userRepository, FIXED_CLOCK);
         assertThat(verifier.isSessionActive(null)).isFalse();
         when(authSessionRepository.findById(sid)).thenReturn(Optional.empty());
         assertThat(verifier.isSessionActive(sid)).isFalse();
         when(authSessionRepository.findById(sid)).thenReturn(Optional.of(revocable));
         assertThat(verifier.isSessionActive(sid)).isFalse();
 
+        UUID activeUserId = UUID.randomUUID();
         AuthSessionEntity active = new AuthSessionEntity(
-                sid, NOW, UUID.randomUUID(), UUID.randomUUID(), PortalType.GO, "hash3", "Phone", NOW.plusSeconds(60)
+                sid, NOW, activeUserId, UUID.randomUUID(), PortalType.GO, "hash3", "Phone", NOW.plusSeconds(60)
         );
         when(authSessionRepository.findById(sid)).thenReturn(Optional.of(active));
+        UserEntity activeUser = new UserEntity(
+                activeUserId, NOW, "active@test.local", "0911111111", "SP-ACT-1",
+                "Active User", "pw", "ACTIVE", true, false, null
+        );
+        when(userRepository.findById(activeUserId)).thenReturn(Optional.of(activeUser));
         assertThat(verifier.isSessionActive(sid)).isTrue();
+
+        // Suspended user must fail active session verification even if auth_sessions row is not yet revoked
+        UserEntity suspendedUser = new UserEntity(
+                activeUserId, NOW, "active@test.local", "0911111111", "SP-ACT-1",
+                "Suspended User", "pw", "SUSPENDED", true, false, null
+        );
+        when(userRepository.findById(activeUserId)).thenReturn(Optional.of(suspendedUser));
+        assertThat(verifier.isSessionActive(sid)).isFalse();
     }
 
     @Test
