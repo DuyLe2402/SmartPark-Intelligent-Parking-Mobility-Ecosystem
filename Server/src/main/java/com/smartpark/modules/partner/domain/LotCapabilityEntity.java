@@ -36,6 +36,23 @@ public class LotCapabilityEntity {
     protected LotCapabilityEntity() {
     }
 
+    public LotCapabilityEntity(UUID id, Instant createdAt, UUID lotId, String capability, boolean enabled) {
+        this.id = id;
+        this.createdAt = createdAt;
+        this.lotId = lotId;
+        this.capability = capability;
+        this.enabled = enabled;
+        this.version = 0L;
+    }
+
+    public boolean updateEnabled(boolean enabled) {
+        if (this.enabled == enabled) {
+            return false;
+        }
+        this.enabled = enabled;
+        return true;
+    }
+
     public UUID getId() {
         return id;
     }

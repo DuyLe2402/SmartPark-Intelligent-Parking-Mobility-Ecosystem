@@ -1,8 +1,20 @@
 # Decision log
-Source of truth: original SRS plus explicit approved change records. The following are working architecture/UX constraints from prior project discussions; verify against SRS before use. Conflicts become open decisions.
-- Proposed monorepo: Client/apps/go, partner, control; shared packages; Next.js App Router, TypeScript, pnpm/Turborepo. Server Spring Boot Java 21 modular monolith, PostgreSQL, Redis, Flyway. Docker Compose/Nginx on one VPS. No speculative microservices.
-- Capacity-based parking, not individual space allocation; optional equipment; manual and automated operating modes. Separate role, lot type, operating mode and capabilities.
-- Payment PAID is not vehicle EXITED. QR expiry/replay, idempotency, tenant isolation, concurrency and ledger integrity are critical.
-- Working brand: Sunny Mobility, yellow #FFD43B, navy #142D50, blue #2563EB, background #F5F7FA; Be Vietnam Pro, Lucide; verify actual design system.
-- Unapproved financial quotas, proration, wallet transfers and similar policies must be flagged, not invented.
-Decision record format: ID, date, status, exact source, choice, alternatives, impact, approver.
+Source of truth: original SRS V4.2 (`SmartPark_SRS_V4.2_Hop_nhat.docx`) plus explicit PO-approved decisions recorded below. Conflicts between chat/mock code and SRS resolve to SRS > this log > Design Baseline V22.
+
+## Baseline Architecture & UX Decisions (Approved)
+- **ARCH-01 (2026-12-10, APPROVED, SRS V.4 / BE-01):** Monorepo `Client/apps/{go,partner,control}` + `Client/packages/ui` (Next.js App Router, strict TypeScript, Tailwind CSS, Lucide, pnpm) and `Server/` (Spring Boot 3.4, Java 21, modular monolith, PostgreSQL, Redis, Flyway, Docker Compose/Nginx on single VPS). No speculative microservices.
+- **ARCH-02 (2026-12-10, APPROVED, SRS BR-V3-01 / BE-05):** Capacity-based parking (`available = capacity - present - held`), never individual bay/slot allocation; optional hardware; manual and automated operating modes. Separate role, lot type, operating mode, and capabilities.
+- **ARCH-03 (2026-12-10, APPROVED, SRS BR-V3-04 / BE-06):** Payment `PAID` is NOT vehicle `EXITED` (`COMPLETED`). QR expiry/replay, idempotency, tenant isolation, concurrency locking, and append-only ledger integrity are mandatory backend invariants.
+- **UX-01 / D-V41-01 (2026-12-10, APPROVED, SRS VII.2):** Partner mobile supports all core daily operations; desktop provides deep administration; both share the exact same Backend APIs and server-enforced RBAC/capabilities.
+- **UX-02 / D-V41-02 (2026-12-10, APPROVED, SRS VII.2):** SmartPark Go UX First with 5-tab navigation, 1-tap SmartPass, fast top-up, and *Sunny Mobility* brand tokens (`#142D50`, `#FFD43B`, `#2563EB`, `#F5F7FA`, `Be Vietnam Pro`, `JetBrains Mono`, Lucide).
+
+## Working Sandbox Policy Defaults (PO-Authorized 2026-12-15 for MVP / Demo — `[SANDBOX_DEMO]`)
+> Note: All financial/credit policies below apply strictly to **Sandbox / Academic Demo** environments. Commercial/real-money operation requires legal review and licensed payment intermediary compliance (`D01`).
+
+- **D01 / D04 / D-V3-03 / D-V4-05 (2026-12-15, SANDBOX_APPROVED, SRS VII.2 / BE-10):** Pre-paid wallet & postpaid credit run in Sandbox only (VNPAY Sandbox / MoMo Test / PayOS Test). Postpaid baseline: `500,000 VND` default limit, `7` days interest-free, `30` days overdue suspension threshold; reducing credit limit never erases existing debt; no interest/late fees charged in demo.
+- **D02 (2026-12-15, SANDBOX_APPROVED, SRS VII.2):** Deduct `bonus_balance` (up to 100%) before `main_balance` for parking fees and eligible add-on services; `bonus_balance` is non-withdrawable and non-transferable.
+- **D03 (2026-12-15, SANDBOX_APPROVED, SRS VII.2):** Auto-Pay sandbox defaults: `100,000 VND` per transaction, `300,000 VND` per day (configurable per user wallet within ceiling); fallback to PIN when credit eligible, otherwise top-up or cash.
+- **D-V3-04 (2026-12-15, SANDBOX_APPROVED, SRS VII.2):** Default platform commission rate for newly onboarded lots is `2.00%` on online/wallet payments and `0%` on cash collected at lot; weekly settlement cycle (Monday). *(Existing SQL migration default and UI mock displays should align to `2.00%` during `T070`/`FE-10` integration.)*
+- **D-V3-01 / D-V4-01..03 (2026-12-15, SANDBOX_APPROVED, SRS VII.2 / BE-04 / BE-07):** Deny-by-default RBAC. Only `OWNER` (Partner) and `SYS_ADMIN` (Control) mutate lot capabilities/config (`If-Match` version required + mandatory audit reason); `GUARD` is strictly read-only on config and cannot issue refunds. Residential unit vehicle quota defaults to `2` vehicles/unit (owner-configurable); mid-cycle move-out preserves history and does not auto-refund.
+- **D-V41-03 (2026-12-15, SANDBOX_APPROVED, SRS VII.2):** Assisted top-up (nạp hộ) is supported; peer-to-peer wallet transfers remain disabled pending separate policy/legal approval.
+- **D-V41-04 (2026-12-15, SANDBOX_APPROVED, SRS VII.2 / BE-03 / BE-05 / BE-09):** Operational TTL defaults: Access JWT `600s` (10 min), Refresh token `604,800s` (7 days), Gate entry hold `90s`, Reservation arrival hold `30 min`, Exit quote `300s` (5 min), Idempotency record `24h`, Offline reserve entry quota `0` by default (explicit opt-in per lot), Image retention `30 days`, Prepaid exit grace `15 min`.

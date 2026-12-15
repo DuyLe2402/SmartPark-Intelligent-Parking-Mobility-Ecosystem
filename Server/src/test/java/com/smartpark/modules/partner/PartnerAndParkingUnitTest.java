@@ -7,10 +7,13 @@ import com.smartpark.common.domain.RoleName;
 import com.smartpark.common.domain.VehicleType;
 import com.smartpark.common.security.SmartParkPrincipal;
 import com.smartpark.common.security.TenantAuthorizationService;
+import com.smartpark.modules.audit.application.AuditService;
 import com.smartpark.modules.parking.application.ParkingOccupancyQueryPort;
 import com.smartpark.modules.parking.infrastructure.ParkingOccupancyQueryAdapter;
+import com.smartpark.modules.partner.api.ControlLotGovernanceController;
 import com.smartpark.modules.partner.api.PartnerWorkspaceController;
 import com.smartpark.modules.partner.api.PartnerWorkspaceDtos;
+import com.smartpark.modules.partner.application.LotCapabilityGovernanceService;
 import com.smartpark.modules.partner.application.PartnerWorkspaceService;
 import com.smartpark.modules.partner.domain.LotCapabilityEntity;
 import com.smartpark.modules.partner.domain.LotCapacityEntity;
@@ -116,7 +119,8 @@ class PartnerAndParkingUnitTest {
         assertThat(ws.capacity().totalAvailable()).isEqualTo(88);
 
         // Controller delegation
-        PartnerWorkspaceController controller = new PartnerWorkspaceController(service);
+        LotCapabilityGovernanceService capabilityService = mock(LotCapabilityGovernanceService.class);
+        PartnerWorkspaceController controller = new PartnerWorkspaceController(service, capabilityService);
         assertThat(controller.getWorkspace(lotId).getBody()).isEqualTo(ws);
         when(lotRepo.existsById(lotId)).thenReturn(true);
         assertThat(controller.getCapacity(lotId).getBody().totalAvailable()).isEqualTo(88);
@@ -167,6 +171,139 @@ class PartnerAndParkingUnitTest {
         assertThat(counts.get(VehicleType.MOTORBIKE)).isEqualTo(new ParkingOccupancyQueryPort.OccupancyCounts(12, 4));
         assertThat(counts.get(VehicleType.CAR)).isEqualTo(new ParkingOccupancyQueryPort.OccupancyCounts(3, 0));
         assertThat(counts.get(VehicleType.EBIKE)).isEqualTo(new ParkingOccupancyQueryPort.OccupancyCounts(0, 1));
+    }
+
+    @Test
+    void lotCapabilityGovernanceEnforcesIfMatchAllowlistRoleAndAuditTrail() {
+        TenantAuthorizationService authz = mock(TenantAuthorizationService.class);
+        LotRepository lotRepo = mock(LotRepository.class);
+        LotCapabilityRepository capabilityRepo = mock(LotCapabilityRepository.class);
+        AuditService auditService = mock(AuditService.class);
+
+        LotCapabilityGovernanceService service = new LotCapabilityGovernanceService(
+                authz, lotRepo, capabilityRepo, auditService, FIXED_CLOCK
+        );
+
+        UUID lotId = UUID.randomUUID();
+        UUID ownerId = UUID.randomUUID();
+        UUID adminId = UUID.randomUUID();
+        SmartParkPrincipal owner = new SmartParkPrincipal(
+                ownerId, "SP-OWN-2", PortalType.PARTNER, UUID.randomUUID(),
+                List.of(new SmartParkPrincipal.RoleGrant(RoleName.OWNER, lotId))
+        );
+        SmartParkPrincipal sysAdmin = new SmartParkPrincipal(
+                adminId, "SP-ADM-2", PortalType.CONTROL, UUID.randomUUID(),
+                List.of(new SmartParkPrincipal.RoleGrant(RoleName.SYS_ADMIN, null))
+        );
+
+        LotEntity lot = BeanUtils.instantiateClass(LotEntity.class);
+        ReflectionTestUtils.setField(lot, "id", lotId);
+        ReflectionTestUtils.setField(lot, "name", "Bai Sunrise");
+        ReflectionTestUtils.setField(lot, "status", "ACTIVE");
+        ReflectionTestUtils.setField(lot, "lotType", "COMMERCIAL");
+        ReflectionTestUtils.setField(lot, "environment", "INDOOR");
+        ReflectionTestUtils.setField(lot, "operatingMode", "SEMI_AUTOMATED");
+        ReflectionTestUtils.setField(lot, "uiPreset", "STANDARD");
+        ReflectionTestUtils.setField(lot, "configVersion", 3L);
+
+        when(authz.requirePartnerLotAccess(lotId, RoleName.OWNER, RoleName.MANAGER)).thenReturn(owner);
+        when(authz.requirePartnerLotAccess(lotId, RoleName.OWNER)).thenReturn(owner);
+        when(authz.requireControlRole(RoleName.SYS_ADMIN, RoleName.SYS_SUPPORT)).thenReturn(sysAdmin);
+        when(authz.requireControlRole(RoleName.SYS_ADMIN)).thenReturn(sysAdmin);
+        when(lotRepo.findById(lotId)).thenReturn(Optional.of(lot));
+        when(capabilityRepo.findByLotIdOrderByCapabilityAsc(lotId)).thenReturn(List.of(
+                capability("MANUAL_ENTRY", true),
+                capability("CASH_PAYMENT", true)
+        ));
+
+        // GET returns all 13 canonical capabilities
+        PartnerWorkspaceDtos.LotCapabilitiesResponse current = service.getPartnerCapabilities(lotId);
+        assertThat(current.configVersion()).isEqualTo(3L);
+        assertThat(current.capabilities()).hasSize(13);
+        assertThat(current.capabilities().stream().filter(PartnerWorkspaceDtos.CapabilityItemDto::enabled))
+                .extracting(PartnerWorkspaceDtos.CapabilityItemDto::capability)
+                .containsExactly("MANUAL_ENTRY", "CASH_PAYMENT");
+
+        // Missing or malformed If-Match -> 409 VERSION_CONFLICT
+        PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest validPartnerReq =
+                new PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest(
+                        null, "MANUAL", "LITE", Map.of("CASH_PAYMENT", false, "QR_SCAN", true), "Tạm tắt thu tiền mặt cuối tuần"
+                );
+        assertThatThrownBy(() -> service.updatePartnerCapabilities(lotId, null, validPartnerReq))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).errorCode())
+                .isEqualTo(ErrorCode.VERSION_CONFLICT);
+        assertThatThrownBy(() -> service.updatePartnerCapabilities(lotId, "\"not-a-number\"", validPartnerReq))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).errorCode())
+                .isEqualTo(ErrorCode.VERSION_CONFLICT);
+        assertThatThrownBy(() -> service.updatePartnerCapabilities(lotId, "\"2\"", validPartnerReq))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).errorCode())
+                .isEqualTo(ErrorCode.VERSION_CONFLICT);
+
+        // Partner cannot change lotType -> 403 FORBIDDEN
+        PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest lotTypeChangeByPartner =
+                new PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest(
+                        "RESIDENTIAL", null, null, Map.of("QR_SCAN", true), "Thử đổi loại hình bãi từ cổng Partner"
+                );
+        assertThatThrownBy(() -> service.updatePartnerCapabilities(lotId, "\"3\"", lotTypeChangeByPartner))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).errorCode())
+                .isEqualTo(ErrorCode.FORBIDDEN);
+
+        // Unknown capability -> 422 VALIDATION_ERROR
+        PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest unknownCapReq =
+                new PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest(
+                        null, null, null, Map.of("TELEPORT_GATE", true), "Thử bật capability không hợp lệ"
+                );
+        assertThatThrownBy(() -> service.updatePartnerCapabilities(lotId, "\"3\"", unknownCapReq))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).errorCode())
+                .isEqualTo(ErrorCode.VALIDATION_ERROR);
+
+        // Empty update -> 422 VALIDATION_ERROR
+        PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest emptyReq =
+                new PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest(
+                        null, null, null, Map.of(), "Không gửi thay đổi nào"
+                );
+        assertThatThrownBy(() -> service.updatePartnerCapabilities(lotId, "\"3\"", emptyReq))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).errorCode())
+                .isEqualTo(ErrorCode.VALIDATION_ERROR);
+
+        // Atomic update conflict (0 rows updated) -> 409 VERSION_CONFLICT
+        when(lotRepo.updateConfigAtomically(lotId, 3L, "COMMERCIAL", "MANUAL", "LITE")).thenReturn(0);
+        assertThatThrownBy(() -> service.updatePartnerCapabilities(lotId, "W/\"3\"", validPartnerReq))
+                .isInstanceOf(ApiException.class)
+                .extracting(ex -> ((ApiException) ex).errorCode())
+                .isEqualTo(ErrorCode.VERSION_CONFLICT);
+
+        // Atomic update success -> bumps configVersion to 4, persists capabilities, records audit
+        when(lotRepo.updateConfigAtomically(lotId, 3L, "COMMERCIAL", "MANUAL", "LITE")).thenReturn(1);
+        PartnerWorkspaceDtos.LotCapabilitiesResponse updated =
+                service.updatePartnerCapabilities(lotId, "\"3\"", validPartnerReq);
+        assertThat(updated.configVersion()).isEqualTo(4L);
+        assertThat(updated.operatingMode()).isEqualTo("MANUAL");
+        assertThat(updated.uiPreset()).isEqualTo("LITE");
+        assertThat(updated.capabilities().stream()
+                .filter(c -> c.capability().equals("QR_SCAN"))
+                .findFirst().orElseThrow().enabled()).isTrue();
+        assertThat(updated.capabilities().stream()
+                .filter(c -> c.capability().equals("CASH_PAYMENT"))
+                .findFirst().orElseThrow().enabled()).isFalse();
+
+        // Control SYS_ADMIN can change lotType and controller sets ETag header
+        when(lotRepo.updateConfigAtomically(lotId, 3L, "OFFICE", "AUTOMATED", "ADVANCED")).thenReturn(1);
+        PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest controlReq =
+                new PartnerWorkspaceDtos.UpdateLotCapabilitiesRequest(
+                        "OFFICE", "AUTOMATED", "ADVANCED", Map.of("ALPR", true, "AUTO_BARRIER", true), "Nâng cấp bãi văn phòng tự động"
+                );
+        ControlLotGovernanceController controlController = new ControlLotGovernanceController(service);
+        var controlResponse = controlController.updateLotCapabilities(lotId, "\"3\"", controlReq);
+        assertThat(controlResponse.getHeaders().getETag()).isEqualTo("\"4\"");
+        assertThat(controlResponse.getBody()).isNotNull();
+        assertThat(controlResponse.getBody().lotType()).isEqualTo("OFFICE");
     }
 
     private LotCapabilityEntity capability(String name, boolean enabled) {

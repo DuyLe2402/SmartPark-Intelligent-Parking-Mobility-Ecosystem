@@ -39,6 +39,7 @@ interface PartnerStateValue {
   markSessionPaid: (id: string) => { ok: boolean; message: string };
   confirmVehicleExited: (id: string) => { ok: boolean; message: string };
   saveEvidence: (id: string) => void;
+  updateLotOperatingMode: (lotId: string, mode: PartnerLot["mode"]) => void;
 }
 
 const INITIAL_LOTS: PartnerLot[] = [
@@ -188,6 +189,10 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     setSessions((prev) => prev.map((s) => (s.id === id ? { ...s, evidenceSaved: true } : s)));
   }
 
+  function updateLotOperatingMode(lotId: string, mode: PartnerLot["mode"]) {
+    setLots((prev) => prev.map((l) => (l.id === lotId ? { ...l, mode } : l)));
+  }
+
   return (
     <PartnerContext.Provider
       value={{
@@ -205,6 +210,7 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
         markSessionPaid,
         confirmVehicleExited,
         saveEvidence,
+        updateLotOperatingMode,
       }}
     >
       {children}
