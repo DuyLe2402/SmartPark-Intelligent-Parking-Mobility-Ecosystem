@@ -1,9 +1,9 @@
 # Persistent project state
 Version: 2.0 | 2026-12-15
-UTC Updated: 2026-12-15T15:01:00Z
+UTC Updated: 2026-12-15T15:07:00Z
 Status: FULLSTACK_CONNECTED_PURE_LIVE_AND_POSTMAN_READY
-Stage: Sticky sidebars fixed, all legacy Client INITIAL_*/FALLBACK_* mock data removed (100% live PostgreSQL), Postman v2.1 test suite created, and all 3 Frontend portals rebuilt & restarted live (:3001/:3002/:3003 -> :8080 -> PG14 :5432)
-Branch: feat/backend-base-v4.2 (latest pushed commit f42fc4b; current UI/cleanup/Postman changes uncommitted awaiting user approval)
+Stage: Independent split-pane desktop scroll shell (Control/Partner) fixed & restarted live (:3001/:3002/:3003 -> :8080 -> PG14 :5432); awaiting user confirmation before commit/push
+Branch: feat/backend-base-v4.2 (latest pushed commit ce4eb09; split-pane sidebar fix uncommitted awaiting user approval)
 Baseline main: c3f75c8f3e6c4efb2e8adaaf1a4ab3b2155fe668
 Prior review branches:
 - review/design-acceptance-v4.2 (9296876)
@@ -98,6 +98,11 @@ Completed across all 3 Frontend Portals (Client/ pnpm monorepo + @smartpark/ui):
      - `tsc --noEmit` (0 errors) + `next lint` (0 errors) + `next build` PASS on all 3 apps (`control 17/17`, `partner 15/15`, `go 13/13`).
      - Live HTTP probe: `200` on `:8080/actuator/health`, `:3001/lots`, `:3002/settings`, `:3003/discover`, `:3003/api/backend/api/v1/public/lots` (`LIVE_PUBLIC_LOTS_COUNT=6`).
      - Note: Isolated sandbox Playwright E2E scripts (without live `:8080`) are expected to render empty states now that client-side mock fallbacks were removed by user request.
+
+10. Independent Split-Pane Desktop Layout Fix (2026-12-15):
+   - Root cause: `html, body { overflow-x: hidden; }` in `globals.css` disabled `position: sticky` in Chrome/Edge, and both columns shared document scroll.
+   - Fix: Switched `overflow-x: hidden` -> `overflow-x: clip` in Control/Partner `globals.css`; locked desktop shell to `xl:h-screen xl:overflow-hidden` (`ControlShell.tsx`) and `lg:h-screen lg:overflow-hidden` (`PartnerShell.tsx`) with `<aside>` (`h-full overflow-hidden`, internal `<nav className="min-h-0 flex-1 overflow-y-auto">`) completely independent from right `<main className="min-h-0 flex-1 ... overflow-y-auto">`.
+   - Verified: `tsc --noEmit` 0 | `next lint` 0 | `next build` PASS (`control 17/17`, `partner 15/15`), live `:3001` & `:3002` restarted and probed (`CONTROL_SPLIT_SHELL=True`, `PARTNER_SPLIT_SHELL=True`).
 
 Next action:
 - Ask user in Vietnamese whether to commit & push these uncommitted changes (sticky sidebars + pure-live client cleanup + Postman suite).

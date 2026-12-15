@@ -89,10 +89,10 @@ export function PartnerShell({
   }
 
   return (
-    <div className="flex min-h-screen bg-surface-bg text-text-main pb-20 lg:pb-0">
-      {/* SHELL C: PARTNER DESKTOP SIDEBAR (280px — pinned to viewport) */}
-      <aside className="sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col overflow-hidden border-r border-border-default bg-primary-navy text-on-primary-navy lg:flex">
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+    <div className="flex min-h-screen bg-surface-bg text-text-main pb-20 lg:h-screen lg:overflow-hidden lg:pb-0">
+      {/* SHELL C: PARTNER DESKTOP SIDEBAR (280px — độc lập 100% với cột nội dung phải) */}
+      <aside className="hidden h-full w-[280px] shrink-0 flex-col overflow-hidden border-r border-border-default bg-primary-navy text-on-primary-navy lg:flex">
+        <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-5 py-4">
           <Link href="/" className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -110,7 +110,7 @@ export function PartnerShell({
         {/* 9 Partner Business Centers */}
         <nav
           aria-label="Điều hướng SmartPark Partner"
-          className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4"
+          className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4"
         >
           {PARTNER_NAV.map((item) => {
             const Icon = item.icon;
@@ -134,7 +134,7 @@ export function PartnerShell({
           })}
         </nav>
 
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 p-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-white/10 p-4">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-yellow font-label text-label-md text-on-brand-yellow">
               {profile.initials}
@@ -154,10 +154,10 @@ export function PartnerShell({
         </div>
       </aside>
 
-      {/* MAIN WORKSPACE */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* MAIN WORKSPACE (cuộn độc lập bên phải) */}
+      <div className="flex min-w-0 flex-1 flex-col lg:h-full lg:overflow-hidden">
         {/* Topbar with Lot Selector + Shift + XE VÀO / XE RA */}
-        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-border-default bg-surface px-4 py-3 lg:px-6">
+        <header className="sticky top-0 z-30 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border-default bg-surface px-4 py-3 lg:static lg:px-6">
           <div className="flex flex-wrap items-center gap-2.5">
             <label className="flex items-center gap-2 rounded-md border border-border-strong bg-surface-bg px-3 py-2">
               <MapPin className="h-4 w-4 shrink-0 text-action-blue" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function PartnerShell({
           </div>
         </header>
 
-        <main className="flex flex-1 flex-col gap-6 p-4 lg:p-6">
+        <main className="flex min-h-0 flex-1 flex-col gap-6 p-4 lg:overflow-y-auto lg:p-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <nav

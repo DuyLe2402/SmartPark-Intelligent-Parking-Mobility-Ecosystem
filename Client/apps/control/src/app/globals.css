@@ -6,6 +6,6 @@
   html,
   body {
     @apply bg-surface-bg text-text-main font-body antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }

@@ -84,7 +84,7 @@ export function ControlShell({
   const renderSidebarBody = () => (
     <>
       {/* Fixed Logo Header — Stitch V22 Master Logo */}
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
         <Link href="/" className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -108,7 +108,7 @@ export function ControlShell({
       </div>
 
       {/* Navigation Search */}
-      <div className="border-b border-white/10 px-4 py-3">
+      <div className="shrink-0 border-b border-white/10 px-4 py-3">
         <label className="relative flex items-center">
           <span className="sr-only">Tìm nhanh danh mục điều hướng</span>
           <Search
@@ -128,7 +128,7 @@ export function ControlShell({
       {/* Scrollable 13 Business Centers */}
       <nav
         aria-label="Điều hướng SmartPark Control"
-        className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4"
+        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4"
       >
         {filteredNav.map((item) => {
           const Icon = item.icon;
@@ -154,7 +154,7 @@ export function ControlShell({
       </nav>
 
       {/* Fixed Account Footer — Stitch V22 */}
-      <div className="flex items-center justify-between gap-3 border-t border-white/10 p-4">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-white/10 p-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-yellow font-label text-label-md text-on-brand-yellow">
             {profile.initials}
@@ -176,9 +176,9 @@ export function ControlShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-surface-bg text-text-main">
-      {/* SHELL A: CONTROL DESKTOP SIDEBAR (280px — pinned to viewport) */}
-      <aside className="sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col overflow-hidden border-r border-border-default bg-primary-navy text-on-primary-navy xl:flex">
+    <div className="flex min-h-screen bg-surface-bg text-text-main xl:h-screen xl:overflow-hidden">
+      {/* SHELL A: CONTROL DESKTOP SIDEBAR (280px — độc lập 100% với cột nội dung phải) */}
+      <aside className="hidden h-full w-[280px] shrink-0 flex-col overflow-hidden border-r border-border-default bg-primary-navy text-on-primary-navy xl:flex">
         {renderSidebarBody()}
       </aside>
 
@@ -191,16 +191,16 @@ export function ControlShell({
           aria-label="Menu điều hướng Control"
         >
           <div className="fixed inset-0 bg-text-main/50" onClick={() => setDrawerOpen(false)} />
-          <aside className="relative z-10 flex w-[280px] max-w-[85vw] flex-col bg-primary-navy text-on-primary-navy shadow-xl">
+          <aside className="relative z-10 flex h-full w-[280px] max-w-[85vw] flex-col overflow-hidden bg-primary-navy text-on-primary-navy shadow-xl">
             {renderSidebarBody()}
           </aside>
         </div>
       ) : null}
 
-      {/* MAIN WORKSPACE */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* MAIN WORKSPACE (cuộn độc lập bên phải) */}
+      <div className="flex min-w-0 flex-1 flex-col xl:h-full xl:overflow-hidden">
         {/* Topbar — Stitch V22 exact layout */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-border-default bg-surface px-6 py-3">
+        <header className="sticky top-0 z-30 flex shrink-0 items-center justify-between gap-4 border-b border-border-default bg-surface px-6 py-3 xl:static">
           <div className="flex flex-1 items-center gap-3">
             <button
               type="button"
@@ -274,7 +274,7 @@ export function ControlShell({
                     <strong className="text-text-main">CAM-HZ-IN02</strong> độ trễ nhận diện vượt ngưỡng 3s.
                   </li>
                   <li className="rounded-md bg-surface-bg p-2.5">
-                    <strong className="text-text-main">Trần Quốc Bảo (SP-772104)</strong> quá hạn công nợ &gt; 30 ngày.
+                    <strong className="text-text-main">Lê Thanh Hoa (SP-DRV-0005)</strong> quá hạn công nợ ví trả sau cần đối soát.
                   </li>
                 </ul>
               </div>
@@ -282,8 +282,8 @@ export function ControlShell({
           </div>
         </header>
 
-        {/* Main Content — Stitch V22 Breadcrumb + Page Header + Content */}
-        <main className="flex flex-1 flex-col gap-6 p-6">
+        {/* Main Content — Stitch V22 Breadcrumb + Page Header + Content (khung cuộn độc lập) */}
+        <main className="flex min-h-0 flex-1 flex-col gap-6 p-6 xl:overflow-y-auto">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <nav
