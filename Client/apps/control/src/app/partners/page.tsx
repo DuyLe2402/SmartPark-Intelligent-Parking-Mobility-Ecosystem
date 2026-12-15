@@ -1,19 +1,35 @@
 "use client";
 
 // SRS Traceability: S03 (Partner Approval), S18-S20 (Partner 360 & Suspend)
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertBanner, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
 import { INITIAL_PARTNERS, type PartnerItem } from "@/lib/mock-data";
 
 export default function ControlPartnersPage() {
-  const { role, appendAuditLog } = useControlRole();
+  const { role, backendConnected, livePartners, appendAuditLog, updatePartnerStatusLive } = useControlRole();
   const [partners, setPartners] = useState<PartnerItem[]>(INITIAL_PARTNERS);
   const [confirmSuspendId, setConfirmSuspendId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
-  function approvePartner(id: string) {
+  useEffect(() => {
+    if (!backendConnected || livePartners.length === 0) return;
+    setPartners(
+      livePartners.map((p) => ({
+        id: p.lotId,
+        name: p.name,
+        ownerName: p.ownerName,
+        lotType: p.lotType,
+        operatingMode: p.operatingMode === "SEMI_AUTOMATED" ? "SEMI_AUTO" : p.operatingMode,
+        status: p.status,
+        lotsCount: p.lotsCount,
+        monthlyRevenue: p.monthlyRevenue,
+      }))
+    );
+  }, [backendConnected, livePartners]);
+
+  async function approvePartner(id: string) {
     if (role !== "SYS_ADMIN") {
       setFeedback({
         tone: "error",
@@ -22,11 +38,20 @@ export default function ControlPartnersPage() {
       return;
     }
     setPartners((prev) => prev.map((p) => (p.id === id ? { ...p, status: "ACTIVE" } : p)));
+    if (backendConnected && !id.startsWith("PTN-")) {
+      const res = await updatePartnerStatusLive(id, "ACTIVE");
+      if (!res.ok) {
+        setFeedback({ tone: "error", text: res.message });
+        return;
+      }
+      setFeedback({ tone: "success", text: res.message });
+      return;
+    }
     appendAuditLog("Đối tác", "Phê duyệt đối tác mới", id);
     setFeedback({ tone: "success", text: `Đã phê duyệt đối tác ${id} và lưu vào nhật ký hệ thống.` });
   }
 
-  function confirmSuspend() {
+  async function confirmSuspend() {
     if (!confirmSuspendId) return;
     if (role !== "SYS_ADMIN") {
       setFeedback({
@@ -38,12 +63,21 @@ export default function ControlPartnersPage() {
     }
     const targetId = confirmSuspendId;
     setPartners((prev) => prev.map((p) => (p.id === targetId ? { ...p, status: "SUSPENDED" } : p)));
+    setConfirmSuspendId(null);
+    if (backendConnected && !targetId.startsWith("PTN-")) {
+      const res = await updatePartnerStatusLive(targetId, "SUSPENDED");
+      if (!res.ok) {
+        setFeedback({ tone: "error", text: res.message });
+        return;
+      }
+      setFeedback({ tone: "success", text: res.message });
+      return;
+    }
     appendAuditLog("Đối tác", "Tạm ngưng đối tác", targetId);
     setFeedback({
       tone: "success",
       text: `Đã tạm ngưng đối tác ${targetId} và dừng nhận đặt chỗ mới.`,
     });
-    setConfirmSuspendId(null);
   }
 
   return (
@@ -115,7 +149,13 @@ export default function ControlPartnersPage() {
                       Tạm ngưng
                     </button>
                   ) : (
-                    <span className="text-xs text-text-secondary">Đã tạm ngưng</span>
+                    <button
+                      type="button"
+                      onClick={() => approvePartner(p.id)}
+                      className="min-h-[40px] rounded-md border border-action-blue px-3 py-1.5 text-xs font-semibold text-action-blue hover:bg-primary-tint"
+                    >
+                      Kích hoạt lại
+                    </button>
                   )}
                 </td>
               </tr>

@@ -1,7 +1,7 @@
 "use client";
 
 // SRS Traceability: S15 (Postpaid Wallet & Debt), FR-M6-13, FR-M6-14, BE-10, Policy D01 (Sandbox)
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Download, Lock, Search, ShieldAlert, Unlock, X } from "lucide-react";
 import { AlertBanner, KpiCard, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
@@ -33,7 +33,7 @@ const INITIAL_HISTORY: Record<string, HistoryEntry[]> = {
 };
 
 export default function ControlPostpaidPage() {
-  const { role, appendAuditLog } = useControlRole();
+  const { role, backendConnected, livePostpaid, appendAuditLog, updatePostpaidLive } = useControlRole();
   const [accounts, setAccounts] = useState<PostpaidAccountItem[]>(INITIAL_POSTPAID_ACCOUNTS);
   const [historyMap, setHistoryMap] = useState<Record<string, HistoryEntry[]>>(INITIAL_HISTORY);
   const [query, setQuery] = useState("");
@@ -42,6 +42,30 @@ export default function ControlPostpaidPage() {
   const [customLimit, setCustomLimit] = useState<string>("500000");
   const [reason, setReason] = useState<string>("");
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+
+  useEffect(() => {
+    if (!backendConnected || livePostpaid.length === 0) return;
+    const mapped: PostpaidAccountItem[] = livePostpaid.map((p) => ({
+      smartId: p.smartId,
+      customerName: p.customerName,
+      tier: p.creditLimit >= 1000000 ? "Hạng Vàng" : "Tiêu chuẩn",
+      limit: p.creditLimit,
+      currentDebt: p.creditUsed,
+      overdueDays: p.overdueDays,
+      status:
+        p.creditStatus === "SUSPENDED"
+          ? "ACCOUNT_SUSPENDED"
+          : p.creditStatus === "OVERDUE"
+            ? "POSTPAID_LOCKED"
+            : "ACTIVE",
+    }));
+    setAccounts(mapped);
+    setSelectedId((prev) => (prev && mapped.some((m) => m.smartId === prev) ? prev : mapped[0]!.smartId));
+  }, [backendConnected, livePostpaid]);
+
+  function findLiveUserId(smartId: string): string | null {
+    return livePostpaid.find((p) => p.smartId === smartId)?.userId ?? null;
+  }
 
   const selectedAccount = accounts.find((a) => a.smartId === selectedId) ?? null;
 
@@ -105,6 +129,13 @@ export default function ControlPostpaidPage() {
     const nextLimit = Math.max(0, target.limit + delta);
     setAccounts((prev) => prev.map((a) => (a.smartId === smartId ? { ...a, limit: nextLimit } : a)));
     if (selectedId === smartId) setCustomLimit(String(nextLimit));
+    const liveUid = findLiveUserId(smartId);
+    if (backendConnected && liveUid) {
+      void updatePostpaidLive(liveUid, {
+        creditLimit: nextLimit,
+        reason: `Điều chỉnh nhanh hạn mức từ ${formatVnd(target.limit)} sang ${formatVnd(nextLimit)}`,
+      });
+    }
     appendAuditLog("Ví trả sau", `Cập nhật hạn mức trả sau thành ${formatVnd(nextLimit)}`, smartId);
     pushHistory(smartId, `Điều chỉnh nhanh hạn mức từ ${formatVnd(target.limit)} sang ${formatVnd(nextLimit)}`);
     setFeedback({
@@ -136,6 +167,13 @@ export default function ControlPostpaidPage() {
     setAccounts((prev) =>
       prev.map((a) => (a.smartId === selectedAccount.smartId ? { ...a, limit: parsed } : a))
     );
+    const liveUid = findLiveUserId(selectedAccount.smartId);
+    if (backendConnected && liveUid) {
+      void updatePostpaidLive(liveUid, {
+        creditLimit: parsed,
+        reason: reason.trim(),
+      });
+    }
     appendAuditLog(
       "Ví trả sau",
       `Đổi hạn mức ${formatVnd(oldLimit)} → ${formatVnd(parsed)} (Lý do: ${reason.trim()})`,
@@ -166,6 +204,13 @@ export default function ControlPostpaidPage() {
     setAccounts((prev) =>
       prev.map((a) => (a.smartId === smartId ? { ...a, status: "POSTPAID_LOCKED" } : a))
     );
+    const liveUid = findLiveUserId(smartId);
+    if (backendConnected && liveUid) {
+      void updatePostpaidLive(liveUid, {
+        creditStatus: "SUSPENDED",
+        reason: "Khóa tính năng ví trả sau từ cổng Control",
+      });
+    }
     appendAuditLog("Ví trả sau", "Khóa tính năng ví trả sau", smartId);
     pushHistory(smartId, "Khóa tính năng rút tín dụng ví trả sau");
     setFeedback({ tone: "success", text: `Đã khóa tính năng ví trả sau cho ${smartId}.` });
@@ -182,6 +227,13 @@ export default function ControlPostpaidPage() {
     setAccounts((prev) =>
       prev.map((a) => (a.smartId === smartId ? { ...a, status: "ACTIVE" } : a))
     );
+    const liveUid = findLiveUserId(smartId);
+    if (backendConnected && liveUid) {
+      void updatePostpaidLive(liveUid, {
+        creditStatus: "ACTIVE",
+        reason: "Khôi phục tính năng ví trả sau từ cổng Control",
+      });
+    }
     appendAuditLog("Ví trả sau", "Mở lại tính năng ví trả sau", smartId);
     pushHistory(smartId, "Mở lại tính năng ví trả sau");
     setFeedback({ tone: "success", text: `Đã khôi phục tính năng ví trả sau cho ${smartId}.` });

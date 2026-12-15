@@ -6,17 +6,42 @@ import { useState } from "react";
 import { MapPin, Search } from "lucide-react";
 import { StatusBadge } from "@smartpark/ui";
 import { GoShell } from "@/components/GoShell";
+import { useGo } from "@/components/GoContext";
 
-const NEARBY_LOTS = [
-  { id: "LOT-CG01", name: "SmartPark Cầu Giấy", dist: "350m", available: 24, capacity: 120, price: "5.000 ₫/lượt", group: "Thương mại" },
-  { id: "LOT-AP01", name: "Chung cư mini An Phát", dist: "650m", available: 8, capacity: 40, price: "5.000 ₫/lượt", group: "Cư dân" },
-  { id: "LOT-PB01", name: "Bãi Công viên Nghĩa Đô", dist: "1,1km", available: 75, capacity: 180, price: "4.000 ₫/lượt", group: "Công cộng" },
+const FALLBACK_LOTS = [
+  { id: "LOT-CG01", name: "SmartPark Cầu Giấy", sub: "Cách 350m • Thương mại • 5.000 ₫/lượt", available: 24, capacity: 120 },
+  { id: "LOT-AP01", name: "Chung cư mini An Phát", sub: "Cách 650m • Cư dân • 5.000 ₫/lượt", available: 8, capacity: 40 },
+  { id: "LOT-PB01", name: "Bãi Công viên Nghĩa Đô", sub: "Cách 1,1km • Công cộng • 4.000 ₫/lượt", available: 75, capacity: 180 },
 ];
 
+const LOT_TYPE_VI: Record<string, string> = {
+  COMMERCIAL: "Thương mại",
+  MINI_APARTMENT: "Chung cư mini",
+  RESIDENTIAL: "Khu cư dân",
+  OFFICE: "Văn phòng",
+  PUBLIC: "Công cộng",
+  HOUSEHOLD: "Hộ gia đình",
+};
+
 export default function GoDiscoverPage() {
+  const { publicLots } = useGo();
   const [query, setQuery] = useState("");
-  const filtered = NEARBY_LOTS.filter((l) =>
-    l.name.toLowerCase().includes(query.trim().toLowerCase())
+
+  const lots =
+    publicLots.length > 0
+      ? publicLots.map((l) => ({
+          id: l.id,
+          name: l.name,
+          sub: `${l.address} • ${LOT_TYPE_VI[l.lotType] ?? l.lotType} • Đang gửi ${l.present} / Giữ chỗ ${l.held}`,
+          available: l.available,
+          capacity: l.capacity,
+        }))
+      : FALLBACK_LOTS;
+
+  const filtered = lots.filter(
+    (l) =>
+      l.name.toLowerCase().includes(query.trim().toLowerCase()) ||
+      l.sub.toLowerCase().includes(query.trim().toLowerCase())
   );
 
   return (
@@ -43,10 +68,8 @@ export default function GoDiscoverPage() {
               <div>
                 <h2 className="font-title text-card-title text-text-main">{lot.name}</h2>
                 <p className="flex items-center gap-1 text-body-sm text-text-secondary">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    Cách {lot.dist} • {lot.group} • {lot.price}
-                  </span>
+                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{lot.sub}</span>
                 </p>
               </div>
               <StatusBadge tone={lot.available > 10 ? "success" : "warning"}>

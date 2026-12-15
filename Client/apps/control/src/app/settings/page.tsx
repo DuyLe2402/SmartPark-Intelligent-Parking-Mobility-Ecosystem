@@ -1,17 +1,23 @@
 "use client";
 
 // SRS Traceability: S13 (System Policies & Notifications), S47 (Maintenance Mode)
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertBanner, StatusBadge } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
 
 export default function ControlSettingsPage() {
-  const { role, appendAuditLog } = useControlRole();
+  const { role, backendConnected, liveMaintenance, appendAuditLog, toggleMaintenanceLive } = useControlRole();
   const [maintenance, setMaintenance] = useState(false);
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
-  function toggleMaintenance() {
+  useEffect(() => {
+    if (backendConnected && liveMaintenance) {
+      setMaintenance(liveMaintenance.enabled);
+    }
+  }, [backendConnected, liveMaintenance]);
+
+  async function toggleMaintenance() {
     if (role !== "SYS_ADMIN") {
       setFeedback({
         tone: "error",
@@ -21,6 +27,16 @@ export default function ControlSettingsPage() {
     }
     const next = !maintenance;
     setMaintenance(next);
+    if (backendConnected) {
+      const res = await toggleMaintenanceLive(next);
+      if (!res.ok) {
+        setMaintenance(!next);
+        setFeedback({ tone: "error", text: res.message });
+        return;
+      }
+      setFeedback({ tone: "success", text: res.message });
+      return;
+    }
     appendAuditLog("Cấu hình", next ? "Bật chế độ bảo trì toàn hệ thống" : "Tắt chế độ bảo trì hệ thống", "PLATFORM");
     setFeedback({
       tone: "success",

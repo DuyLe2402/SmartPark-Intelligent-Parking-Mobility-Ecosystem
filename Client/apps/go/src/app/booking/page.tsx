@@ -1,18 +1,37 @@
 "use client";
 
 // SRS Traceability: U18-U24 (Booking & Capacity Hold)
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AlertBanner } from "@smartpark/ui";
 import { GoShell } from "@/components/GoShell";
+import { useGo } from "@/components/GoContext";
 
 export default function GoBookingPage() {
-  const [lot, setLot] = useState("SmartPark Cầu Giấy");
-  const [timeSlot, setTimeSlot] = useState("14:00 hôm nay");
-  const [confirmed, setConfirmed] = useState(false);
+  const { publicLots, createReservationLive } = useGo();
+  const [selectedLotId, setSelectedLotId] = useState("SmartPark Cầu Giấy");
+  const [timeSlot, setTimeSlot] = useState("30");
+  const [result, setResult] = useState<{ tone: "success" | "error"; title: string; text: string } | null>(null);
 
-  function handleBook(e: FormEvent) {
+  useEffect(() => {
+    if (publicLots.length > 0 && !publicLots.some((l) => l.id === selectedLotId)) {
+      setSelectedLotId(publicLots[0]!.id);
+    }
+  }, [publicLots, selectedLotId]);
+
+  async function handleBook(e: FormEvent) {
     e.preventDefault();
-    setConfirmed(true);
+    const matchedLot = publicLots.find((l) => l.id === selectedLotId);
+    const res = await createReservationLive(selectedLotId, Number(timeSlot));
+    if (!res.ok) {
+      setResult({ tone: "error", title: "Không thể giữ suất", text: res.message });
+      return;
+    }
+    const lotLabel = matchedLot ? matchedLot.name : selectedLotId;
+    setResult({
+      tone: "success",
+      title: "Đã giữ suất thành công",
+      text: `${res.message} Bãi: ${lotLabel} (dự kiến vào sau ${timeSlot} phút). Suất giữ sẽ tự chuyển thành phiên gửi khi xe qua cổng vào.`,
+    });
   }
 
   return (
@@ -22,10 +41,9 @@ export default function GoBookingPage() {
       backHref="/discover"
       showBottomNav={false}
     >
-      {confirmed ? (
-        <AlertBanner tone="success" title="Đã giữ suất thành công">
-          Mã đặt chỗ #BK-402 tại {lot} ({timeSlot}). Suất giữ sẽ tự chuyển thành phiên gửi khi xe
-          qua cổng vào.
+      {result ? (
+        <AlertBanner tone={result.tone} title={result.title}>
+          {result.text}
         </AlertBanner>
       ) : null}
 
@@ -36,12 +54,22 @@ export default function GoBookingPage() {
         <label className="flex flex-col gap-1.5 text-sm">
           <span className="font-semibold">Bãi gửi xe</span>
           <select
-            value={lot}
-            onChange={(e) => setLot(e.target.value)}
+            value={selectedLotId}
+            onChange={(e) => setSelectedLotId(e.target.value)}
             className="min-h-[48px] rounded-lg border border-border-strong bg-surface px-3"
           >
-            <option value="SmartPark Cầu Giấy">SmartPark Cầu Giấy (Còn 24 chỗ)</option>
-            <option value="Bãi Công viên Nghĩa Đô">Bãi Công viên Nghĩa Đô (Còn 75 chỗ)</option>
+            {publicLots.length > 0 ? (
+              publicLots.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name} (Còn {l.available}/{l.capacity} chỗ)
+                </option>
+              ))
+            ) : (
+              <>
+                <option value="SmartPark Cầu Giấy">SmartPark Cầu Giấy (Còn 24 chỗ)</option>
+                <option value="Bãi Công viên Nghĩa Đô">Bãi Công viên Nghĩa Đô (Còn 75 chỗ)</option>
+              </>
+            )}
           </select>
         </label>
         <label className="flex flex-col gap-1.5 text-sm">
@@ -51,9 +79,9 @@ export default function GoBookingPage() {
             onChange={(e) => setTimeSlot(e.target.value)}
             className="min-h-[48px] rounded-lg border border-border-strong bg-surface px-3"
           >
-            <option value="14:00 hôm nay">14:00 hôm nay</option>
-            <option value="16:00 hôm nay">16:00 hôm nay</option>
-            <option value="08:00 ngày mai">08:00 ngày mai</option>
+            <option value="30">Sau 30 phút (hôm nay)</option>
+            <option value="60">Sau 1 giờ (hôm nay)</option>
+            <option value="120">Sau 2 giờ (hôm nay)</option>
           </select>
         </label>
         <button

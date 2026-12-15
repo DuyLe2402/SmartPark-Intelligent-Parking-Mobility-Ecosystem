@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  formatShortVnTime,
+  smartParkFetch,
+  type AuthLoginResponse,
+  type LiveGoDashboard,
+  type LiveLotSummary,
+} from "@smartpark/ui";
 
 interface GoTransaction {
   id: string;
@@ -11,6 +18,7 @@ interface GoTransaction {
 }
 
 interface GoStateValue {
+  backendConnected: boolean;
   largeText: boolean;
   toggleLargeText: () => void;
   mainBalance: number;
@@ -18,11 +26,18 @@ interface GoStateValue {
   autoPay: boolean;
   setAutoPay: (v: boolean) => void;
   sessionPaid: boolean;
+  activeSessionId: string | null;
   parkingNote: string;
   setParkingNote: (note: string) => void;
   transactions: GoTransaction[];
+  publicLots: LiveLotSummary[];
+  vehicles: LiveGoDashboard["vehicles"];
   topupWallet: (amount: number, bonus: number) => void;
   payCurrentSession: (fee: number) => { ok: boolean; message: string };
+  createReservationLive: (lotId: string, arrivalInMinutes?: number) => Promise<{ ok: boolean; message: string }>;
+  addVehicleLive: (plate: string, vehicleType: string) => Promise<{ ok: boolean; message: string }>;
+  toggleTheftLockLive: (vehicleId: string, theftLocked: boolean) => Promise<{ ok: boolean; message: string }>;
+  removeVehicleLive: (vehicleId: string) => Promise<{ ok: boolean; message: string }>;
 }
 
 const INITIAL_TX: GoTransaction[] = [
@@ -33,13 +48,102 @@ const INITIAL_TX: GoTransaction[] = [
 const GoContext = createContext<GoStateValue | null>(null);
 
 export function GoProvider({ children }: { children: ReactNode }) {
+  const [backendConnected, setBackendConnected] = useState(false);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
   const [largeText, setLargeText] = useState(false);
   const [mainBalance, setMainBalance] = useState(345000);
   const [bonusBalance, setBonusBalance] = useState(25000);
   const [autoPay, setAutoPay] = useState(true);
   const [sessionPaid, setSessionPaid] = useState(false);
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [parkingNote, setParkingNote] = useState("Khu xe máy gần cột B2, đối diện thang máy");
   const [transactions, setTransactions] = useState<GoTransaction[]>(INITIAL_TX);
+  const [publicLots, setPublicLots] = useState<LiveLotSummary[]>([]);
+  const [vehicles, setVehicles] = useState<LiveGoDashboard["vehicles"]>([
+    { id: "LOCAL-V1", plate: "29B112345", vehicleType: "MOTORBIKE", verified: true, theftLocked: false },
+  ]);
+
+  const applyDashboard = useCallback((data: LiveGoDashboard) => {
+    setMainBalance(data.wallet.mainBalance);
+    setBonusBalance(data.wallet.bonusBalance);
+    setAutoPay(data.wallet.oneTapEnabled);
+    setVehicles(data.vehicles);
+    const openSession = data.sessions.find((s) => s.status === "ACTIVE" || s.status === "AWAITING_PAYMENT" || s.status === "PAID");
+    if (openSession) {
+      setActiveSessionId(openSession.id);
+      setSessionPaid(openSession.status === "PAID");
+      if (openSession.parkingNote) setParkingNote(openSession.parkingNote);
+    } else {
+      setActiveSessionId(null);
+    }
+    if (data.transactions.length > 0) {
+      setTransactions(
+        data.transactions.map((t) => ({
+          id: t.id.slice(0, 8).toUpperCase(),
+          title:
+            t.type === "TOPUP"
+              ? "Nạp ví SmartPark"
+              : t.type === "TOPUP_BONUS"
+                ? "Thưởng nạp ví SmartPark"
+                : t.type === "POSTPAID_CHARGE"
+                  ? "Ghi nhận ví trả sau"
+                  : "Thanh toán phí gửi xe",
+          time: formatShortVnTime(t.createdAt),
+          amount: t.delta,
+          type: t.delta >= 0 ? "TOPUP" : "PAY",
+        }))
+      );
+    }
+  }, []);
+
+  const refreshGoLive = useCallback(
+    async (token: string | null) => {
+      const lotsRes = await smartParkFetch<LiveLotSummary[]>("/api/v1/public/lots");
+      if (lotsRes.ok && lotsRes.data) {
+        setPublicLots(lotsRes.data);
+      }
+      if (token) {
+        const dashRes = await smartParkFetch<LiveGoDashboard>("/api/v1/me/dashboard", { token });
+        if (dashRes.ok && dashRes.data) {
+          applyDashboard(dashRes.data);
+        }
+      }
+    },
+    [applyDashboard]
+  );
+
+  useEffect(() => {
+    let active = true;
+    async function connectGo() {
+      const lotsRes = await smartParkFetch<LiveLotSummary[]>("/api/v1/public/lots");
+      if (!active) return;
+      if (lotsRes.ok && lotsRes.data) {
+        setPublicLots(lotsRes.data);
+      }
+      const loginRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/login", {
+        method: "POST",
+        body: {
+          portal: "GO",
+          identifier: "driver.dev@smartpark.local",
+          password: "SmartPark@2026",
+          deviceLabel: "SmartPark Go Web",
+        },
+      });
+      if (!active) return;
+      if (loginRes.ok && loginRes.data?.accessToken) {
+        setBackendConnected(true);
+        setAccessToken(loginRes.data.accessToken);
+        await refreshGoLive(loginRes.data.accessToken);
+      } else {
+        setBackendConnected(false);
+        setAccessToken(null);
+      }
+    }
+    void connectGo();
+    return () => {
+      active = false;
+    };
+  }, [refreshGoLive]);
 
   function toggleLargeText() {
     setLargeText((v) => !v);
@@ -58,11 +162,20 @@ export function GoProvider({ children }: { children: ReactNode }) {
       },
       ...prev,
     ]);
+    if (backendConnected && accessToken) {
+      void smartParkFetch<LiveGoDashboard>("/api/v1/me/wallet/topup", {
+        method: "POST",
+        token: accessToken,
+        body: { amount, channel: "VIETQR" },
+      }).then((res) => {
+        if (res.ok && res.data) applyDashboard(res.data);
+      });
+    }
   }
 
   function payCurrentSession(fee: number): { ok: boolean; message: string } {
     if (sessionPaid) {
-      return { ok: true, message: "Phiên gửi xe #SES-901 đã được thanh toán trước đó." };
+      return { ok: true, message: "Phiên gửi xe đã được thanh toán trước đó." };
     }
     if (mainBalance < fee) {
       return { ok: false, message: "Số dư ví chính không đủ. Vui lòng nạp thêm tiền." };
@@ -72,13 +185,21 @@ export function GoProvider({ children }: { children: ReactNode }) {
     setTransactions((prev) => [
       {
         id: `TX-${882 + prev.length}`,
-        title: "Thanh toán phiên #SES-901 • Cầu Giấy",
+        title: "Thanh toán phiên gửi xe • Cầu Giấy",
         time: "Vừa xong",
         amount: -fee,
         type: "PAY",
       },
       ...prev,
     ]);
+    if (backendConnected && accessToken && activeSessionId) {
+      void smartParkFetch<LiveGoDashboard>(`/api/v1/me/sessions/${activeSessionId}/pay`, {
+        method: "POST",
+        token: accessToken,
+      }).then((res) => {
+        if (res.ok && res.data) applyDashboard(res.data);
+      });
+    }
     return {
       ok: true,
       message:
@@ -86,9 +207,78 @@ export function GoProvider({ children }: { children: ReactNode }) {
     };
   }
 
+  async function createReservationLive(
+    lotId: string,
+    arrivalInMinutes = 30
+  ): Promise<{ ok: boolean; message: string }> {
+    if (!backendConnected || !accessToken) {
+      return { ok: true, message: "Đã giữ suất thành công (chế độ cục bộ)." };
+    }
+    const res = await smartParkFetch<LiveGoDashboard>("/api/v1/me/reservations", {
+      method: "POST",
+      token: accessToken,
+      body: { lotId, arrivalInMinutes },
+    });
+    if (!res.ok || !res.data) {
+      return { ok: false, message: res.errorMessage ?? "Đặt chỗ thất bại" };
+    }
+    applyDashboard(res.data);
+    await refreshGoLive(accessToken);
+    return { ok: true, message: "Đã đặt chỗ & giữ suất thật trên PostgreSQL (+1 held trên toàn hệ thống)." };
+  }
+
+  async function addVehicleLive(plate: string, vehicleType: string): Promise<{ ok: boolean; message: string }> {
+    if (!backendConnected || !accessToken) {
+      const clean = plate.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+      setVehicles((prev) => [
+        ...prev,
+        { id: `LOCAL-${Date.now()}`, plate: clean, vehicleType, verified: false, theftLocked: false },
+      ]);
+      return { ok: true, message: `Đã thêm xe ${clean} (chờ duyệt KYC).` };
+    }
+    const res = await smartParkFetch<LiveGoDashboard>("/api/v1/me/vehicles", {
+      method: "POST",
+      token: accessToken,
+      body: { plate, vehicleType },
+    });
+    if (!res.ok || !res.data) return { ok: false, message: res.errorMessage ?? "Đăng ký xe thất bại" };
+    applyDashboard(res.data);
+    return { ok: true, message: "Đã đăng ký phương tiện mới vào PostgreSQL (hiển thị ngay ở Control /customers để duyệt KYC)." };
+  }
+
+  async function toggleTheftLockLive(vehicleId: string, theftLocked: boolean): Promise<{ ok: boolean; message: string }> {
+    if (!backendConnected || !accessToken) {
+      setVehicles((prev) => prev.map((v) => (v.id === vehicleId ? { ...v, theftLocked } : v)));
+      return { ok: true, message: theftLocked ? "Đã bật khóa chống trộm." : "Đã tắt khóa chống trộm." };
+    }
+    const res = await smartParkFetch<LiveGoDashboard>(`/api/v1/me/vehicles/${vehicleId}/theft-lock`, {
+      method: "PATCH",
+      token: accessToken,
+      body: { theftLocked },
+    });
+    if (!res.ok || !res.data) return { ok: false, message: res.errorMessage ?? "Cập nhật khóa chống trộm thất bại" };
+    applyDashboard(res.data);
+    return { ok: true, message: theftLocked ? "Đã bật khóa chống trộm trên PostgreSQL." : "Đã tắt khóa chống trộm trên PostgreSQL." };
+  }
+
+  async function removeVehicleLive(vehicleId: string): Promise<{ ok: boolean; message: string }> {
+    if (!backendConnected || !accessToken) {
+      setVehicles((prev) => prev.filter((v) => v.id !== vehicleId));
+      return { ok: true, message: "Đã gỡ phương tiện." };
+    }
+    const res = await smartParkFetch<LiveGoDashboard>(`/api/v1/me/vehicles/${vehicleId}`, {
+      method: "DELETE",
+      token: accessToken,
+    });
+    if (!res.ok || !res.data) return { ok: false, message: res.errorMessage ?? "Không thể gỡ phương tiện" };
+    applyDashboard(res.data);
+    return { ok: true, message: "Đã gỡ phương tiện khỏi tài khoản trên PostgreSQL." };
+  }
+
   return (
     <GoContext.Provider
       value={{
+        backendConnected,
         largeText,
         toggleLargeText,
         mainBalance,
@@ -96,11 +286,18 @@ export function GoProvider({ children }: { children: ReactNode }) {
         autoPay,
         setAutoPay,
         sessionPaid,
+        activeSessionId,
         parkingNote,
         setParkingNote,
         transactions,
+        publicLots,
+        vehicles,
         topupWallet,
         payCurrentSession,
+        createReservationLive,
+        addVehicleLive,
+        toggleTheftLockLive,
+        removeVehicleLive,
       }}
     >
       {children}

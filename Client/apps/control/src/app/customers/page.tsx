@@ -1,7 +1,7 @@
 "use client";
 
 // SRS Traceability: S04 (Customer Directory), S10 (Vehicle KYC Approval)
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertBanner, StatusBadge } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
@@ -22,16 +22,39 @@ const INITIAL_KYC: KycVehicleItem[] = [
 ];
 
 export default function ControlCustomersPage() {
-  const { role, appendAuditLog } = useControlRole();
+  const { role, backendConnected, liveKycVehicles, appendAuditLog, reviewKycVehicleLive } = useControlRole();
   const [items, setItems] = useState<KycVehicleItem[]>(INITIAL_KYC);
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
-  function decide(id: string, next: "APPROVED" | "REJECTED") {
+  useEffect(() => {
+    if (!backendConnected || liveKycVehicles.length === 0) return;
+    setItems(
+      liveKycVehicles.map((v) => ({
+        id: v.vehicleId,
+        smartId: v.smartId,
+        owner: v.ownerName,
+        plate: v.plate,
+        vehicleType: v.vehicleType === "CAR" ? "Ô tô" : v.vehicleType === "EBIKE" ? "Xe điện" : "Xe máy",
+        status: v.status,
+      }))
+    );
+  }, [backendConnected, liveKycVehicles]);
+
+  async function decide(id: string, next: "APPROVED" | "REJECTED") {
     if (role === "SYS_ACCOUNTANT") {
       setMsg({ tone: "error", text: "Không có quyền thực hiện: Kế toán nền tảng không được duyệt hồ sơ phương tiện." });
       return;
     }
     setItems((prev) => prev.map((x) => (x.id === id ? { ...x, status: next } : x)));
+    if (backendConnected && !id.startsWith("KYC-")) {
+      const res = await reviewKycVehicleLive(id, next);
+      if (!res.ok) {
+        setMsg({ tone: "error", text: res.message });
+        return;
+      }
+      setMsg({ tone: "success", text: res.message });
+      return;
+    }
     appendAuditLog("Phương tiện", next === "APPROVED" ? "Duyệt giấy đăng ký xe" : "Từ chối giấy đăng ký xe", id);
     setMsg({
       tone: "success",

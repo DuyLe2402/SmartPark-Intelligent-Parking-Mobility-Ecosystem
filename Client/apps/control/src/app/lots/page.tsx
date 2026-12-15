@@ -1,12 +1,13 @@
 "use client";
 
 // SRS Traceability: S21-S24, S49, S50, V31-01, BE-04 (Parking Lots, Lot Capability Governance & System Sessions)
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AlertBanner,
   CapacityBar,
   EmptyState,
   StatusBadge,
+  formatShortVnTime,
   formatVnd,
   type LotType,
   type OperatingMode,
@@ -128,7 +129,14 @@ const STATE_LABELS: Record<
 };
 
 export default function ControlLotsAndSessionsPage() {
-  const { role, appendAuditLog } = useControlRole();
+  const {
+    role,
+    backendConnected,
+    liveLots,
+    liveSessions,
+    appendAuditLog,
+    updateLotCapabilitiesLive,
+  } = useControlRole();
   const [lots, setLots] = useState<ParkingLotItem[]>(INITIAL_LOTS);
   const [governanceByLot, setGovernanceByLot] = useState<Record<string, LotGovernanceRecord>>(
     buildInitialGovernance
@@ -140,8 +148,39 @@ export default function ControlLotsAndSessionsPage() {
   const [filterState, setFilterState] = useState<string>("ALL");
   const [plateQuery, setPlateQuery] = useState("");
 
+  useEffect(() => {
+    if (!backendConnected || liveLots.length === 0) return;
+    const mappedLots: ParkingLotItem[] = liveLots.map((l) => ({
+      id: l.id,
+      name: l.name,
+      partnerName: l.partnerName,
+      lotType: l.lotType,
+      operatingMode: l.operatingMode === "SEMI_AUTOMATED" ? "SEMI_AUTO" : l.operatingMode,
+      indoor: l.environment === "INDOOR",
+      snapshot: { capacity: l.capacity, present: l.present, held: l.held },
+      status: l.status === "ACTIVE" ? "ONLINE" : "DEGRADED",
+    }));
+    const mappedGov: Record<string, LotGovernanceRecord> = {};
+    for (const l of liveLots) {
+      const caps = {} as Record<CapabilityKey, boolean>;
+      for (const item of CAPABILITY_ITEMS) {
+        caps[item.key] = Boolean(l.capabilities[item.key]);
+      }
+      mappedGov[l.id] = {
+        lotType: l.lotType,
+        operatingMode: l.operatingMode === "SEMI_AUTOMATED" ? "SEMI_AUTO" : l.operatingMode,
+        uiPreset: l.uiPreset,
+        configVersion: l.configVersion,
+        capabilities: caps,
+      };
+    }
+    setLots(mappedLots);
+    setGovernanceByLot(mappedGov);
+    setSelectedLotId((prev) => (mappedLots.some((m) => m.id === prev) ? prev : mappedLots[0]!.id));
+  }, [backendConnected, liveLots]);
+
   const selectedLot = lots.find((l) => l.id === selectedLotId) ?? lots[0]!;
-  const currentConfig = governanceByLot[selectedLot.id]!;
+  const currentConfig = governanceByLot[selectedLot.id] ?? buildInitialGovernance()[INITIAL_LOTS[0]!.id]!;
 
   const [draftLotType, setDraftLotType] = useState<LotType>(currentConfig.lotType);
   const [draftMode, setDraftMode] = useState<OperatingMode>(currentConfig.operatingMode);
@@ -149,6 +188,15 @@ export default function ControlLotsAndSessionsPage() {
   const [draftCaps, setDraftCaps] = useState<Record<CapabilityKey, boolean>>(
     currentConfig.capabilities
   );
+
+  useEffect(() => {
+    const cfg = governanceByLot[selectedLot.id];
+    if (!cfg) return;
+    setDraftLotType(cfg.lotType);
+    setDraftMode(cfg.operatingMode);
+    setDraftPreset(cfg.uiPreset);
+    setDraftCaps({ ...cfg.capabilities });
+  }, [selectedLot.id, governanceByLot]);
 
   const canModifyGovernance = role === "SYS_ADMIN";
   const canViewGovernance = role === "SYS_ADMIN" || role === "SYS_SUPPORT";
@@ -175,7 +223,7 @@ export default function ControlLotsAndSessionsPage() {
     setFeedback(null);
   }
 
-  function handleSaveLotGovernance() {
+  async function handleSaveLotGovernance() {
     if (!canModifyGovernance) {
       setFeedback({
         tone: "error",
@@ -190,6 +238,24 @@ export default function ControlLotsAndSessionsPage() {
         tone: "error",
         text: "Vui lòng nhập lý do thay đổi tối thiểu 5 ký tự để lưu vào nhật ký kiểm toán.",
       });
+      return;
+    }
+
+    if (backendConnected) {
+      const apiMode = draftMode === "SEMI_AUTO" ? "SEMI_AUTOMATED" : draftMode;
+      const result = await updateLotCapabilitiesLive(selectedLot.id, currentConfig.configVersion, {
+        lotType: draftLotType,
+        operatingMode: apiMode,
+        uiPreset: draftPreset,
+        capabilities: { ...draftCaps },
+        reason: trimmedReason,
+      });
+      if (!result.ok) {
+        setFeedback({ tone: "error", text: result.message });
+        return;
+      }
+      setReason("");
+      setFeedback({ tone: "success", text: result.message });
       return;
     }
 
@@ -228,7 +294,29 @@ export default function ControlLotsAndSessionsPage() {
     });
   }
 
-  const filteredSessions = INITIAL_SESSIONS.filter((s) => {
+  const effectiveSessions =
+    backendConnected && liveSessions.length > 0
+      ? liveSessions.map((s) => ({
+          id: s.id.slice(0, 8).toUpperCase(),
+          plate: s.plate,
+          customer: s.customerName,
+          smartId: s.smartId,
+          lotName: s.lotName,
+          entryTime: formatShortVnTime(s.entryAt),
+          fee: s.totalFee,
+          state: (s.status === "PAID"
+            ? "PAID_PENDING_EXIT"
+            : s.status === "COMPLETED"
+              ? "EXITED"
+              : s.status === "AWAITING_PAYMENT"
+                ? "AWAITING_PAYMENT"
+                : s.status === "EXCEPTION"
+                  ? "EXCEPTION"
+                  : "ACTIVE") as SessionLifecycleState,
+        }))
+      : INITIAL_SESSIONS;
+
+  const filteredSessions = effectiveSessions.filter((s) => {
     const matchState = filterState === "ALL" || s.state === filterState;
     const matchPlate =
       !plateQuery.trim() ||

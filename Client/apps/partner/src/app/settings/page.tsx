@@ -206,10 +206,41 @@ const PRESET_LABELS: Record<UiPresetOption, string> = {
 };
 
 export default function PartnerSettingsPage() {
-  const { currentLot, role, updateLotOperatingMode } = usePartner();
+  const {
+    currentLot,
+    role,
+    backendConnected,
+    liveCapabilities,
+    updateLotOperatingMode,
+    updateCapabilitiesLive,
+  } = usePartner();
   const [governanceByLot, setGovernanceByLot] = useState<Record<string, LotGovernanceState>>(
     INITIAL_GOVERNANCE_BY_LOT
   );
+
+  useEffect(() => {
+    if (!backendConnected || !liveCapabilities) return;
+    const capMap = {} as Record<CapabilityKey, boolean>;
+    for (const item of CAPABILITY_CATALOG) {
+      const found = liveCapabilities.capabilities.find((c) => c.capability === item.key);
+      capMap[item.key] = Boolean(found?.enabled);
+    }
+    const modeVi: PartnerLot["mode"] =
+      liveCapabilities.operatingMode === "AUTOMATED"
+        ? "Tự động"
+        : liveCapabilities.operatingMode === "SEMI_AUTOMATED"
+          ? "Bán tự động"
+          : "Thủ công";
+    setGovernanceByLot((prev) => ({
+      ...prev,
+      [liveCapabilities.lotId]: {
+        configVersion: liveCapabilities.configVersion,
+        uiPreset: liveCapabilities.uiPreset,
+        operatingMode: modeVi,
+        capabilities: capMap,
+      },
+    }));
+  }, [backendConnected, liveCapabilities]);
 
   const savedConfig = governanceByLot[currentLot.id] ?? INITIAL_GOVERNANCE_BY_LOT["LOT-CG01"]!;
 
@@ -256,7 +287,7 @@ export default function PartnerSettingsPage() {
     });
   }
 
-  function handleSaveConfiguration() {
+  async function handleSaveConfiguration() {
     if (!canEdit) {
       setFeedback({
         tone: "error",
@@ -271,6 +302,38 @@ export default function PartnerSettingsPage() {
         tone: "error",
         text: "Vui lòng nhập lý do thay đổi cấu hình tối thiểu 5 ký tự để ghi nhật ký kiểm toán.",
       });
+      return;
+    }
+
+    if (backendConnected && liveCapabilities) {
+      const liveRes = await updateCapabilitiesLive({
+        operatingMode: draftMode,
+        uiPreset: draftPreset,
+        capabilities: { ...draftCapabilities },
+        reason: trimmedReason,
+      });
+      if (!liveRes.ok) {
+        setFeedback({ tone: "error", text: liveRes.message });
+        return;
+      }
+      const nextVersion = liveRes.newVersion ?? savedConfig.configVersion + 1;
+      const nextEnabledCount = CAPABILITY_CATALOG.filter((c) => draftCapabilities[c.key]).length;
+      setHistory((prev) => [
+        {
+          id: `CFG-${103 + prev.length}`,
+          timestamp: "Hôm nay • Vừa lưu",
+          lotName: currentLot.name,
+          version: nextVersion,
+          actor: "Chủ bãi",
+          reason: trimmedReason,
+          summary: `Chế độ: ${draftMode} • Giao diện: ${
+            draftPreset === "LITE" ? "Tinh gọn" : draftPreset === "STANDARD" ? "Tiêu chuẩn" : "Nâng cao"
+          } • ${nextEnabledCount}/${CAPABILITY_CATALOG.length} khả năng bật`,
+        },
+        ...prev,
+      ]);
+      setReason("");
+      setFeedback({ tone: "success", text: liveRes.message });
       return;
     }
 

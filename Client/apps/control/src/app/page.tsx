@@ -57,14 +57,32 @@ const KEY_LOTS = [
 ];
 
 export default function ControlDashboardPage() {
-  const { appendAuditLog } = useControlRole();
+  const { appendAuditLog, backendConnected, liveLots } = useControlRole();
   const [lotFilter, setLotFilter] = useState<LotFilter>("all");
   const [exportOpen, setExportOpen] = useState(false);
   const [reportDate, setReportDate] = useState("2026-12-10");
   const [reportFormat, setReportFormat] = useState("xlsx");
   const [exportSuccess, setExportSuccess] = useState(false);
 
-  const visibleLots = KEY_LOTS.filter((l) => lotFilter === "all" || l.group === lotFilter);
+  const effectiveLots =
+    backendConnected && liveLots.length > 0
+      ? liveLots.map((l) => {
+          const isRes = l.lotType === "RESIDENTIAL" || l.lotType === "MINI_APARTMENT" || l.lotType === "HOUSEHOLD";
+          return {
+            name: l.name,
+            sub: `${isRes ? "Cư dân" : "Thương mại / Công cộng"} • ${l.uiPreset}`,
+            group: (isRes ? "residential" : "commercial") as "commercial" | "residential",
+            capacity: l.capacity,
+            present: l.present,
+            held: l.held,
+            available: l.available,
+            availTone: l.available > 10 ? "text-success" : "text-warning-text",
+            status: l.status === "ACTIVE" ? "Trực tuyến" : "Cảnh báo",
+          };
+        })
+      : KEY_LOTS;
+
+  const visibleLots = effectiveLots.filter((l) => lotFilter === "all" || l.group === lotFilter);
 
   function handleExportSubmit(e: FormEvent) {
     e.preventDefault();

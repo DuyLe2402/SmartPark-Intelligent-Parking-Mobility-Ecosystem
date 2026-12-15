@@ -1,8 +1,8 @@
 # Persistent project state
-Version: 1.9 | 2026-12-15
-UTC Updated: 2026-12-15T06:24:00Z
-Status: DUAL_SKILLS_ECOSYSTEM_INTEGRATED
-Stage: Dual Skills Ecosystem (Superpowers Antigravity Plugin + 12 Matt Pocock skills + 16 SmartPark + 3 Vercel) validated on feat/backend-base-v4.2 (uncommitted, awaiting explicit commit approval)
+Version: 2.0 | 2026-12-15
+UTC Updated: 2026-12-15T14:23:00Z
+Status: FULLSTACK_CONNECTED_AND_LIVE_RUNNING
+Stage: Backend (:8080) + PostgreSQL 14 (:5432) + rich DevSeedRunner + 3 Frontend Portals (:3001/:3002/:3003) connected end-to-end and running live on feat/backend-base-v4.2 (uncommitted)
 Branch: feat/backend-base-v4.2 (latest commit c497c59; working tree contains S15/G01/G02 + F00A/V31-01 + Excel plan updates)
 Baseline main: c3f75c8f3e6c4efb2e8adaaf1a4ab3b2155fe668
 Prior review branches:
@@ -61,6 +61,28 @@ Completed across all 3 Frontend Portals (Client/ pnpm monorepo + @smartpark/ui):
    - **Matt Pocock Skills (`mattpocock/skills` commit `665a2d04a818b88e57e5f535f958794134857c25`):** Installed 12 verified, conflict-free skills verbatim into `.agents/skills/` (`grill-me`, `grilling`, `to-questionnaire`, `writing-for-agents`, `wayfinder`, `research`, `to-spec`, `to-tickets`, `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `retro`). Excluded 27 overlapping/unselected/in-progress/misc skills.
    - **Total Active Unique Skills:** 46 (`31` workspace skills in `.agents/skills/` + `15` Superpowers plugin skills), `0` duplicates, `0` business code files modified.
    - **Governance Updated:** `AGENTS.md`, `Docs/agent/QUALITY_GATES.md` (8 Gates + 7 verification states), and `Docs/agent/SKILL_MANIFEST.json`.
+
+8. Full-Stack Backend ↔ Frontend Live Integration & Rich Dev Dataset (`Server/` + `Client/`):
+   - **Rich Dev Seed (`DevSeedRunner.java`):** Expanded to 14 synthetic users across all 8 SRS roles, 6 lots covering all 6 `lot_type` values, 6×13 capabilities, 12 gates, 10 tariffs, 10 vehicles, 14 parking sessions (`ACTIVE`/`AWAITING_PAYMENT`/`PAID`/`COMPLETED`/`EXCEPTION`), 3 confirmed reservations + 3 `HELD` capacity holds, 6 wallets (`ACTIVE`/`OVERDUE`/`SUSPENDED`), 14 append-only `wallet_transactions`, and 8+ `audit_logs`.
+   - **New Live Backend APIs (`Server/`):**
+     - Public: `GET /api/v1/public/lots` (`PublicLotsController`).
+     - Control: `GET /super-admin/lots`, `/sessions`, `/postpaid`, `PATCH /super-admin/postpaid/{userId}` (`BE-10` non-debt-erasing + audit), `GET /super-admin/audit-logs`, `/customers` (`ControlOperationsController` & `ControlOperationsService`).
+     - Partner: `GET /partner/lots`, `GET /partner/lots/{lotId}/sessions`, `POST .../entry`, `POST .../pay` (Step 1), `POST .../exit` (Step 2 `PAID !== EXITED`) (`PartnerParkingController` & `PartnerParkingService`).
+     - Go: `GET /me/dashboard`, `POST /me/wallet/topup`, `POST /me/sessions/{id}/pay`, `POST /me/reservations` (`GoCustomerController` & `GoCustomerService`).
+   - **Frontend Integration (`@smartpark/ui` + 3 Apps):**
+     - Added shared typed API client `Client/packages/ui/src/api-client.ts` and same-origin Next.js server proxies `app/api/backend/[...path]/route.ts` in `control`, `partner`, and `go` (zero CORS issues, zero console errors when backend offline in isolated E2E).
+     - Wired `RoleContext`, `Control /`, `/lots` (`S49` live `If-Match`/`ETag`), `/postpaid` (`S15`), `PartnerContext`, `Partner /settings` (`A42` live `If-Match`/`ETag`), `GoContext`, `Go /discover`, and `Go /booking`.
+   - **Verification Evidence (2026-12-15):**
+     - Backend unit tests: **34/34 PASS** (`0` failures, `0` errors).
+     - Frontend quality gates: `tsc --noEmit` 0 | `next lint` 0 | `next build` PASS (`Control 17/17`, `Partner 15/15`, `Go 13/13`) | Playwright E2E PASS (`Control`, `Partner`, `Go` — exit code 0).
+     - Live full-stack smoke test via frontend proxies (`:3001/:3002/:3003 -> :8080 -> PG14 :5432`): Control `6 lots / 14 sessions / 6 postpaid / 18 audit logs`, Partner `3 lots / 5 sessions / ETag="3"`, Go `6 public lots / Nguyễn Minh An / 450.000đ / 2 vehicles / 3 sessions / 4 txns`.
+
+   - **Live Full-Stack CRUD Expansion (7 thêm nhóm ghi/sửa thật vào PostgreSQL):**
+     - **Control:** `GET/PATCH /super-admin/partners` (duyệt/tạm ngưng/kích hoạt đối tác), `GET/PATCH /super-admin/kyc-vehicles` (duyệt/từ chối KYC xe), `GET/POST /super-admin/settings/maintenance` (bật/tắt chế độ bảo trì `system_settings` versioned) — nối thật vào `/partners`, `/customers`, `/settings`.
+     - **Partner:** `GET/POST /partner/lots/{lotId}/residents` + `POST .../billing/{id}/collect`, `GET/POST/PATCH /services`, `GET/POST/PATCH /staff` (`PartnerCrudController` & `PartnerCrudService`) — nối thật vào `/residents`, `/services`, `/staff`.
+     - **Go:** `POST /me/vehicles`, `PATCH /me/vehicles/{id}/theft-lock`, `DELETE /me/vehicles/{id}` — nối thật vào `/profile`.
+     - **DevSeedRunner:** Thêm `5 pass_plans`, `4 residential_units`, `4 resident_profiles`, `4 resident_vehicle_links`, `4 monthly_passes`, `4 resident_billing_items`, `system_settings` (`PLATFORM_MAINTENANCE`), 1 bãi `PENDING` & 2 xe KYC `PENDING`.
+     - **Verification (2026-12-15):** Backend `34/34` unit tests PASS; Frontend `tsc` 0 | `lint` 0 | `next build` PASS cả 3 app; Playwright E2E **36 routes × 146 viewport + 16/16 E2E PASS (0 failures)**; Live smoke probe qua proxy `:3001/:3002/:3003 -> :8080 -> PG14` PASS cả 7 nhóm CRUD.
 
 Next action:
 - Close Excel to apply the generated `SmartPark_Ke_hoach_V4.1_updated.xlsx` in-place to `SmartPark_Ke_hoach_V4.1_Giu_form_cu.xlsx`.
