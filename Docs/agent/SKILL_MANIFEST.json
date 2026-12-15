@@ -1,41 +1,86 @@
 {
-  "generated_at_utc": "2026-12-11T06:33:34.515Z",
-  "branch": "chore/agent-skill-bootstrapping",
+  "generated_at_utc": "2026-12-15T06:22:00Z",
+  "branch": "feat/backend-base-v4.2",
   "conflict_resolution_precedence": [
-    "1. Original SmartPark SRS V4.2 (SmartPark_SRS_V4.2_Hop_nhat.docx)",
-    "2. Approved Product Owner Decisions (Docs/agent/DECISIONS.md)",
-    "3. Design Baseline V22 (Stitch 17636248692935966533; Design/baseline & verified Design/repaired)",
+    "1. Direct explicit user instruction in active session (within safety/security bounds)",
+    "2. Original SmartPark SRS V4.2 (SmartPark_SRS_V4.2_Hop_nhat.docx) & PO-approved decisions (Docs/agent/DECISIONS.md)",
+    "3. Security, repository safety & Design Baseline V22 (.agents/rules/01..05, Design/baseline & verified Design/repaired)",
     "4. SmartPark Project Skills (.agents/skills/smartpark-00..15)",
-    "5. External Reviewed Skills (.agents/skills/* from obra/superpowers & vercel-labs/agent-skills)"
+    "5. Phase-owned External Skills: Matt Pocock (.agents/skills/) -> Superpowers (Antigravity Plugin) -> Vercel (.agents/skills/)"
   ],
   "counts": {
-    "total_installed": 25,
+    "total_unique_active_skills": 46,
+    "workspace_skills_total": 31,
     "smartpark_preserved": 16,
-    "external_reviewed": 9
+    "matt_pocock_installed": 12,
+    "vercel_installed": 3,
+    "superpowers_plugin_skills": 15,
+    "duplicates_across_sources": 0
   },
   "upstream_sources": [
     {
       "repository": "https://github.com/obra/superpowers",
-      "commit_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "commit_date": "2026-11-03T14:17:07-08:00",
-      "package_version": "7.0.2",
+      "installation_mode": "official_antigravity_marketplace_plugin",
+      "catalog_id": "antigravity-plugins-partners/plugin/superpowers",
+      "install_root": "C:/Users/BaDuy/.gemini/config/plugins/superpowers/skills/",
       "license": "MIT",
-      "runtime_dependencies": [],
-      "hooks_installed": false,
-      "excluded_skills": [
-        "using-superpowers",
-        "diagnosing-superpowers",
-        "writing-skills",
-        "brainstorming",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "using-git-worktrees",
-        "finishing-a-development-branch"
+      "role": "Development Workflow Engine (Brainstorming, Writing Plans, Executing Plans, Subagents, Worktrees, TDD, Systematic Debugging, Code Review, Verification)",
+      "deduplication_action": "Removed 6 prior local copies from .agents/skills/ (receiving-code-review, requesting-code-review, systematic-debugging, test-driven-development, verification-before-completion, writing-plans)",
+      "guardrailed_skills": [
+        "using-superpowers (cannot override AGENTS.md or SRS V4.2)",
+        "finishing-a-development-branch (cannot auto-commit, auto-merge, push, or delete branches without explicit approval)"
       ]
     },
     {
+      "repository": "https://github.com/mattpocock/skills",
+      "installation_mode": "project_local_verbatim_copy",
+      "install_root": ".agents/skills/",
+      "commit_sha": "665a2d04a818b88e57e5f535f958794134857c25",
+      "commit_date": "2026-12-14T16:37:26Z",
+      "license": "MIT",
+      "role": "Engineering & Analysis Toolkit (Clarification, Research, Wayfinding, Spec, Tickets, Domain Modeling, Deep-Module Architecture, Retro)",
+      "runtime_dependencies": [],
+      "scripts_installed": [],
+      "excluded_skills": {
+        "overlap_with_superpowers": [
+          "tdd",
+          "diagnosing-bugs",
+          "code-review",
+          "implement",
+          "implement-spec",
+          "pr"
+        ],
+        "overlap_with_smartpark_or_not_selected": [
+          "handoff",
+          "setup-matt-pocock-skills",
+          "ask-matt",
+          "triage",
+          "grill-with-docs",
+          "prototype",
+          "wizard",
+          "teach",
+          "wait-what"
+        ],
+        "experimental_in_progress_and_frozen_misc": [
+          "in-progress/chief-of-staff",
+          "in-progress/claude-handoff",
+          "in-progress/loop-me",
+          "in-progress/perfect-docs",
+          "in-progress/setup-ts-deep-modules",
+          "in-progress/software-factory",
+          "in-progress/writing-beats",
+          "in-progress/writing-fragments",
+          "in-progress/writing-shape",
+          "misc/git-guardrails-claude-code",
+          "misc/migrate-to-shoehorn",
+          "misc/scaffold-exercises"
+        ]
+      }
+    },
+    {
       "repository": "https://github.com/vercel-labs/agent-skills",
+      "installation_mode": "project_local_verbatim_copy",
+      "install_root": ".agents/skills/",
       "commit_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "commit_date": "2026-11-20T11:19:46-08:00",
       "license": "MIT",
@@ -165,52 +210,155 @@
       "version": "1.0"
     }
   ],
+  "superpowers_plugin_skills": [
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+  ],
   "external_skills": [
     {
-      "name": "receiving-code-review",
-      "path": ".agents/skills/receiving-code-review/SKILL.md",
-      "skill_md_sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
-      "repo": "https://github.com/obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "version": "7.0.2",
+      "name": "codebase-design",
+      "path": ".agents/skills/codebase-design/SKILL.md",
+      "upstream_path": "skills/engineering/codebase-design",
+      "skill_md_sha256": "362b0bec828219d9f4b08ca7c466164e67253bdd817359258e60d2e9c5692a8f",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "license": "MIT",
-      "capability": "Technical verification of review feedback before changes",
-      "omitted": []
+      "assets_preserved": ["DEEPENING.md", "DESIGN-IT-TWICE.md", "agents/openai.yaml"],
+      "capability": "Deep-module architecture vocabulary and seam design principles (used by improve-codebase-architecture)"
     },
     {
-      "name": "requesting-code-review",
-      "path": ".agents/skills/requesting-code-review/SKILL.md",
-      "skill_md_sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
-      "repo": "https://github.com/obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "version": "7.0.2",
+      "name": "domain-modeling",
+      "path": ".agents/skills/domain-modeling/SKILL.md",
+      "upstream_path": "skills/engineering/domain-modeling",
+      "skill_md_sha256": "e841e46f5e60d4117d2c64dedbdf5c2ac12ea7429258e14791600e29371ac1e9",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "license": "MIT",
-      "capability": "Structured code review against specs and diffs",
-      "omitted": []
+      "assets_preserved": ["ADR-FORMAT.md", "GLOSSARY-FORMAT.md", "agents/openai.yaml"],
+      "capability": "Domain vocabulary, glossary, and ADR discipline aligned with SmartPark SRS V4.2"
     },
     {
-      "name": "systematic-debugging",
-      "path": ".agents/skills/systematic-debugging/SKILL.md",
-      "skill_md_sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
-      "repo": "https://github.com/obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "version": "7.0.2",
+      "name": "grill-me",
+      "path": ".agents/skills/grill-me/SKILL.md",
+      "upstream_path": "skills/productivity/grill-me",
+      "skill_md_sha256": "19e660207b447acf6ee0d600471c02e549c7aca8fb3ab38fdc2c7056aa442fc8",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "license": "MIT",
-      "capability": "Systematic debugging, root cause analysis, defense-in-depth, condition-based waiting",
-      "omitted": [
-        "find-polluter.sh (unnecessary bash script on Windows)"
-      ]
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "User-invoked relentless design/requirement interview entry point (delegates to grilling)"
     },
     {
-      "name": "test-driven-development",
-      "path": ".agents/skills/test-driven-development/SKILL.md",
-      "skill_md_sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
-      "repo": "https://github.com/obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "version": "7.0.2",
+      "name": "grilling",
+      "path": ".agents/skills/grilling/SKILL.md",
+      "upstream_path": "skills/productivity/grilling",
+      "skill_md_sha256": "707f369a30a7325c6d5ea5f2fa9248914ccb8e84ef9006702b6ef676304cabdd",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
       "license": "MIT",
-      "capability": "Test-driven development and regression test discipline",
-      "omitted": []
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "Reusable structured design-tree interview primitive behind grill-me, wayfinder, and improve-codebase-architecture"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "path": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "upstream_path": "skills/engineering/improve-codebase-architecture",
+      "skill_md_sha256": "26d0c1f9e2c932b2cadbce3ac51a9a70f0846327c766034326740af636843ffa",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["HTML-REPORT.md", "agents/openai.yaml"],
+      "capability": "Scan codebase for shallow modules and deepening opportunities with visual HTML report"
+    },
+    {
+      "name": "research",
+      "path": ".agents/skills/research/SKILL.md",
+      "upstream_path": "skills/engineering/research",
+      "skill_md_sha256": "4422d07f1375712f0ecfadc05e6210bad2880f1d36eab32f62760eed344f935a",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "Investigate technical/API topics against primary sources via background research agent"
+    },
+    {
+      "name": "retro",
+      "path": ".agents/skills/retro/SKILL.md",
+      "upstream_path": "skills/engineering/retro",
+      "skill_md_sha256": "76679a00d4682ecca0519ea478a29f7246555f7ac7852baeaa2a9c7379c52baa",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "Post-session retrospective suggesting targeted improvements to agent environment and steering rules"
+    },
+    {
+      "name": "to-questionnaire",
+      "path": ".agents/skills/to-questionnaire/SKILL.md",
+      "upstream_path": "skills/productivity/to-questionnaire",
+      "skill_md_sha256": "77825120815c21400f82e2794faf342d1d1a4ab1493be3fe061857885d26b768",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "Turn unresolved decisions (e.g. D01..D13) into structured async Markdown questionnaires"
+    },
+    {
+      "name": "to-spec",
+      "path": ".agents/skills/to-spec/SKILL.md",
+      "upstream_path": "skills/engineering/to-spec",
+      "skill_md_sha256": "c73a2250beac0479e384f5466e834bb54ce6e30b7f8705e9999ba840d9d59b36",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "Synthesize agreed conversation context into a single structured specification"
+    },
+    {
+      "name": "to-tickets",
+      "path": ".agents/skills/to-tickets/SKILL.md",
+      "upstream_path": "skills/engineering/to-tickets",
+      "skill_md_sha256": "63661ca42b9a20bb6f922f01bb96693e0c24670db0ce32f8278fa4c52a01658c",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "Break a spec or plan into vertical tracer-bullet tickets with explicit blocking dependencies"
+    },
+    {
+      "name": "wayfinder",
+      "path": ".agents/skills/wayfinder/SKILL.md",
+      "upstream_path": "skills/engineering/wayfinder",
+      "skill_md_sha256": "6ab6350ac235cdd66143a85c1ce8c698ef88ecd95810f632281101dbb121a580",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["agents/openai.yaml"],
+      "capability": "Map large multi-session initiatives as decision tickets before execution"
+    },
+    {
+      "name": "writing-for-agents",
+      "path": ".agents/skills/writing-for-agents/SKILL.md",
+      "upstream_path": "skills/productivity/writing-for-agents",
+      "skill_md_sha256": "1c0c4ebf2d221917591144f0ced4fe46dae13301cb3d6d93fc88ecf0dda6aed2",
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "license": "MIT",
+      "assets_preserved": ["SKILL-MECHANICS.md", "agents/openai.yaml"],
+      "capability": "Style guide for concise agent steering docs and context pointers (used by retro)"
     },
     {
       "name": "vercel-composition-patterns",
@@ -221,9 +369,7 @@
       "version": "1.0.0",
       "license": "MIT",
       "capability": "Scalable React component composition patterns",
-      "omitted": [
-        "AGENTS.md (excluded to prevent workspace rule shadowing)"
-      ]
+      "omitted": ["AGENTS.md (excluded to prevent workspace rule shadowing)"]
     },
     {
       "name": "vercel-react-best-practices",
@@ -234,20 +380,7 @@
       "version": "1.0.0",
       "license": "MIT",
       "capability": "React and Next.js performance optimization (70 rules)",
-      "omitted": [
-        "AGENTS.md (excluded to prevent workspace rule shadowing)"
-      ]
-    },
-    {
-      "name": "verification-before-completion",
-      "path": ".agents/skills/verification-before-completion/SKILL.md",
-      "skill_md_sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
-      "repo": "https://github.com/obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "version": "7.0.2",
-      "license": "MIT",
-      "capability": "Evidence-based verification before completion claims",
-      "omitted": []
+      "omitted": ["AGENTS.md (excluded to prevent workspace rule shadowing)"]
     },
     {
       "name": "web-design-guidelines",
@@ -258,17 +391,6 @@
       "version": "1.1.0",
       "license": "MIT (Vercel Labs)",
       "capability": "Accessibility, responsive design, and Web Interface Guidelines review (offline bundled snapshot)",
-      "omitted": []
-    },
-    {
-      "name": "writing-plans",
-      "path": ".agents/skills/writing-plans/SKILL.md",
-      "skill_md_sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
-      "repo": "https://github.com/obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "version": "7.0.2",
-      "license": "MIT",
-      "capability": "Specification-driven implementation planning",
       "omitted": []
     }
   ]

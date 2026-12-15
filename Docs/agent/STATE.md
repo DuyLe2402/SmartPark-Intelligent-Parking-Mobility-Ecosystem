@@ -1,9 +1,9 @@
 # Persistent project state
-Version: 1.6 | 2026-12-14
-UTC Updated: 2026-12-14T17:40:00Z
-Status: BACKEND_TEST_CHECK_COMPLETED_WITH_FINDINGS
-Stage: backend foundation (Server/ on feat/backend-base-v4.2, untracked) verified against SRS V4.2
-Branch: feat/backend-base-v4.2 (branched from feat/frontend-partner-go-v4.2 2d96be5)
+Version: 1.9 | 2026-12-15
+UTC Updated: 2026-12-15T06:24:00Z
+Status: DUAL_SKILLS_ECOSYSTEM_INTEGRATED
+Stage: Dual Skills Ecosystem (Superpowers Antigravity Plugin + 12 Matt Pocock skills + 16 SmartPark + 3 Vercel) validated on feat/backend-base-v4.2 (uncommitted, awaiting explicit commit approval)
+Branch: feat/backend-base-v4.2 (latest commit c497c59; working tree contains S15/G01/G02 + F00A/V31-01 + Excel plan updates)
 Baseline main: c3f75c8f3e6c4efb2e8adaaf1a4ab3b2155fe668
 Prior review branches:
 - review/design-acceptance-v4.2 (9296876)
@@ -36,5 +36,33 @@ Completed across all 3 Frontend Portals (Client/ pnpm monorepo + @smartpark/ui):
      - Unit test & `mvn validate` run (`mvn.cmd validate test -o "-Dtest=*UnitTest,DomainInvariantsTest"`): **33/33 PASS** (`CommonApiAndHandlerUnitTest` 3, `CommonConfigUnitTest` 4, `DomainEdgeCasesUnitTest` 5, `DomainInvariantsTest` 5, `JwtAndFilterUnitTest` 3, `SecurityAndAuthorizationUnitTest` 5, `AuditServiceUnitTest` 1, `IdentityUnitTest` 5, `PartnerAndParkingUnitTest` 2).
      - Full integration run (`27` tests before final `ErrorCode`/`GlobalExceptionHandler` unit additions): **23 PASS, 4 FAIL** in `BackendSecurityAndContractIntegrationTest` confirming 4 open defects in original Java code (user enumeration `403` before password check on suspended account [`FR-M1-04`], Control 2FA wrong `totpCode` missing 5-attempt lockout [`FR-M1-06`], concurrent `/auth/refresh` race `[200, 200]` [`BE-03`], and suspended user JWT not invalidated in `AuthSessionVerifierImpl` [`BE-03`]).
 
+5. Frontend S15, G01, G02 Full Upgrade (`Client/apps/control` & `Client/apps/partner`):
+   - Upgraded `Control /postpaid` (`S15`): KPI summary, search & status filter tabs, CSV export with audit, right detail panel with custom VND limit adjustment + mandatory reason + non-debt-erasing warning (`BE-10`), lock/unlock credit, and repayment/audit history.
+   - Upgraded `Partner /gate/simulator` (`G01`): lot & lane selector, entry/exit toggle, SmartPass QR & ALPR sharp/blurry simulation, 2-step atomic entry (hold -> confirm) & 2-step exit (`PAID != COMPLETED`), optional `AUTO_BARRIER` toggle, live `CapacityBar`, offline queue & real-time event log.
+   - Upgraded `Partner /gate/display` (`G02`): high-contrast landscape kiosk with 4 states (Auto-Pay, VietQR, Monthly Pass, Gate Exception), live remaining capacity, and strict `FR-M4-09` privacy compliance (zero personal info displayed).
+   - Quality Gates PASS: `tsc --noEmit` 0 errors | `next lint` 0 errors | `next build` Control `17/17` & Partner `15/15` | Playwright E2E Control `14 routes x 56 vp + 6/6 E2E PASS` & Partner `12 routes x 60 vp + 5/5 E2E PASS` (`0 failures`).
+
+6. Feature F00A Completed 100% (4/4 tasks DONE — `T001`, `T002`, `UI-01`, `V31-01`):
+   - Policy Baseline (`Docs/agent/DECISIONS.md`): Recorded explicit PO-authorized `[SANDBOX_DEMO]` defaults for `D01..D04`, `D-V3-01/03/04`, `D-V4-01..05`, `D-V41-03/04` (marked sandbox-only, never production financial sign-off).
+   - Backend `V31-01` (`S49`/`A42`/`BE-04`):
+     - Added `LotCapabilityGovernanceService`, `ControlLotGovernanceController` (`GET`/`PATCH /api/v1/super-admin/lots/{lotId}/capabilities`), Partner capability endpoints in `PartnerWorkspaceController` (`GET`/`PATCH /api/v1/partner/lots/{lotId}/capabilities`), atomic conditional `LotRepository.updateConfigAtomically(...)`, `LotCapabilityEntity` mutators, and Vietnamese validation DTOs in `PartnerWorkspaceDtos`.
+     - Enforces `ETag`/`If-Match` optimistic locking (`409 VERSION_CONFLICT`), strict portal/role RBAC & `lot_id` isolation (`IT41-02`: `GUARD` -> `403`, `MANAGER` read-only, Partner `OWNER` cannot change `lotType`, Control `SYS_SUPPORT` read-only, `SYS_ACCOUNTANT` -> `403`, `SYS_ADMIN` full governance), canonical 13-capability allowlist (`422 VALIDATION_ERROR`), append-only `audit_logs` with before/after & mandatory reason, and non-destructive capability toggles leaving active `parking_sessions` intact.
+   - Frontend `V31-01` (`A42` & `S49`):
+     - Upgraded `Client/apps/partner/src/app/settings/page.tsx` (`A42`) and `Client/apps/partner/src/components/PartnerContext.tsx`: 13 capability toggles, mode/UI preset selector, config version tracking, `OWNER`-only guard, mandatory reason, non-destructive safety banner, and change history.
+     - Upgraded `Client/apps/control/src/app/lots/page.tsx` (`S49`): interactive lot model/mode/preset/13-capability governance panel with `SYS_ADMIN`-only mutations, `SYS_SUPPORT` read-only, `SYS_ACCOUNTANT` blocked, live `appendAuditLog("S49", ...)`, preserving `E2E-CTL-02` sessions table.
+   - Verification Evidence (2026-12-15):
+     - Backend unit tests (`mvn test -o "-Dtest=*UnitTest,DomainInvariantsTest"`): **34/34 PASS** (0 failures, 0 errors).
+     - Backend PostgreSQL integration tests (`mvn test -o "-Dtest=LotCapabilityGovernanceIntegrationTest,SmartParkBackendBaseIntegrationTest"`): **7/7 PASS** (`LotCapabilityGovernanceIntegrationTest` 2/2 + `SmartParkBackendBaseIntegrationTest` 5/5).
+     - Frontend quality gates: Partner `tsc 0 | lint 0 | build 15/15 | Playwright 12 routes x 60 vp + 5/5 E2E PASS`; Control `tsc 0 | lint 0 | build 17/17 | Playwright 14 routes x 56 vp + 6/6 E2E PASS`.
+   - Plan Workbook Status: Validated updated workbook (`V31-01` = `Hoàn thành` 100%, `F00A` = `Hoàn thành` 4/4 = 100%, `Tính năng hoàn thành = 1`, Week 1 = `13/24 = 54.17%`, Overall = `13/71 = 18.31%`) built at scratch `SmartPark_Ke_hoach_V4.1_updated.xlsx` (all 25 XML/rels valid), pending overwrite into `SmartPark_Ke_hoach_V4.1_Giu_form_cu.xlsx` once Microsoft Excel closes the open file (`WinError 32`).
+
+7. Dual Skills Ecosystem Integration (`Superpowers` + `Matt Pocock Skills` on Google Antigravity IDE):
+   - **Superpowers (`obra/superpowers`):** Installed via official Antigravity Marketplace plugin (`antigravity-plugins-partners/plugin/superpowers`, 15 skills at `C:\Users\BaDuy\.gemini\config\plugins\superpowers\skills\`). Removed the 6 duplicate local copies from `.agents/skills/` (`receiving-code-review`, `requesting-code-review`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `writing-plans`).
+   - **Matt Pocock Skills (`mattpocock/skills` commit `665a2d04a818b88e57e5f535f958794134857c25`):** Installed 12 verified, conflict-free skills verbatim into `.agents/skills/` (`grill-me`, `grilling`, `to-questionnaire`, `writing-for-agents`, `wayfinder`, `research`, `to-spec`, `to-tickets`, `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `retro`). Excluded 27 overlapping/unselected/in-progress/misc skills.
+   - **Total Active Unique Skills:** 46 (`31` workspace skills in `.agents/skills/` + `15` Superpowers plugin skills), `0` duplicates, `0` business code files modified.
+   - **Governance Updated:** `AGENTS.md`, `Docs/agent/QUALITY_GATES.md` (8 Gates + 7 verification states), and `Docs/agent/SKILL_MANIFEST.json`.
+
 Next action:
-- Fix the 4 verified auth/security defects in `AuthService.java`, `AuthSessionRepository.java`, and `AuthSessionVerifierImpl.java`, rerun full `mvn test` until all unit + integration tests pass, then implement remaining SRS V4.2 backend modules (`BE-05..BE-11`, `V.6` APIs, Redis, and `IT41-01..IT41-08`).
+- Close Excel to apply the generated `SmartPark_Ke_hoach_V4.1_updated.xlsx` in-place to `SmartPark_Ke_hoach_V4.1_Giu_form_cu.xlsx`.
+- Commit verified `S15/G01/G02` + `F00A/V31-01` changes on `feat/backend-base-v4.2` (note: `git push` still requires updating Windows Credential Manager for `DuyLe2402`).
+- Fix the 4 verified auth/security defects (`T012` / `BE-00`) in `AuthService.java`, `AuthSessionRepository.java`, and `AuthSessionVerifierImpl.java`, then continue Week 1–2 backend modules (`T006` CI, `T020` lot CRUD/capacity, `BE-05..BE-11`).

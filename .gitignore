@@ -16,3 +16,5 @@ playwright/.auth/
 .idea/
 .DS_Store
 *.log
+*.tsbuildinfo
+~$*.xlsx
