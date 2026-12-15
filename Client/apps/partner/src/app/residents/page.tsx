@@ -15,15 +15,9 @@ interface RoomItem {
   paid: boolean;
 }
 
-const INITIAL_ROOMS: RoomItem[] = [
-  { billingId: "LOCAL-302", room: "P.302", resident: "Nguyễn Minh An", vehicles: "29-B1 123.45 (Xe máy)", fee: 120000, paid: true },
-  { billingId: "LOCAL-405", room: "P.405", resident: "Trần Quốc Bảo", vehicles: "29-E1 999.01 (Xe máy)", fee: 120000, paid: false },
-  { billingId: "LOCAL-501", room: "P.501", resident: "Lê Thu Hương", vehicles: "30H-456.78 (Ô tô)", fee: 1200000, paid: true },
-];
-
 export default function PartnerResidentsPage() {
   const { role, backendConnected, liveResidents, createResidentLive, collectResidentFeeLive } = usePartner();
-  const [rooms, setRooms] = useState<RoomItem[]>(INITIAL_ROOMS);
+  const [rooms, setRooms] = useState<RoomItem[]>([]);
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const [roomCode, setRoomCode] = useState("");
   const [residentName, setResidentName] = useState("");
@@ -32,7 +26,7 @@ export default function PartnerResidentsPage() {
   const [monthlyFee, setMonthlyFee] = useState("120000");
 
   useEffect(() => {
-    if (!backendConnected || liveResidents.length === 0) return;
+    if (!backendConnected) return;
     setRooms(
       liveResidents.map((r) => ({
         billingId: r.billingItemId,
@@ -197,6 +191,13 @@ export default function PartnerResidentsPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">
+            {rooms.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-sm text-text-secondary">
+                  Chưa có hộ cư dân nào đăng ký tại bãi xe này. Bạn có thể chọn bãi Chung cư mini hoặc thêm hộ mới ở biểu mẫu phía trên.
+                </td>
+              </tr>
+            ) : null}
             {rooms.map((r) => (
               <tr key={r.billingId} className="hover:bg-surface-bg">
                 <td className="px-4 py-3 font-mono font-semibold text-primary-navy">{r.room}</td>

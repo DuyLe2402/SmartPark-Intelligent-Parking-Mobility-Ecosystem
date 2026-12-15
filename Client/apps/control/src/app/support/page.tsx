@@ -12,7 +12,7 @@ export default function ControlSupportPage() {
 
   function resolveDispute() {
     setResolved(true);
-    appendAuditLog("CSKH", "Đóng khiếu nại #DISP-408", "SP-849201 • #SES-889");
+    appendAuditLog("CSKH", "Đóng khiếu nại #DISP-408", "SP-DRV-0001 • SmartPark Cầu Giấy");
   }
 
   return (
@@ -38,7 +38,7 @@ export default function ControlSupportPage() {
               </StatusBadge>
             </div>
             <p className="mt-1 text-sm text-text-secondary">
-              Khách hàng: Nguyễn Minh An (SP-849201) • Phiên #SES-889 • Ảnh bằng chứng cổng đã đính kèm.
+              Khách hàng: Nguyễn Minh An (SP-DRV-0001) • Bãi SmartPark Cầu Giấy • Ảnh bằng chứng cổng đã đính kèm.
             </p>
           </div>
           {!resolved ? (

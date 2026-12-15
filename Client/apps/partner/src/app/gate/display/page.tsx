@@ -74,9 +74,19 @@ const MODE_CONTENT: Record<
 };
 
 export default function GateDisplayPage() {
-  const { currentLot } = usePartner();
+  const { currentLot, sessions } = usePartner();
   const [mode, setMode] = useState<DisplayMode>("autopay");
-  const info = MODE_CONTENT[mode];
+  const baseInfo = MODE_CONTENT[mode];
+  const liveSession = sessions.find((s) => s.state !== "EXITED") ?? sessions[0] ?? null;
+  const info = liveSession
+    ? {
+        ...baseInfo,
+        plate: liveSession.plate,
+        entryTime: liveSession.entryTime,
+        fee: mode === "monthly" ? 0 : liveSession.fee,
+      }
+    : baseInfo;
+  const displaySessionCode = liveSession ? liveSession.id.slice(0, 8).toUpperCase() : "CHỜ PHIÊN";
   const available = computeAvailableCapacity(currentLot);
 
   return (
@@ -213,7 +223,7 @@ export default function GateDisplayPage() {
                 <QrCode className="h-24 w-24" aria-hidden="true" />
               </div>
               <div className="font-mono text-xs font-bold text-primary-navy">
-                MÃ VIETQR THANH TOÁN NHANH • 25.000 ₫ • PHIÊN #SES-901
+                MÃ VIETQR THANH TOÁN NHANH • {formatVnd(info.fee)} • PHIÊN #{displaySessionCode}
               </div>
             </div>
           ) : (

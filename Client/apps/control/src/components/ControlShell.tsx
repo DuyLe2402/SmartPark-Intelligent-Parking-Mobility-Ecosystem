@@ -177,8 +177,8 @@ export function ControlShell({
 
   return (
     <div className="flex min-h-screen bg-surface-bg text-text-main">
-      {/* SHELL A: CONTROL DESKTOP SIDEBAR (280px) */}
-      <aside className="hidden min-h-screen w-[280px] shrink-0 flex-col border-r border-border-default bg-primary-navy text-on-primary-navy xl:flex">
+      {/* SHELL A: CONTROL DESKTOP SIDEBAR (280px — pinned to viewport) */}
+      <aside className="sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col overflow-hidden border-r border-border-default bg-primary-navy text-on-primary-navy xl:flex">
         {renderSidebarBody()}
       </aside>
 

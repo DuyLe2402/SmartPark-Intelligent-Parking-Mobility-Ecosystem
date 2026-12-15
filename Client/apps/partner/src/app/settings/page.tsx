@@ -135,69 +135,26 @@ const CAPABILITY_GROUPS: CapabilityMeta["group"][] = [
   "Thanh toán & Thiết bị",
 ];
 
-const INITIAL_GOVERNANCE_BY_LOT: Record<string, LotGovernanceState> = {
-  "LOT-CG01": {
-    configVersion: 3,
-    uiPreset: "STANDARD",
-    operatingMode: "Tự động",
-    capabilities: {
-      MANUAL_ENTRY: true,
-      QR_SCAN: true,
-      PHOTO_CAPTURE: true,
-      RESIDENT_MANAGEMENT: false,
-      MONTHLY_PASS: true,
-      GUEST_PARKING: true,
-      CASH_PAYMENT: true,
-      WALLET_PAYMENT: true,
-      RESERVATION: true,
-      SHIFT_MANAGEMENT: true,
-      MULTI_GATE: true,
-      ALPR: true,
-      AUTO_BARRIER: true,
-    },
-  },
-  "LOT-AP01": {
-    configVersion: 2,
-    uiPreset: "LITE",
-    operatingMode: "Thủ công",
-    capabilities: {
-      MANUAL_ENTRY: true,
-      QR_SCAN: true,
-      PHOTO_CAPTURE: true,
-      RESIDENT_MANAGEMENT: true,
-      MONTHLY_PASS: true,
-      GUEST_PARKING: true,
-      CASH_PAYMENT: true,
-      WALLET_PAYMENT: true,
-      RESERVATION: false,
-      SHIFT_MANAGEMENT: false,
-      MULTI_GATE: false,
-      ALPR: false,
-      AUTO_BARRIER: false,
-    },
+const EMPTY_GOVERNANCE: LotGovernanceState = {
+  configVersion: 1,
+  uiPreset: "STANDARD",
+  operatingMode: "Thủ công",
+  capabilities: {
+    MANUAL_ENTRY: false,
+    QR_SCAN: false,
+    PHOTO_CAPTURE: false,
+    RESIDENT_MANAGEMENT: false,
+    MONTHLY_PASS: false,
+    GUEST_PARKING: false,
+    CASH_PAYMENT: false,
+    WALLET_PAYMENT: false,
+    RESERVATION: false,
+    SHIFT_MANAGEMENT: false,
+    MULTI_GATE: false,
+    ALPR: false,
+    AUTO_BARRIER: false,
   },
 };
-
-const INITIAL_HISTORY: ConfigAuditItem[] = [
-  {
-    id: "CFG-102",
-    timestamp: "10/12 08:05",
-    lotName: "SmartPark Cầu Giấy",
-    version: 3,
-    actor: "Chủ bãi",
-    reason: "Bật đặt chỗ trước và chụp ảnh bằng chứng cho giờ cao điểm",
-    summary: "Chế độ: Tự động • Giao diện: Tiêu chuẩn • 12/13 khả năng bật",
-  },
-  {
-    id: "CFG-101",
-    timestamp: "09/12 17:30",
-    lotName: "Chung cư mini An Phát",
-    version: 2,
-    actor: "Chủ bãi",
-    reason: "Bật quản lý cư dân và giữ giao diện tinh gọn cho bảo vệ trực ca",
-    summary: "Chế độ: Thủ công • Giao diện: Tinh gọn • 8/13 khả năng bật",
-  },
-];
 
 const PRESET_LABELS: Record<UiPresetOption, string> = {
   LITE: "Tinh gọn (ưu tiên thao tác nhanh)",
@@ -214,9 +171,7 @@ export default function PartnerSettingsPage() {
     updateLotOperatingMode,
     updateCapabilitiesLive,
   } = usePartner();
-  const [governanceByLot, setGovernanceByLot] = useState<Record<string, LotGovernanceState>>(
-    INITIAL_GOVERNANCE_BY_LOT
-  );
+  const [governanceByLot, setGovernanceByLot] = useState<Record<string, LotGovernanceState>>({});
 
   useEffect(() => {
     if (!backendConnected || !liveCapabilities) return;
@@ -242,7 +197,7 @@ export default function PartnerSettingsPage() {
     }));
   }, [backendConnected, liveCapabilities]);
 
-  const savedConfig = governanceByLot[currentLot.id] ?? INITIAL_GOVERNANCE_BY_LOT["LOT-CG01"]!;
+  const savedConfig = governanceByLot[currentLot.id] ?? EMPTY_GOVERNANCE;
 
   const [draftMode, setDraftMode] = useState<PartnerLot["mode"]>(savedConfig.operatingMode);
   const [draftPreset, setDraftPreset] = useState<UiPresetOption>(savedConfig.uiPreset);
@@ -253,10 +208,10 @@ export default function PartnerSettingsPage() {
   const [feedback, setFeedback] = useState<{ tone: "success" | "error" | "info"; text: string } | null>(
     null
   );
-  const [history, setHistory] = useState<ConfigAuditItem[]>(INITIAL_HISTORY);
+  const [history, setHistory] = useState<ConfigAuditItem[]>([]);
 
   useEffect(() => {
-    const latest = governanceByLot[currentLot.id] ?? INITIAL_GOVERNANCE_BY_LOT["LOT-CG01"]!;
+    const latest = governanceByLot[currentLot.id] ?? EMPTY_GOVERNANCE;
     setDraftMode(latest.operatingMode);
     setDraftPreset(latest.uiPreset);
     setDraftCapabilities(latest.capabilities);
@@ -598,6 +553,11 @@ export default function PartnerSettingsPage() {
           </h2>
         </div>
         <div className="flex flex-col gap-2.5">
+          {history.length === 0 ? (
+            <p className="rounded-lg border border-border-default bg-surface-subtle p-4 text-sm text-text-secondary">
+              Chưa có thay đổi cấu hình mới trong phiên làm việc này. Mọi thay đổi sau khi bấm Lưu sẽ được ghi nhận vào PostgreSQL và hiển thị tại đây.
+            </p>
+          ) : null}
           {history.map((item) => (
             <div
               key={item.id}

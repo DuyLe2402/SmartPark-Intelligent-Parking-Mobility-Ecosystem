@@ -15,23 +15,16 @@ interface ServiceItem {
   active: boolean;
 }
 
-const INITIAL_SERVICES: ServiceItem[] = [
-  { id: "SVC-1", name: "Gửi xe máy theo lượt (06:00–18:00)", vehicleType: "MOTORBIKE", price: 5000, validDays: 1, active: true },
-  { id: "SVC-2", name: "Gửi ô tô theo giờ (giờ đầu)", vehicleType: "CAR", price: 25000, validDays: 1, active: true },
-  { id: "SVC-3", name: "Vé tháng xe máy cư dân", vehicleType: "MOTORBIKE", price: 120000, validDays: 30, active: true },
-  { id: "SVC-4", name: "Rửa xe nhanh trong bãi", vehicleType: "MOTORBIKE", price: 45000, validDays: 30, active: true },
-];
-
 export default function PartnerServicesPage() {
   const { role, backendConnected, liveServices, createServiceLive, updateServiceLive } = usePartner();
-  const [services, setServices] = useState<ServiceItem[]>(INITIAL_SERVICES);
+  const [services, setServices] = useState<ServiceItem[]>([]);
   const [name, setName] = useState("");
   const [vehicleType, setVehicleType] = useState("MOTORBIKE");
   const [price, setPrice] = useState("150000");
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
-    if (!backendConnected || liveServices.length === 0) return;
+    if (!backendConnected) return;
     setServices(liveServices);
   }, [backendConnected, liveServices]);
 
@@ -168,6 +161,13 @@ export default function PartnerServicesPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">
+            {services.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="px-4 py-8 text-center text-sm text-text-secondary">
+                  Chưa có gói vé tháng hoặc dịch vụ nào tại bãi xe này.
+                </td>
+              </tr>
+            ) : null}
             {services.map((s) => (
               <tr key={s.id} className="hover:bg-surface-bg">
                 <td className="px-4 py-3 font-medium">

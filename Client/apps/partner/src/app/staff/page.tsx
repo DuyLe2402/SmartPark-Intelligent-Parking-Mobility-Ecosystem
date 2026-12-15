@@ -21,15 +21,9 @@ const ROLE_LABELS: Record<StaffItem["role"], string> = {
   GUARD: "Bảo vệ trực cổng",
 };
 
-const INITIAL_STAFF: StaffItem[] = [
-  { id: "STF-1", name: "Lê Văn Hùng", email: "owner.alpha@smartpark.local", phone: "0900000002", role: "OWNER", active: true },
-  { id: "STF-2", name: "Nguyễn Thị Lan", email: "manager.alpha@smartpark.local", phone: "0900000021", role: "MANAGER", active: true },
-  { id: "STF-3", name: "Phạm Tuấn Kiệt", email: "guard.alpha@smartpark.local", phone: "0900000022", role: "GUARD", active: true },
-];
-
 export default function PartnerStaffPage() {
   const { role, backendConnected, liveStaff, createStaffLive, updateStaffStatusLive } = usePartner();
-  const [staff, setStaff] = useState<StaffItem[]>(INITIAL_STAFF);
+  const [staff, setStaff] = useState<StaffItem[]>([]);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -37,7 +31,7 @@ export default function PartnerStaffPage() {
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
-    if (!backendConnected || liveStaff.length === 0) return;
+    if (!backendConnected) return;
     setStaff(
       liveStaff.map((s) => ({
         id: s.roleGrantId,
@@ -183,6 +177,13 @@ export default function PartnerStaffPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">
+            {staff.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="px-4 py-8 text-center text-sm text-text-secondary">
+                  Đang tải danh sách nhân sự bãi xe từ PostgreSQL...
+                </td>
+              </tr>
+            ) : null}
             {staff.map((m) => (
               <tr key={m.id} className="hover:bg-surface-bg">
                 <td className="px-4 py-3 font-semibold">{m.name}</td>

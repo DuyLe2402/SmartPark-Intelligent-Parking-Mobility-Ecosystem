@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { AlertBanner, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
-import { INITIAL_PARTNERS, type PartnerItem } from "@/lib/mock-data";
+import type { PartnerItem } from "@/lib/mock-data";
 
 export default function ControlPartnersPage() {
   const { role, backendConnected, livePartners, appendAuditLog, updatePartnerStatusLive } = useControlRole();
-  const [partners, setPartners] = useState<PartnerItem[]>(INITIAL_PARTNERS);
+  const [partners, setPartners] = useState<PartnerItem[]>([]);
   const [confirmSuspendId, setConfirmSuspendId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 

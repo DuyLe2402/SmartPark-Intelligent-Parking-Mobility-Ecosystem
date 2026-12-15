@@ -2,16 +2,29 @@
 
 // SRS Traceability: U05 (SmartPass Dynamic QR), U29 (Journey State), U08 (Find My Car)
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { RefreshCw, Sparkles, UserCheck, Wallet, WifiOff } from "lucide-react";
+import { formatVnd } from "@smartpark/ui";
 import { GoShell } from "@/components/GoShell";
 import { useGo } from "@/components/GoContext";
 
 export default function GoSmartPassPage() {
-  const { sessionPaid, parkingNote, setParkingNote } = useGo();
+  const { userFullName, userSmartId, sessionPaid, activeSession, vehicles, parkingNote, setParkingNote } = useGo();
   const [qrVersion, setQrVersion] = useState(1);
   const [noteInput, setNoteInput] = useState(parkingNote);
   const [noteSaved, setNoteSaved] = useState(false);
+
+  useEffect(() => {
+    setNoteInput(parkingNote);
+  }, [parkingNote]);
+
+  const primaryPlate = activeSession?.plate ?? vehicles[0]?.plate ?? "Chưa có biển số";
+  const primaryType =
+    (activeSession?.vehicleType ?? vehicles[0]?.vehicleType) === "CAR"
+      ? "Ô tô"
+      : (activeSession?.vehicleType ?? vehicles[0]?.vehicleType) === "EBIKE"
+        ? "Xe điện"
+        : "Xe máy";
 
   function handleSaveNote(e: FormEvent) {
     e.preventDefault();
@@ -22,7 +35,7 @@ export default function GoSmartPassPage() {
   return (
     <GoShell
       headerTitle="SmartPass hành trình"
-      headerSubtitle="Nguyễn Minh An • SP-849201"
+      headerSubtitle={`${userFullName} • ${userSmartId}`}
       headerRight={
         <Link
           href="/wallet"
@@ -49,7 +62,7 @@ export default function GoSmartPassPage() {
       <section className="flex flex-col items-center gap-3 rounded-2xl border border-border-default bg-surface p-5 text-center shadow-sm">
         <div className="flex w-full items-center justify-between text-label-sm">
           <span className="rounded-sm bg-yellow-tint px-2 py-1 font-label text-on-yellow-tint">
-            29-B1 123.45 • Xe máy
+            {primaryPlate} • {primaryType}
           </span>
           <span className="rounded-sm bg-success-bg px-2 py-1 font-label text-on-success-bg">
             QR sẵn sàng #{qrVersion}
@@ -95,11 +108,17 @@ export default function GoSmartPassPage() {
       <section className="flex flex-col gap-3 rounded-xl border border-border-default bg-surface p-4">
         <div className="flex items-start justify-between">
           <div>
-            <div className="font-title text-card-title text-text-main">Phiên đang gửi #SES-901</div>
-            <div className="text-body-sm text-text-secondary">SmartPark Cầu Giấy • Vào lúc 08:15</div>
+            <div className="font-title text-card-title text-text-main">
+              {activeSession ? `Phiên đang gửi #${activeSession.shortCode}` : "Chưa có phiên gửi đang hoạt động"}
+            </div>
+            <div className="text-body-sm text-text-secondary">
+              {activeSession
+                ? `${activeSession.lotName} • Vào lúc ${activeSession.entryTime}`
+                : "Đưa mã QR SmartPass khi đi qua cổng vào để bắt đầu phiên gửi"}
+            </div>
           </div>
           <span className="font-mono text-mono-lg tabular-nums text-action-blue">
-            {sessionPaid ? "0 ₫" : "25.000 ₫"}
+            {activeSession ? (sessionPaid ? "0 ₫" : formatVnd(activeSession.fee)) : "0 ₫"}
           </span>
         </div>
 

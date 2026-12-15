@@ -9,7 +9,7 @@ import { GoShell } from "@/components/GoShell";
 import { useGo } from "@/components/GoContext";
 
 export default function GoProfilePage() {
-  const { vehicles, addVehicleLive, toggleTheftLockLive, removeVehicleLive } = useGo();
+  const { userFullName, userSmartId, vehicles, addVehicleLive, toggleTheftLockLive, removeVehicleLive } = useGo();
   const [plate, setPlate] = useState("");
   const [vehicleType, setVehicleType] = useState("MOTORBIKE");
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -40,7 +40,7 @@ export default function GoProfilePage() {
   }
 
   return (
-    <GoShell headerTitle="Cá nhân & Phương tiện" headerSubtitle="Nguyễn Minh An • SP-DRV-0001">
+    <GoShell headerTitle="Cá nhân & Phương tiện" headerSubtitle={`${userFullName} • ${userSmartId}`}>
       {notice ? <AlertBanner tone={notice.tone}>{notice.text}</AlertBanner> : null}
 
       <section className="flex flex-col gap-3 rounded-xl border border-border-default bg-surface p-4">

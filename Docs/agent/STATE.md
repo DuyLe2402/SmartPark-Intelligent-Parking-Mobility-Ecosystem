@@ -1,9 +1,9 @@
 # Persistent project state
 Version: 2.0 | 2026-12-15
-UTC Updated: 2026-12-15T14:23:00Z
-Status: FULLSTACK_CONNECTED_AND_LIVE_RUNNING
-Stage: Backend (:8080) + PostgreSQL 14 (:5432) + rich DevSeedRunner + 3 Frontend Portals (:3001/:3002/:3003) connected end-to-end and running live on feat/backend-base-v4.2 (uncommitted)
-Branch: feat/backend-base-v4.2 (latest commit c497c59; working tree contains S15/G01/G02 + F00A/V31-01 + Excel plan updates)
+UTC Updated: 2026-12-15T15:01:00Z
+Status: FULLSTACK_CONNECTED_PURE_LIVE_AND_POSTMAN_READY
+Stage: Sticky sidebars fixed, all legacy Client INITIAL_*/FALLBACK_* mock data removed (100% live PostgreSQL), Postman v2.1 test suite created, and all 3 Frontend portals rebuilt & restarted live (:3001/:3002/:3003 -> :8080 -> PG14 :5432)
+Branch: feat/backend-base-v4.2 (latest pushed commit f42fc4b; current UI/cleanup/Postman changes uncommitted awaiting user approval)
 Baseline main: c3f75c8f3e6c4efb2e8adaaf1a4ab3b2155fe668
 Prior review branches:
 - review/design-acceptance-v4.2 (9296876)
@@ -84,7 +84,21 @@ Completed across all 3 Frontend Portals (Client/ pnpm monorepo + @smartpark/ui):
      - **DevSeedRunner:** Thêm `5 pass_plans`, `4 residential_units`, `4 resident_profiles`, `4 resident_vehicle_links`, `4 monthly_passes`, `4 resident_billing_items`, `system_settings` (`PLATFORM_MAINTENANCE`), 1 bãi `PENDING` & 2 xe KYC `PENDING`.
      - **Verification (2026-12-15):** Backend `34/34` unit tests PASS; Frontend `tsc` 0 | `lint` 0 | `next build` PASS cả 3 app; Playwright E2E **36 routes × 146 viewport + 16/16 E2E PASS (0 failures)**; Live smoke probe qua proxy `:3001/:3002/:3003 -> :8080 -> PG14` PASS cả 7 nhóm CRUD.
 
+9. Sticky Sidebars, Pure-Live Client Cleanup & Postman API Test Suite (2026-12-15):
+   - **Sticky Desktop Sidebars:** Updated `ControlShell.tsx` and `PartnerShell.tsx` `<aside>` from `min-h-screen` to `sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col overflow-hidden` so desktop navigation stays pinned while scrolling main content (verified `CONTROL_STICKY_SIDEBAR=True`, `PARTNER_STICKY_SIDEBAR=True`).
+   - **Removed All Old Hardcoded Client Datasets (0 legacy patterns remaining):**
+     - Control: removed `INITIAL_PARTNERS`, `INITIAL_LOTS`, `INITIAL_SESSIONS`, `INITIAL_POSTPAID_ACCOUNTS`, `INITIAL_AUDIT_LOGS`, `KEY_LOTS`, `INITIAL_KYC`, `INITIAL_HISTORY`, `buildInitialGovernance`, and old `SP-849201` across `mock-data.ts`, `RoleContext.tsx`, `page.tsx`, `finance`, `partners`, `customers`, `postpaid`, `lots`, `support`.
+     - Partner: removed `INITIAL_LOTS` (`LOT-CG01`/`LOT-AP01`), `INITIAL_SESSIONS` (`SES-901..903`), `INITIAL_ROOMS`, `INITIAL_SERVICES`, `INITIAL_STAFF`, `INITIAL_GOVERNANCE_BY_LOT`, `INITIAL_HISTORY`, and old `SP-849201` across `PartnerContext.tsx`, `residents`, `services`, `staff`, `settings`, `finance`, `gate/simulator`, `gate/display`.
+     - Go: removed `INITIAL_TX`, fake balances (`345000`/`25000`), `LOCAL-V1`, `FALLBACK_LOTS`, hardcoded booking options, and `SP-849201`/`#SES-901` across `GoContext.tsx`, `GoShell.tsx`, `page.tsx`, `discover`, `booking`, `smartpass`, `payment`, `offline-voucher`, `profile`.
+     - Regex scan verified `CLEAN: 0 old mock patterns found`.
+   - **Postman Test Suite (`Docs/postman/`):**
+     - `Docs/postman/SmartPark_V4.2_Full_API.postman_collection.json`: Postman v2.1.0, 6 folders, 54 requests covering Health/Public, Auth (all 3 portals + auto-saving JWTs), Control, Partner, Go, and Negative RBAC/If-Match/401 tests with automatic collection variable chaining (`controlToken`, `partnerOwnerToken`, `goToken`, `ETag`, created IDs).
+     - `Docs/postman/SmartPark_Local_Dev.postman_environment.json`: 15 local dev environment variables (`http://localhost:8080`, dev accounts, seeded UUIDs).
+   - **Verification Evidence (2026-12-15):**
+     - `tsc --noEmit` (0 errors) + `next lint` (0 errors) + `next build` PASS on all 3 apps (`control 17/17`, `partner 15/15`, `go 13/13`).
+     - Live HTTP probe: `200` on `:8080/actuator/health`, `:3001/lots`, `:3002/settings`, `:3003/discover`, `:3003/api/backend/api/v1/public/lots` (`LIVE_PUBLIC_LOTS_COUNT=6`).
+     - Note: Isolated sandbox Playwright E2E scripts (without live `:8080`) are expected to render empty states now that client-side mock fallbacks were removed by user request.
+
 Next action:
-- Close Excel to apply the generated `SmartPark_Ke_hoach_V4.1_updated.xlsx` in-place to `SmartPark_Ke_hoach_V4.1_Giu_form_cu.xlsx`.
-- Commit verified `S15/G01/G02` + `F00A/V31-01` changes on `feat/backend-base-v4.2` (note: `git push` still requires updating Windows Credential Manager for `DuyLe2402`).
+- Ask user in Vietnamese whether to commit & push these uncommitted changes (sticky sidebars + pure-live client cleanup + Postman suite).
 - Fix the 4 verified auth/security defects (`T012` / `BE-00`) in `AuthService.java`, `AuthSessionRepository.java`, and `AuthSessionVerifierImpl.java`, then continue Week 1–2 backend modules (`T006` CI, `T020` lot CRUD/capacity, `BE-05..BE-11`).

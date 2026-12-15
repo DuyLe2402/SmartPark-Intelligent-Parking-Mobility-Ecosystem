@@ -54,7 +54,7 @@ export default function GateSimulatorPage() {
     plate: string;
     vehicleType: string;
   } | null>(null);
-  const [selectedExitSessionId, setSelectedExitSessionId] = useState<string>("SES-901");
+  const [selectedExitSessionId, setSelectedExitSessionId] = useState<string>("");
   const [logs, setLogs] = useState<GateLogItem[]>([
     {
       id: "LOG-0",

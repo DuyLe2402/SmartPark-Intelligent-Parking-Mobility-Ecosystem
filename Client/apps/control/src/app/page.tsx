@@ -9,78 +9,28 @@ import { useControlRole } from "@/components/RoleContext";
 
 type LotFilter = "all" | "commercial" | "residential";
 
-const KEY_LOTS = [
-  {
-    name: "SmartPark Cầu Giấy",
-    sub: "Thương mại • Gói Advanced",
-    group: "commercial" as const,
-    capacity: 120,
-    present: 84,
-    held: 12,
-    available: 24,
-    availTone: "text-success",
-    status: "Trực tuyến",
-  },
-  {
-    name: "Chung cư mini An Phát",
-    sub: "Cư dân • Gói Standard",
-    group: "residential" as const,
-    capacity: 40,
-    present: 32,
-    held: 0,
-    available: 8,
-    availTone: "text-warning-text",
-    status: "Trực tuyến",
-  },
-  {
-    name: "Hầm B1 Tòa nhà Horizon",
-    sub: "Thương mại • Văn phòng",
-    group: "commercial" as const,
-    capacity: 240,
-    present: 218,
-    held: 18,
-    available: 4,
-    availTone: "text-warning-text",
-    status: "Trực tuyến",
-  },
-  {
-    name: "Khu dân cư Nam Trung Yên",
-    sub: "Cư dân • Gói Standard",
-    group: "residential" as const,
-    capacity: 90,
-    present: 54,
-    held: 6,
-    available: 30,
-    availTone: "text-success",
-    status: "Trực tuyến",
-  },
-];
-
 export default function ControlDashboardPage() {
-  const { appendAuditLog, backendConnected, liveLots } = useControlRole();
+  const { appendAuditLog, liveLots } = useControlRole();
   const [lotFilter, setLotFilter] = useState<LotFilter>("all");
   const [exportOpen, setExportOpen] = useState(false);
-  const [reportDate, setReportDate] = useState("2026-12-10");
+  const [reportDate, setReportDate] = useState("2026-12-15");
   const [reportFormat, setReportFormat] = useState("xlsx");
   const [exportSuccess, setExportSuccess] = useState(false);
 
-  const effectiveLots =
-    backendConnected && liveLots.length > 0
-      ? liveLots.map((l) => {
-          const isRes = l.lotType === "RESIDENTIAL" || l.lotType === "MINI_APARTMENT" || l.lotType === "HOUSEHOLD";
-          return {
-            name: l.name,
-            sub: `${isRes ? "Cư dân" : "Thương mại / Công cộng"} • ${l.uiPreset}`,
-            group: (isRes ? "residential" : "commercial") as "commercial" | "residential",
-            capacity: l.capacity,
-            present: l.present,
-            held: l.held,
-            available: l.available,
-            availTone: l.available > 10 ? "text-success" : "text-warning-text",
-            status: l.status === "ACTIVE" ? "Trực tuyến" : "Cảnh báo",
-          };
-        })
-      : KEY_LOTS;
+  const effectiveLots = liveLots.map((l) => {
+    const isRes = l.lotType === "RESIDENTIAL" || l.lotType === "MINI_APARTMENT" || l.lotType === "HOUSEHOLD";
+    return {
+      name: l.name,
+      sub: `${isRes ? "Cư dân" : "Thương mại / Công cộng"} • ${l.uiPreset}`,
+      group: (isRes ? "residential" : "commercial") as "commercial" | "residential",
+      capacity: l.capacity,
+      present: l.present,
+      held: l.held,
+      available: l.available,
+      availTone: l.available > 10 ? "text-success" : "text-warning-text",
+      status: l.status === "ACTIVE" ? "Trực tuyến" : "Cảnh báo",
+    };
+  });
 
   const visibleLots = effectiveLots.filter((l) => lotFilter === "all" || l.group === lotFilter);
 

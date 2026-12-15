@@ -8,7 +8,7 @@ import { useGo } from "@/components/GoContext";
 
 export default function GoBookingPage() {
   const { publicLots, createReservationLive } = useGo();
-  const [selectedLotId, setSelectedLotId] = useState("SmartPark Cầu Giấy");
+  const [selectedLotId, setSelectedLotId] = useState("");
   const [timeSlot, setTimeSlot] = useState("30");
   const [result, setResult] = useState<{ tone: "success" | "error"; title: string; text: string } | null>(null);
 
@@ -65,10 +65,7 @@ export default function GoBookingPage() {
                 </option>
               ))
             ) : (
-              <>
-                <option value="SmartPark Cầu Giấy">SmartPark Cầu Giấy (Còn 24 chỗ)</option>
-                <option value="Bãi Công viên Nghĩa Đô">Bãi Công viên Nghĩa Đô (Còn 75 chỗ)</option>
-              </>
+              <option value="">Đang tải danh sách bãi xe từ PostgreSQL...</option>
             )}
           </select>
         </label>

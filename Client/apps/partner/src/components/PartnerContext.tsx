@@ -129,59 +129,15 @@ interface PartnerStateValue {
   ) => Promise<{ ok: boolean; message: string }>;
 }
 
-const INITIAL_LOTS: PartnerLot[] = [
-  {
-    id: "LOT-CG01",
-    name: "SmartPark Cầu Giấy",
-    capacity: 120,
-    present: 84,
-    held: 12,
-    mode: "Tự động",
-    lotType: "Thương mại",
-  },
-  {
-    id: "LOT-AP01",
-    name: "Chung cư mini An Phát",
-    capacity: 40,
-    present: 32,
-    held: 0,
-    mode: "Thủ công",
-    lotType: "Cư dân / Chung cư mini",
-  },
-];
-
-const INITIAL_SESSIONS: PartnerSession[] = [
-  {
-    id: "SES-901",
-    plate: "29-B1 123.45",
-    customer: "Nguyễn Minh An",
-    smartId: "SP-849201",
-    entryTime: "10/12 08:15",
-    fee: 25000,
-    state: "ACTIVE",
-    evidenceSaved: true,
-  },
-  {
-    id: "SES-902",
-    plate: "30H-456.78",
-    customer: "Trần Thị Bình (Vé tháng)",
-    smartId: "SP-410220",
-    entryTime: "10/12 07:45",
-    fee: 0,
-    state: "ACTIVE",
-    evidenceSaved: true,
-  },
-  {
-    id: "SES-903",
-    plate: "29-D2 889.10",
-    customer: "Khách vãng lai",
-    smartId: "Vãng lai",
-    entryTime: "10/12 09:20",
-    fee: 15000,
-    state: "PAID_PENDING_EXIT",
-    evidenceSaved: false,
-  },
-];
+const EMPTY_LOT: PartnerLot = {
+  id: "",
+  name: "Đang tải bãi xe từ PostgreSQL...",
+  capacity: 0,
+  present: 0,
+  held: 0,
+  mode: "Thủ công",
+  lotType: "—",
+};
 
 const PartnerContext = createContext<PartnerStateValue | null>(null);
 
@@ -189,9 +145,9 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<PartnerRole>("OWNER");
   const [backendConnected, setBackendConnected] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [lots, setLots] = useState<PartnerLot[]>(INITIAL_LOTS);
-  const [selectedLotId, setSelectedLotId] = useState<string>("LOT-CG01");
-  const [sessions, setSessions] = useState<PartnerSession[]>(INITIAL_SESSIONS);
+  const [lots, setLots] = useState<PartnerLot[]>([]);
+  const [selectedLotId, setSelectedLotId] = useState<string>("");
+  const [sessions, setSessions] = useState<PartnerSession[]>([]);
   const [liveCapabilities, setLiveCapabilities] = useState<LiveCapabilitiesResponse | null>(null);
   const [liveResidents, setLiveResidents] = useState<LiveResidentRoom[]>([]);
   const [liveServices, setLiveServices] = useState<LiveServicePlan[]>([]);
@@ -288,11 +244,11 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
   }, [role, refreshLotsAndSessions]);
 
   useEffect(() => {
-    if (!backendConnected || !accessToken || selectedLotId.startsWith("LOT-")) return;
+    if (!backendConnected || !accessToken || !selectedLotId) return;
     void loadLotDetails(accessToken, selectedLotId, role);
   }, [backendConnected, accessToken, selectedLotId, role, loadLotDetails]);
 
-  const currentLot = lots.find((l) => l.id === selectedLotId) ?? lots[0]!;
+  const currentLot = lots.find((l) => l.id === selectedLotId) ?? lots[0] ?? EMPTY_LOT;
 
   function recordVehicleEntry(plate: string, vehicleType: string): { ok: boolean; message: string } {
     const norm = plate.trim().toUpperCase();
@@ -332,7 +288,7 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     ]);
     if (offlineMode) {
       setOfflineQueueCount((c) => c + 1);
-    } else if (backendConnected && accessToken && !currentLot.id.startsWith("LOT-")) {
+    } else if (backendConnected && accessToken && currentLot.id) {
       void smartParkFetch(`/api/v1/partner/lots/${currentLot.id}/sessions/entry`, {
         method: "POST",
         token: accessToken,

@@ -3,10 +3,11 @@
 // SRS Traceability: S30-S37 (Finance & Reconciliation), S09 (Platform Packages & Commission)
 import { KpiCard, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
-import { INITIAL_PARTNERS } from "@/lib/mock-data";
+import { useControlRole } from "@/components/RoleContext";
 
 export default function ControlFinancePage() {
-  const gross = INITIAL_PARTNERS.reduce((acc, p) => acc + p.monthlyRevenue, 0);
+  const { livePartners } = useControlRole();
+  const gross = livePartners.reduce((acc, p) => acc + p.monthlyRevenue, 0);
   const commissionSandbox = Math.round(gross * 0.05);
 
   return (
@@ -31,8 +32,8 @@ export default function ControlFinancePage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">
-            {INITIAL_PARTNERS.filter((p) => p.monthlyRevenue > 0).map((p) => (
-              <tr key={p.id} className="hover:bg-surface-bg">
+            {livePartners.map((p) => (
+              <tr key={p.lotId} className="hover:bg-surface-bg">
                 <td className="px-4 py-3 font-semibold">{p.name}</td>
                 <td className="px-4 py-3 text-right font-mono tabular-nums">{formatVnd(p.monthlyRevenue)}</td>
                 <td className="px-4 py-3 text-right font-mono text-success tabular-nums">

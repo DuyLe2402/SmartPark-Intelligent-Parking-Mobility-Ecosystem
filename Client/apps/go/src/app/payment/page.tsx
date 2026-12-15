@@ -8,17 +8,26 @@ import { GoShell } from "@/components/GoShell";
 import { useGo } from "@/components/GoContext";
 
 export default function GoPaymentPage() {
-  const { mainBalance, sessionPaid, payCurrentSession } = useGo();
+  const { mainBalance, sessionPaid, activeSession, payCurrentSession } = useGo();
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+  const feeAmount = activeSession?.fee ?? 0;
 
   function handlePay() {
-    setFeedback(payCurrentSession(25000));
+    if (!activeSession) {
+      setFeedback({ ok: false, message: "Hiện chưa có phiên gửi xe đang hoạt động để thanh toán." });
+      return;
+    }
+    setFeedback(payCurrentSession(feeAmount));
   }
 
   return (
     <GoShell
       headerTitle="Thanh toán phiên gửi xe"
-      headerSubtitle="Phiên #SES-901 • SmartPark Cầu Giấy"
+      headerSubtitle={
+        activeSession
+          ? `Phiên #${activeSession.shortCode} • ${activeSession.lotName}`
+          : "Chưa có phiên gửi xe"
+      }
       backHref="/smartpass"
       showBottomNav={false}
     >
@@ -29,11 +38,11 @@ export default function GoPaymentPage() {
       <section className="flex flex-col gap-3 rounded-2xl border border-border-default bg-surface p-5">
         <div className="flex justify-between text-body-sm">
           <span className="text-text-secondary">Biển số xe</span>
-          <strong className="font-mono">29-B1 123.45</strong>
+          <strong className="font-mono">{activeSession?.plate ?? "—"}</strong>
         </div>
         <div className="flex justify-between text-body-sm">
-          <span className="text-text-secondary">Thời lượng gửi</span>
-          <strong>02 giờ 30 phút</strong>
+          <span className="text-text-secondary">Giờ vào cổng</span>
+          <strong>{activeSession?.entryTime ?? "—"}</strong>
         </div>
         <div className="flex justify-between text-body-sm">
           <span className="text-text-secondary">Số dư ví chính</span>
@@ -41,7 +50,9 @@ export default function GoPaymentPage() {
         </div>
         <div className="flex justify-between border-t border-border-default pt-3 text-body-md">
           <span className="font-semibold">Tổng tiền thanh toán</span>
-          <strong className="font-mono text-mono-lg tabular-nums text-action-blue">25.000 ₫</strong>
+          <strong className="font-mono text-mono-lg tabular-nums text-action-blue">
+            {formatVnd(feeAmount)}
+          </strong>
         </div>
       </section>
 
@@ -60,10 +71,11 @@ export default function GoPaymentPage() {
       ) : (
         <button
           type="button"
+          disabled={!activeSession}
           onClick={handlePay}
-          className="min-h-[52px] rounded-xl bg-action-blue font-title text-card-title text-on-action-blue"
+          className="min-h-[52px] rounded-xl bg-action-blue font-title text-card-title text-on-action-blue disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Thanh toán 25.000 ₫ bằng Ví SmartPark
+          Thanh toán {formatVnd(feeAmount)} bằng Ví SmartPark
         </button>
       )}
     </GoShell>

@@ -16,7 +16,7 @@ import {
 import { CheckCircle2, Info, ShieldAlert, Sliders } from "lucide-react";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
-import { INITIAL_LOTS, INITIAL_SESSIONS, type ParkingLotItem } from "@/lib/mock-data";
+import type { ParkingLotItem } from "@/lib/mock-data";
 
 type CapabilityKey =
   | "MANUAL_ENTRY"
@@ -80,40 +80,29 @@ const UI_PRESET_LABELS: Record<UiPresetOption, string> = {
   ADVANCED: "Nâng cao",
 };
 
-function buildDefaultCapabilities(lot: ParkingLotItem): Record<CapabilityKey, boolean> {
-  const isAuto = lot.operatingMode === "AUTOMATED";
-  const isSemi = lot.operatingMode === "SEMI_AUTO";
-  const isResidential = lot.lotType === "MINI_APARTMENT" || lot.lotType === "RESIDENTIAL";
-  return {
-    MANUAL_ENTRY: true,
-    QR_SCAN: true,
-    PHOTO_CAPTURE: true,
-    RESIDENT_MANAGEMENT: isResidential,
-    MONTHLY_PASS: true,
-    GUEST_PARKING: true,
-    CASH_PAYMENT: true,
-    WALLET_PAYMENT: true,
-    RESERVATION: isAuto || isSemi,
-    SHIFT_MANAGEMENT: lot.lotType !== "HOUSEHOLD",
-    MULTI_GATE: isAuto || isSemi,
-    ALPR: isAuto,
-    AUTO_BARRIER: isAuto,
-  };
-}
+const EMPTY_CAPABILITIES: Record<CapabilityKey, boolean> = {
+  MANUAL_ENTRY: false,
+  QR_SCAN: false,
+  PHOTO_CAPTURE: false,
+  RESIDENT_MANAGEMENT: false,
+  MONTHLY_PASS: false,
+  GUEST_PARKING: false,
+  CASH_PAYMENT: false,
+  WALLET_PAYMENT: false,
+  RESERVATION: false,
+  SHIFT_MANAGEMENT: false,
+  MULTI_GATE: false,
+  ALPR: false,
+  AUTO_BARRIER: false,
+};
 
-function buildInitialGovernance(): Record<string, LotGovernanceRecord> {
-  const map: Record<string, LotGovernanceRecord> = {};
-  for (const lot of INITIAL_LOTS) {
-    map[lot.id] = {
-      lotType: lot.lotType,
-      operatingMode: lot.operatingMode,
-      uiPreset: lot.operatingMode === "MANUAL" ? "LITE" : lot.operatingMode === "AUTOMATED" ? "ADVANCED" : "STANDARD",
-      configVersion: 1,
-      capabilities: buildDefaultCapabilities(lot),
-    };
-  }
-  return map;
-}
+const EMPTY_GOVERNANCE: LotGovernanceRecord = {
+  lotType: "COMMERCIAL",
+  operatingMode: "MANUAL",
+  uiPreset: "STANDARD",
+  configVersion: 0,
+  capabilities: EMPTY_CAPABILITIES,
+};
 
 const STATE_LABELS: Record<
   SessionLifecycleState,
@@ -137,11 +126,9 @@ export default function ControlLotsAndSessionsPage() {
     appendAuditLog,
     updateLotCapabilitiesLive,
   } = useControlRole();
-  const [lots, setLots] = useState<ParkingLotItem[]>(INITIAL_LOTS);
-  const [governanceByLot, setGovernanceByLot] = useState<Record<string, LotGovernanceRecord>>(
-    buildInitialGovernance
-  );
-  const [selectedLotId, setSelectedLotId] = useState<string>(INITIAL_LOTS[0]!.id);
+  const [lots, setLots] = useState<ParkingLotItem[]>([]);
+  const [governanceByLot, setGovernanceByLot] = useState<Record<string, LotGovernanceRecord>>({});
+  const [selectedLotId, setSelectedLotId] = useState<string>("");
   const [reason, setReason] = useState("");
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
@@ -176,11 +163,11 @@ export default function ControlLotsAndSessionsPage() {
     }
     setLots(mappedLots);
     setGovernanceByLot(mappedGov);
-    setSelectedLotId((prev) => (mappedLots.some((m) => m.id === prev) ? prev : mappedLots[0]!.id));
+    setSelectedLotId((prev) => (prev && mappedLots.some((m) => m.id === prev) ? prev : mappedLots[0]!.id));
   }, [backendConnected, liveLots]);
 
-  const selectedLot = lots.find((l) => l.id === selectedLotId) ?? lots[0]!;
-  const currentConfig = governanceByLot[selectedLot.id] ?? buildInitialGovernance()[INITIAL_LOTS[0]!.id]!;
+  const selectedLot = lots.find((l) => l.id === selectedLotId) ?? lots[0] ?? null;
+  const currentConfig = selectedLot ? (governanceByLot[selectedLot.id] ?? EMPTY_GOVERNANCE) : EMPTY_GOVERNANCE;
 
   const [draftLotType, setDraftLotType] = useState<LotType>(currentConfig.lotType);
   const [draftMode, setDraftMode] = useState<OperatingMode>(currentConfig.operatingMode);
@@ -190,13 +177,14 @@ export default function ControlLotsAndSessionsPage() {
   );
 
   useEffect(() => {
+    if (!selectedLot) return;
     const cfg = governanceByLot[selectedLot.id];
     if (!cfg) return;
     setDraftLotType(cfg.lotType);
     setDraftMode(cfg.operatingMode);
     setDraftPreset(cfg.uiPreset);
     setDraftCaps({ ...cfg.capabilities });
-  }, [selectedLot.id, governanceByLot]);
+  }, [selectedLot, governanceByLot]);
 
   const canModifyGovernance = role === "SYS_ADMIN";
   const canViewGovernance = role === "SYS_ADMIN" || role === "SYS_SUPPORT";
@@ -224,6 +212,7 @@ export default function ControlLotsAndSessionsPage() {
   }
 
   async function handleSaveLotGovernance() {
+    if (!selectedLot) return;
     if (!canModifyGovernance) {
       setFeedback({
         tone: "error",
@@ -294,27 +283,24 @@ export default function ControlLotsAndSessionsPage() {
     });
   }
 
-  const effectiveSessions =
-    backendConnected && liveSessions.length > 0
-      ? liveSessions.map((s) => ({
-          id: s.id.slice(0, 8).toUpperCase(),
-          plate: s.plate,
-          customer: s.customerName,
-          smartId: s.smartId,
-          lotName: s.lotName,
-          entryTime: formatShortVnTime(s.entryAt),
-          fee: s.totalFee,
-          state: (s.status === "PAID"
-            ? "PAID_PENDING_EXIT"
-            : s.status === "COMPLETED"
-              ? "EXITED"
-              : s.status === "AWAITING_PAYMENT"
-                ? "AWAITING_PAYMENT"
-                : s.status === "EXCEPTION"
-                  ? "EXCEPTION"
-                  : "ACTIVE") as SessionLifecycleState,
-        }))
-      : INITIAL_SESSIONS;
+  const effectiveSessions = liveSessions.map((s) => ({
+    id: s.id.slice(0, 8).toUpperCase(),
+    plate: s.plate,
+    customer: s.customerName,
+    smartId: s.smartId,
+    lotName: s.lotName,
+    entryTime: formatShortVnTime(s.entryAt),
+    fee: s.totalFee,
+    state: (s.status === "PAID"
+      ? "PAID_PENDING_EXIT"
+      : s.status === "COMPLETED"
+        ? "EXITED"
+        : s.status === "AWAITING_PAYMENT"
+          ? "AWAITING_PAYMENT"
+          : s.status === "EXCEPTION"
+            ? "EXCEPTION"
+            : "ACTIVE") as SessionLifecycleState,
+  }));
 
   const filteredSessions = effectiveSessions.filter((s) => {
     const matchState = filterState === "ALL" || s.state === filterState;
@@ -335,7 +321,7 @@ export default function ControlLotsAndSessionsPage() {
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {lots.map((lot) => {
           const cfg = governanceByLot[lot.id];
-          const isSelected = lot.id === selectedLot.id;
+          const isSelected = selectedLot ? lot.id === selectedLot.id : false;
           return (
             <div
               key={lot.id}
@@ -423,7 +409,7 @@ export default function ControlLotsAndSessionsPage() {
               <label className="flex flex-col gap-1 text-xs">
                 <span className="font-semibold text-primary-navy">Bãi xe đang cấu hình</span>
                 <select
-                  value={selectedLot.id}
+                  value={selectedLot?.id ?? ""}
                   onChange={(e) => handleSelectLot(e.target.value)}
                   aria-label="Chọn bãi xe cần cấu hình"
                   className="min-h-[40px] rounded-md border border-border-strong bg-surface px-3 text-sm text-text-main"

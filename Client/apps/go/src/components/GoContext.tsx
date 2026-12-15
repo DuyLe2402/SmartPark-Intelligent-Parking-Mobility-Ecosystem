@@ -17,8 +17,21 @@ interface GoTransaction {
   type: "TOPUP" | "PAY";
 }
 
+export interface GoActiveSession {
+  id: string;
+  shortCode: string;
+  lotName: string;
+  plate: string;
+  vehicleType: string;
+  entryTime: string;
+  fee: number;
+  status: string;
+}
+
 interface GoStateValue {
   backendConnected: boolean;
+  userFullName: string;
+  userSmartId: string;
   largeText: boolean;
   toggleLargeText: () => void;
   mainBalance: number;
@@ -27,6 +40,7 @@ interface GoStateValue {
   setAutoPay: (v: boolean) => void;
   sessionPaid: boolean;
   activeSessionId: string | null;
+  activeSession: GoActiveSession | null;
   parkingNote: string;
   setParkingNote: (note: string) => void;
   transactions: GoTransaction[];
@@ -40,30 +54,28 @@ interface GoStateValue {
   removeVehicleLive: (vehicleId: string) => Promise<{ ok: boolean; message: string }>;
 }
 
-const INITIAL_TX: GoTransaction[] = [
-  { id: "TX-881", title: "Nạp ví qua VietQR", time: "09/12 19:20", amount: 200000, type: "TOPUP" },
-  { id: "TX-880", title: "Phí gửi xe SmartPark Cầu Giấy", time: "08/12 17:45", amount: -20000, type: "PAY" },
-];
-
 const GoContext = createContext<GoStateValue | null>(null);
 
 export function GoProvider({ children }: { children: ReactNode }) {
   const [backendConnected, setBackendConnected] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [userFullName, setUserFullName] = useState("Đang tải...");
+  const [userSmartId, setUserSmartId] = useState("—");
   const [largeText, setLargeText] = useState(false);
-  const [mainBalance, setMainBalance] = useState(345000);
-  const [bonusBalance, setBonusBalance] = useState(25000);
-  const [autoPay, setAutoPay] = useState(true);
+  const [mainBalance, setMainBalance] = useState(0);
+  const [bonusBalance, setBonusBalance] = useState(0);
+  const [autoPay, setAutoPay] = useState(false);
   const [sessionPaid, setSessionPaid] = useState(false);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
-  const [parkingNote, setParkingNote] = useState("Khu xe máy gần cột B2, đối diện thang máy");
-  const [transactions, setTransactions] = useState<GoTransaction[]>(INITIAL_TX);
+  const [activeSession, setActiveSession] = useState<GoActiveSession | null>(null);
+  const [parkingNote, setParkingNote] = useState("");
+  const [transactions, setTransactions] = useState<GoTransaction[]>([]);
   const [publicLots, setPublicLots] = useState<LiveLotSummary[]>([]);
-  const [vehicles, setVehicles] = useState<LiveGoDashboard["vehicles"]>([
-    { id: "LOCAL-V1", plate: "29B112345", vehicleType: "MOTORBIKE", verified: true, theftLocked: false },
-  ]);
+  const [vehicles, setVehicles] = useState<LiveGoDashboard["vehicles"]>([]);
 
   const applyDashboard = useCallback((data: LiveGoDashboard) => {
+    setUserFullName(data.fullName);
+    setUserSmartId(data.smartId);
     setMainBalance(data.wallet.mainBalance);
     setBonusBalance(data.wallet.bonusBalance);
     setAutoPay(data.wallet.oneTapEnabled);
@@ -71,29 +83,40 @@ export function GoProvider({ children }: { children: ReactNode }) {
     const openSession = data.sessions.find((s) => s.status === "ACTIVE" || s.status === "AWAITING_PAYMENT" || s.status === "PAID");
     if (openSession) {
       setActiveSessionId(openSession.id);
+      setActiveSession({
+        id: openSession.id,
+        shortCode: openSession.id.slice(0, 8).toUpperCase(),
+        lotName: openSession.lotName,
+        plate: openSession.plate,
+        vehicleType: openSession.vehicleType,
+        entryTime: formatShortVnTime(openSession.entryAt),
+        fee: openSession.totalFee,
+        status: openSession.status,
+      });
       setSessionPaid(openSession.status === "PAID");
-      if (openSession.parkingNote) setParkingNote(openSession.parkingNote);
+      setParkingNote(openSession.parkingNote ?? "");
     } else {
       setActiveSessionId(null);
+      setActiveSession(null);
+      setSessionPaid(false);
+      setParkingNote("");
     }
-    if (data.transactions.length > 0) {
-      setTransactions(
-        data.transactions.map((t) => ({
-          id: t.id.slice(0, 8).toUpperCase(),
-          title:
-            t.type === "TOPUP"
-              ? "Nạp ví SmartPark"
-              : t.type === "TOPUP_BONUS"
-                ? "Thưởng nạp ví SmartPark"
-                : t.type === "POSTPAID_CHARGE"
-                  ? "Ghi nhận ví trả sau"
-                  : "Thanh toán phí gửi xe",
-          time: formatShortVnTime(t.createdAt),
-          amount: t.delta,
-          type: t.delta >= 0 ? "TOPUP" : "PAY",
-        }))
-      );
-    }
+    setTransactions(
+      data.transactions.map((t) => ({
+        id: t.id.slice(0, 8).toUpperCase(),
+        title:
+          t.type === "TOPUP"
+            ? "Nạp ví SmartPark"
+            : t.type === "TOPUP_BONUS"
+              ? "Thưởng nạp ví SmartPark"
+              : t.type === "POSTPAID_CHARGE"
+                ? "Ghi nhận ví trả sau"
+                : "Thanh toán phí gửi xe",
+        time: formatShortVnTime(t.createdAt),
+        amount: t.delta,
+        type: t.delta >= 0 ? "TOPUP" : "PAY",
+      }))
+    );
   }, []);
 
   const refreshGoLive = useCallback(
@@ -279,6 +302,8 @@ export function GoProvider({ children }: { children: ReactNode }) {
     <GoContext.Provider
       value={{
         backendConnected,
+        userFullName,
+        userSmartId,
         largeText,
         toggleLargeText,
         mainBalance,
@@ -287,6 +312,7 @@ export function GoProvider({ children }: { children: ReactNode }) {
         setAutoPay,
         sessionPaid,
         activeSessionId,
+        activeSession,
         parkingNote,
         setParkingNote,
         transactions,

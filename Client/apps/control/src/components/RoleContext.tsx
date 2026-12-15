@@ -15,7 +15,7 @@ import {
   type LiveSystemSession,
   type PlatformRole,
 } from "@smartpark/ui";
-import { INITIAL_AUDIT_LOGS, type AuditLogItem } from "@/lib/mock-data";
+import type { AuditLogItem } from "@/lib/mock-data";
 
 const DEV_CONTROL_ACCOUNTS: Record<PlatformRole, { identifier: string; password: string; totpCode: string }> = {
   SYS_ADMIN: { identifier: "admin.dev@smartpark.local", password: "SmartPark@2026", totpCode: "123456" },
@@ -91,7 +91,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
   const [livePartners, setLivePartners] = useState<LivePartnerSummary[]>([]);
   const [liveKycVehicles, setLiveKycVehicles] = useState<LiveKycVehicle[]>([]);
   const [liveMaintenance, setLiveMaintenance] = useState<LiveMaintenanceState | null>(null);
-  const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>(INITIAL_AUDIT_LOGS);
+  const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
 
   const loadWithToken = useCallback(async (token: string) => {
     const [lotsRes, sessRes, postRes, auditRes, custRes, partnerRes, kycRes, maintRes] = await Promise.all([

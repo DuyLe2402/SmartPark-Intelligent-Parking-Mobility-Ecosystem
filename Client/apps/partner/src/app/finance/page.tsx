@@ -6,7 +6,7 @@ import { AlertBanner, KpiCard, formatVnd } from "@smartpark/ui";
 import { PartnerShell } from "@/components/PartnerShell";
 
 export default function PartnerFinancePage() {
-  const [recipientId, setRecipientId] = useState("SP-849201");
+  const [recipientId, setRecipientId] = useState("SP-DRV-0001");
   const [amount, setAmount] = useState(200000);
   const [cashCollected, setCashCollected] = useState(1450000);
   const [topupMsg, setTopupMsg] = useState<string | null>(null);

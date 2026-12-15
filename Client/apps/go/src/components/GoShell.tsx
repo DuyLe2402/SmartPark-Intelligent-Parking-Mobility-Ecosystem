@@ -30,7 +30,7 @@ export function GoShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const { largeText, toggleLargeText } = useGo();
+  const { userFullName, userSmartId, largeText, toggleLargeText } = useGo();
   const isHome = pathname === "/";
 
   return (
@@ -50,8 +50,8 @@ export function GoShell({
               className="h-9 w-9 shrink-0 rounded-lg object-contain ring-1 ring-white/15"
             />
             <div>
-              <div className="text-label-sm text-on-primary-navy/80">Xin chào, Nguyễn Minh An</div>
-              <div className="font-mono text-mono-md text-on-primary-navy">SP-849201</div>
+              <div className="text-label-sm text-on-primary-navy/80">Xin chào, {userFullName}</div>
+              <div className="font-mono text-mono-md text-on-primary-navy">{userSmartId}</div>
             </div>
           </div>
           <div className="flex items-center gap-2">

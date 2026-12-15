@@ -6,7 +6,7 @@ import { Download, Lock, Search, ShieldAlert, Unlock, X } from "lucide-react";
 import { AlertBanner, KpiCard, StatusBadge, formatVnd } from "@smartpark/ui";
 import { ControlShell } from "@/components/ControlShell";
 import { useControlRole } from "@/components/RoleContext";
-import { INITIAL_POSTPAID_ACCOUNTS, type PostpaidAccountItem } from "@/lib/mock-data";
+import type { PostpaidAccountItem } from "@/lib/mock-data";
 
 type FilterStatus = "ALL" | "ACTIVE" | "OVERDUE" | "LOCKED";
 
@@ -17,28 +17,13 @@ interface HistoryEntry {
   detail: string;
 }
 
-const INITIAL_HISTORY: Record<string, HistoryEntry[]> = {
-  "SP-849201": [
-    { id: "H-1", time: "10/12 08:20", actor: "Hệ thống", detail: "Rút tín dụng 25.000 ₫ cho phiên gửi xe tại SmartPark Cầu Giấy" },
-    { id: "H-2", time: "08/12 19:05", actor: "Khách hàng", detail: "Thanh toán tự động hoàn nợ 80.000 ₫ (FIFO)" },
-  ],
-  "SP-612093": [
-    { id: "H-3", time: "09/12 09:00", actor: "Hệ thống", detail: "Gửi thông báo nhắc nợ quá hạn 14 ngày" },
-    { id: "H-4", time: "25/11 17:40", actor: "Hệ thống", detail: "Phát sinh dư nợ 480.000 ₫ — hạn thanh toán 7 ngày" },
-  ],
-  "SP-509112": [
-    { id: "H-5", time: "01/12 08:00", actor: "Hệ thống", detail: "Cảnh báo vượt ngưỡng quá hạn 30 ngày (35 ngày)" },
-    { id: "H-6", time: "05/11 14:15", actor: "Hệ thống", detail: "Tổng dư nợ quá hạn đạt 500.000 ₫" },
-  ],
-};
-
 export default function ControlPostpaidPage() {
   const { role, backendConnected, livePostpaid, appendAuditLog, updatePostpaidLive } = useControlRole();
-  const [accounts, setAccounts] = useState<PostpaidAccountItem[]>(INITIAL_POSTPAID_ACCOUNTS);
-  const [historyMap, setHistoryMap] = useState<Record<string, HistoryEntry[]>>(INITIAL_HISTORY);
+  const [accounts, setAccounts] = useState<PostpaidAccountItem[]>([]);
+  const [historyMap, setHistoryMap] = useState<Record<string, HistoryEntry[]>>({});
   const [query, setQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState<FilterStatus>("ALL");
-  const [selectedId, setSelectedId] = useState<string | null>("SP-849201");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [customLimit, setCustomLimit] = useState<string>("500000");
   const [reason, setReason] = useState<string>("");
   const [feedback, setFeedback] = useState<{ tone: "success" | "error"; text: string } | null>(null);

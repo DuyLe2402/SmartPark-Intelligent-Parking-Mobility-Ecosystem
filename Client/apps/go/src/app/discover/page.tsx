@@ -8,12 +8,6 @@ import { StatusBadge } from "@smartpark/ui";
 import { GoShell } from "@/components/GoShell";
 import { useGo } from "@/components/GoContext";
 
-const FALLBACK_LOTS = [
-  { id: "LOT-CG01", name: "SmartPark Cầu Giấy", sub: "Cách 350m • Thương mại • 5.000 ₫/lượt", available: 24, capacity: 120 },
-  { id: "LOT-AP01", name: "Chung cư mini An Phát", sub: "Cách 650m • Cư dân • 5.000 ₫/lượt", available: 8, capacity: 40 },
-  { id: "LOT-PB01", name: "Bãi Công viên Nghĩa Đô", sub: "Cách 1,1km • Công cộng • 4.000 ₫/lượt", available: 75, capacity: 180 },
-];
-
 const LOT_TYPE_VI: Record<string, string> = {
   COMMERCIAL: "Thương mại",
   MINI_APARTMENT: "Chung cư mini",
@@ -27,16 +21,13 @@ export default function GoDiscoverPage() {
   const { publicLots } = useGo();
   const [query, setQuery] = useState("");
 
-  const lots =
-    publicLots.length > 0
-      ? publicLots.map((l) => ({
-          id: l.id,
-          name: l.name,
-          sub: `${l.address} • ${LOT_TYPE_VI[l.lotType] ?? l.lotType} • Đang gửi ${l.present} / Giữ chỗ ${l.held}`,
-          available: l.available,
-          capacity: l.capacity,
-        }))
-      : FALLBACK_LOTS;
+  const lots = publicLots.map((l) => ({
+    id: l.id,
+    name: l.name,
+    sub: `${l.address} • ${LOT_TYPE_VI[l.lotType] ?? l.lotType} • Đang gửi ${l.present} / Giữ chỗ ${l.held}`,
+    available: l.available,
+    capacity: l.capacity,
+  }));
 
   const filtered = lots.filter(
     (l) =>
@@ -59,6 +50,13 @@ export default function GoDiscoverPage() {
       </label>
 
       <div className="flex flex-col gap-3">
+        {filtered.length === 0 ? (
+          <p className="rounded-xl border border-border-default bg-surface p-5 text-center text-sm text-text-secondary">
+            {publicLots.length === 0
+              ? "Đang tải danh sách bãi xe từ PostgreSQL..."
+              : "Không tìm thấy bãi xe phù hợp với từ khóa của bạn."}
+          </p>
+        ) : null}
         {filtered.map((lot) => (
           <article
             key={lot.id}

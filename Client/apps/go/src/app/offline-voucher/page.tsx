@@ -3,6 +3,7 @@
 // SRS Traceability: U16 (Offline Backup Exit Voucher — 4 states)
 import { useState } from "react";
 import { GoShell } from "@/components/GoShell";
+import { useGo } from "@/components/GoContext";
 
 type VoucherState = "valid" | "unavailable" | "expired" | "used";
 
@@ -30,8 +31,10 @@ const VOUCHER_META: Record<VoucherState, { badge: string; cls: string; desc: str
 };
 
 export default function GoOfflineVoucherPage() {
+  const { activeSession, userSmartId } = useGo();
   const [state, setState] = useState<VoucherState>("valid");
   const meta = VOUCHER_META[state];
+  const voucherCode = activeSession ? `OFF-${activeSession.shortCode}` : `OFF-${userSmartId}`;
 
   return (
     <GoShell
@@ -68,12 +71,16 @@ export default function GoOfflineVoucherPage() {
         <span data-testid="offline-badge" className={`rounded-sm px-3 py-1 font-label text-label-sm ${meta.cls}`}>
           {meta.badge}
         </span>
-        <div className="font-mono text-mono-lg text-text-main">29-B1 123.45 • #SES-901</div>
+        <div className="font-mono text-mono-lg text-text-main">
+          {activeSession ? `${activeSession.plate} • #${activeSession.shortCode}` : "Chưa có phiên gửi đang hoạt động"}
+        </div>
         <div className="text-body-sm text-text-secondary">
-          SmartPark Cầu Giấy • Hiệu lực đến 11:15 (10/12/2026)
+          {activeSession
+            ? `${activeSession.lotName} • Vào lúc ${activeSession.entryTime}`
+            : "Phiếu sẽ tự động đồng bộ khi xe đi qua cổng vào"}
         </div>
         <div className="w-full rounded-xl border border-border-strong bg-surface-bg p-4 font-mono text-page-title tracking-widest text-primary-navy">
-          OFF-849-201
+          {voucherCode}
         </div>
         <p className="text-body-sm text-text-secondary">{meta.desc}</p>
       </section>

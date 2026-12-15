@@ -90,8 +90,8 @@ export function PartnerShell({
 
   return (
     <div className="flex min-h-screen bg-surface-bg text-text-main pb-20 lg:pb-0">
-      {/* SHELL C: PARTNER DESKTOP SIDEBAR (280px) */}
-      <aside className="hidden min-h-screen w-[280px] shrink-0 flex-col border-r border-border-default bg-primary-navy text-on-primary-navy lg:flex">
+      {/* SHELL C: PARTNER DESKTOP SIDEBAR (280px — pinned to viewport) */}
+      <aside className="sticky top-0 hidden h-screen w-[280px] shrink-0 flex-col overflow-hidden border-r border-border-default bg-primary-navy text-on-primary-navy lg:flex">
         <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
           <Link href="/" className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}

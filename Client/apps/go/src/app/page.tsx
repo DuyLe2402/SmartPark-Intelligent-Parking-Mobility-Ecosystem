@@ -19,8 +19,9 @@ import { GoShell } from "@/components/GoShell";
 import { useGo } from "@/components/GoContext";
 
 export default function GoHomePage() {
-  const { mainBalance, bonusBalance, sessionPaid } = useGo();
+  const { mainBalance, bonusBalance, sessionPaid, activeSession, vehicles } = useGo();
   const [homeState, setHomeState] = useState<"active" | "idle">("active");
+  const primaryPlate = activeSession?.plate ?? vehicles[0]?.plate ?? "Chưa đăng ký xe";
 
   return (
     <GoShell>
@@ -84,7 +85,7 @@ export default function GoHomePage() {
         <div className="flex flex-col gap-1">
           <h2 className="font-title text-section-title">SmartPass vào/ra bãi</h2>
           <p className="text-body-sm text-on-brand-yellow/90">
-            29-B1 123.45 • Đưa mã QR cho bảo vệ hoặc cổng
+            {primaryPlate} • Đưa mã QR cho bảo vệ hoặc cổng
           </p>
           <span className="mt-1 inline-flex items-center gap-1 font-label text-label-md underline">
             Mở mã QR ngay <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -96,20 +97,22 @@ export default function GoHomePage() {
       </Link>
 
       {/* Active vs Idle Session Card */}
-      {homeState === "active" ? (
+      {homeState === "active" && activeSession ? (
         <section className="flex flex-col gap-3 rounded-xl border border-action-blue bg-surface p-4">
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="text-label-sm font-semibold text-action-blue">
-                {sessionPaid ? "ĐÃ THANH TOÁN • CHỜ RA CỔNG" : "ĐANG GỬI XE • 02h 30m"}
+                {sessionPaid ? "ĐÃ THANH TOÁN • CHỜ RA CỔNG" : `ĐANG GỬI XE • #${activeSession.shortCode}`}
               </span>
-              <h3 className="font-title text-card-title text-text-main">SmartPark Cầu Giấy</h3>
-              <p className="text-body-sm text-text-secondary">Vào lúc 08:15 • Biển số 29-B1 123.45</p>
+              <h3 className="font-title text-card-title text-text-main">{activeSession.lotName}</h3>
+              <p className="text-body-sm text-text-secondary">
+                Vào lúc {activeSession.entryTime} • Biển số {activeSession.plate}
+              </p>
             </div>
             <div className="text-right">
               <span className="block text-label-sm text-text-secondary">Phí tạm tính</span>
               <span className="font-mono text-mono-lg tabular-nums text-action-blue">
-                {sessionPaid ? "0 ₫" : "25.000 ₫"}
+                {sessionPaid ? "0 ₫" : formatVnd(activeSession.fee)}
               </span>
             </div>
           </div>

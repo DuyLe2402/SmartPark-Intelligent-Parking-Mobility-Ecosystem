@@ -15,15 +15,9 @@ interface KycVehicleItem {
   status: "PENDING" | "APPROVED" | "REJECTED";
 }
 
-const INITIAL_KYC: KycVehicleItem[] = [
-  { id: "KYC-301", smartId: "SP-849201", owner: "Nguyễn Minh An", plate: "29-B1 123.45", vehicleType: "Xe máy", status: "APPROVED" },
-  { id: "KYC-302", smartId: "SP-612093", owner: "Vũ Thị Lan", plate: "30G-882.19", vehicleType: "Ô tô 5 chỗ", status: "PENDING" },
-  { id: "KYC-303", smartId: "SP-509112", owner: "Đỗ Hoàng Nam", plate: "30H-109.22", vehicleType: "Ô tô 7 chỗ", status: "PENDING" },
-];
-
 export default function ControlCustomersPage() {
   const { role, backendConnected, liveKycVehicles, appendAuditLog, reviewKycVehicleLive } = useControlRole();
-  const [items, setItems] = useState<KycVehicleItem[]>(INITIAL_KYC);
+  const [items, setItems] = useState<KycVehicleItem[]>([]);
   const [msg, setMsg] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
