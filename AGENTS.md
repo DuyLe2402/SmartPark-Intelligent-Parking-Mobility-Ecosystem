@@ -50,5 +50,6 @@ If a skill does not exist or does not apply to a task, skip it honestly — neve
 - **Code & Design Integrity:** Never weaken tests, disable ESLint/TypeScript, use unsafe type assertions, remove existing functionality, change approved architecture, or delete/regenerate original Stitch V22 screens without authorization.
 - **Git & Security Safety:** Always review `git diff` before finishing any task. Never expose credentials, tokens, cookies, or signed URLs. Never run `git reset --hard`, `git push --force`, delete branches, auto-commit, auto-merge into `main`, push, or deploy to production without explicit permission.
 
-## 5. Session Handoff
-Use synthetic data only. Report actual commands, results, source IDs, and evidence paths. Update `Docs/agent/STATE.md` before ending every session.
+## 5. Communication, Language & Session Handoff
+- **Ngôn ngữ bắt buộc (Tiếng Việt):** Toàn bộ nội dung trao đổi với người dùng — bao gồm báo cáo, giải thích, câu hỏi làm rõ, nút chọn (`ask_question`), thông báo xác nhận trước khi thực hiện lệnh và **lời hỏi xác nhận trước khi commit / push / submit** — phải viết bằng **tiếng Việt** rõ ràng, dễ hiểu.
+- **Session Handoff:** Use synthetic data only. Report actual commands, results, source IDs, and evidence paths. Update `Docs/agent/STATE.md` before ending every session.
