@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDownCircle,
@@ -46,11 +46,18 @@ const MOBILE_BOTTOM_NAV = [
   { href: "/settings", label: "Thêm", icon: Menu },
 ];
 
-const PARTNER_PROFILES: Record<PartnerRole, { initials: string; name: string; label: string }> = {
-  OWNER: { initials: "LV", name: "Lê Văn Hùng", label: "Chủ bãi xe" },
-  MANAGER: { initials: "NT", name: "Nguyễn Thị Lan", label: "Quản lý bãi" },
-  GUARD: { initials: "PT", name: "Phạm Tuấn Kiệt", label: "Nhân viên trực cổng" },
+const ROLE_LABELS: Record<PartnerRole, string> = {
+  OWNER: "Chủ bãi xe",
+  MANAGER: "Quản lý bãi",
+  GUARD: "Bảo vệ trực cổng",
 };
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "SP";
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return (parts[0]![0]! + parts[parts.length - 1]![0]!).toUpperCase();
+}
 
 export function PartnerShell({
   title,
@@ -62,9 +69,10 @@ export function PartnerShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const {
     role,
-    setRole,
+    currentUser,
     lots,
     selectedLotId,
     setSelectedLotId,
@@ -72,6 +80,7 @@ export function PartnerShell({
     offlineMode,
     offlineQueueCount,
     recordVehicleEntry,
+    logoutPartner,
   } = usePartner();
 
   const [entryModalOpen, setEntryModalOpen] = useState(false);
@@ -79,8 +88,15 @@ export function PartnerShell({
   const [vehicleType, setVehicleType] = useState("Xe máy");
   const [entryFeedback, setEntryFeedback] = useState<{ ok: boolean; message: string } | null>(null);
 
-  const profile = PARTNER_PROFILES[role];
+  const displayName = currentUser?.fullName ?? "Chưa đăng nhập";
+  const displayInitials = getInitials(displayName);
+  const roleLabel = ROLE_LABELS[role];
   const currentNav = PARTNER_NAV.find((n) => n.href === pathname);
+
+  async function handleLogout() {
+    await logoutPartner();
+    router.push("/login");
+  }
 
   function handleQuickEntry(e: FormEvent) {
     e.preventDefault();
@@ -137,20 +153,24 @@ export function PartnerShell({
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-white/10 p-4">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-yellow font-label text-label-md text-on-brand-yellow">
-              {profile.initials}
+              {displayInitials}
             </div>
             <div className="min-w-0">
-              <div className="truncate text-label-md text-on-primary-navy">{profile.name}</div>
-              <div className="truncate text-label-sm text-on-primary-navy/75">{profile.label}</div>
+              <div className="truncate text-label-md text-on-primary-navy">{displayName}</div>
+              <div className="truncate text-label-sm text-on-primary-navy/75">
+                {roleLabel} {currentUser?.smartId ? `• ${currentUser.smartId}` : ""}
+              </div>
             </div>
           </div>
-          <Link
-            href="/login"
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
             aria-label="Đăng xuất Partner"
+            title="Đăng xuất để đổi tài khoản bãi khác"
             className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-sm text-on-primary-navy/80 hover:bg-primary-navy-hover hover:text-white"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </button>
         </div>
       </aside>
 
@@ -195,19 +215,11 @@ export function PartnerShell({
               )}
             </span>
 
-            <label className="inline-flex items-center gap-1.5 rounded-sm bg-primary-tint px-3 py-1.5 text-label-sm text-on-primary-tint">
-              <span className="hidden sm:inline">Vai trò:</span>
-              <select
-                aria-label="Chọn vai trò nhân sự bãi"
-                value={role}
-                onChange={(e) => setRole(e.target.value as PartnerRole)}
-                className="cursor-pointer bg-transparent font-semibold text-on-primary-tint focus:outline-none"
-              >
-                <option value="OWNER">Chủ bãi xe</option>
-                <option value="MANAGER">Quản lý bãi</option>
-                <option value="GUARD">Bảo vệ trực cổng</option>
-              </select>
-            </label>
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary-tint px-3 py-1.5 text-label-sm text-on-primary-tint">
+              <span className="hidden sm:inline">Quyền tại bãi này:</span>
+              <strong className="font-semibold">{roleLabel}</strong>
+              <span className="text-xs opacity-75">({lots.length} bãi được cấp quyền)</span>
+            </span>
           </div>
 
           <div className="flex items-center gap-2.5">

@@ -475,8 +475,8 @@ class BackendSecurityAndContractIntegrationTest {
         seedRunner.run(null);
         Integer seededUsers = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM users", Integer.class);
         Integer seededLots = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM lots", Integer.class);
-        assertThat(seededUsers).isEqualTo(4);
-        assertThat(seededLots).isEqualTo(2);
+        assertThat(seededUsers).isEqualTo(14);
+        assertThat(seededLots).isEqualTo(6);
     }
 
     private String loginAndGetToken(String identifier, String password, String portal, String totpCode) throws Exception {

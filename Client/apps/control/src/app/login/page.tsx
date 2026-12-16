@@ -9,18 +9,19 @@ import { AlertBanner } from "@smartpark/ui";
 import { useControlRole } from "@/components/RoleContext";
 
 const ROLE_EMAILS: Record<PlatformRole, string> = {
-  SYS_ADMIN: "nam.tran@smartpark.vn",
-  SYS_ACCOUNTANT: "ha.pham@smartpark.vn",
-  SYS_SUPPORT: "tam.nguyen@smartpark.vn",
+  SYS_ADMIN: "admin.dev@smartpark.local",
+  SYS_ACCOUNTANT: "accountant.dev@smartpark.local",
+  SYS_SUPPORT: "support.dev@smartpark.local",
 };
 
 export default function ControlLoginPage() {
   const router = useRouter();
-  const { setRole } = useControlRole();
+  const { loginWithCredentials } = useControlRole();
   const [selectedRole, setSelectedRole] = useState<PlatformRole>("SYS_ADMIN");
-  const [email, setEmail] = useState("nam.tran@smartpark.vn");
-  const [password, setPassword] = useState("");
-  const [otp, setOtp] = useState("482910");
+  const [email, setEmail] = useState("admin.dev@smartpark.local");
+  const [password, setPassword] = useState("SmartPark@2026");
+  const [otp, setOtp] = useState("123456");
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [forgotOpen, setForgotOpen] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
@@ -31,7 +32,7 @@ export default function ControlLoginPage() {
     setEmail(ROLE_EMAILS[nextRole]);
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!email.trim() || !email.includes("@")) {
       setError("Vui lòng nhập email công vụ hợp lệ.");
@@ -47,9 +48,20 @@ export default function ControlLoginPage() {
       return;
     }
     setError(null);
-    setRole(selectedRole);
-    if (selectedRole === "SYS_ACCOUNTANT") router.push("/finance");
-    else if (selectedRole === "SYS_SUPPORT") router.push("/support");
+    setSubmitting(true);
+    const res = await loginWithCredentials({
+      identifier: email.trim(),
+      password,
+      totpCode: cleanOtp,
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      setError(res.message);
+      return;
+    }
+    const targetRole = res.role ?? selectedRole;
+    if (targetRole === "SYS_ACCOUNTANT") router.push("/finance");
+    else if (targetRole === "SYS_SUPPORT") router.push("/support");
     else router.push("/");
   }
 
@@ -146,10 +158,11 @@ export default function ControlLoginPage() {
 
           <button
             type="submit"
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-primary-navy px-5 py-3 font-label text-label-lg text-on-primary-navy hover:bg-primary-navy-hover"
+            disabled={submitting}
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-primary-navy px-5 py-3 font-label text-label-lg text-on-primary-navy hover:bg-primary-navy-hover disabled:opacity-60"
           >
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            <span>Đăng nhập Control</span>
+            <span>{submitting ? "Đang xác thực..." : "Đăng nhập Control"}</span>
           </button>
         </form>
 

@@ -16,8 +16,14 @@ export interface ApiResult<T> {
 export interface AuthLoginResponse {
   accessToken: string;
   tokenType: string;
-  expiresInSeconds: number;
-  user: {
+  expiresIn?: number;
+  expiresInSeconds?: number;
+  userId?: string;
+  smartId?: string;
+  fullName?: string;
+  portal?: string;
+  roles?: Array<{ role: string; lotId: string | null }>;
+  user?: {
     id: string;
     smartId: string;
     fullName: string;
@@ -346,6 +352,86 @@ export interface LiveStaffMember {
   phone: string;
   role: "OWNER" | "MANAGER" | "GUARD";
   status: "ACTIVE" | "SUSPENDED" | "REVOKED";
+  mustChangePassword?: boolean;
+}
+
+export interface LivePartnerSettlementSummary {
+  settlementId: string;
+  periodStart: string;
+  periodEnd: string;
+  grossAmount: number;
+  commissionAmount: number;
+  netPayoutAmount: number;
+  status: string;
+  transferRef: string | null;
+  paidAt: string | null;
+}
+
+export interface LiveAssistedTopupHistoryItem {
+  paymentId: string;
+  createdAt: string;
+  recipientSmartId: string;
+  recipientName: string;
+  amount: number;
+  operatorName: string;
+  code: string;
+}
+
+export interface LiveAssistedTopupResponse {
+  paymentId: string;
+  topupOrderId: string;
+  orderCode: string;
+  recipientSmartId: string;
+  recipientName: string;
+  amount: number;
+  newMainBalance: number;
+  idempotentReplay: boolean;
+}
+
+export interface LivePartnerFinanceOverview {
+  lotId: string;
+  parkingRevenueVnd: number;
+  residentRevenueVnd: number;
+  assistedTopupCashVnd: number;
+  pendingSettlementVnd: number;
+  paidSettlementVnd: number;
+  settlements: LivePartnerSettlementSummary[];
+  recentAssistedTopups: LiveAssistedTopupHistoryItem[];
+}
+
+export interface LivePartnerDevice {
+  id: string;
+  name: string;
+  gateCode: string;
+  connectionType: string;
+  status: "ACTIVE" | "DEGRADED" | "MAINTENANCE" | "OFFLINE";
+  latencyMs: number | null;
+  telemetryMode: string;
+  pendingCommand: string | null;
+  lastHeartbeatAt: string | null;
+  lastSeenAt: string | null;
+}
+
+export interface LivePartnerDevicesOverview {
+  lotId: string;
+  totalDevices: number;
+  onlineDevices: number;
+  warningDevices: number;
+  openIncidents: number;
+  hasLiveHardwareTelemetry: boolean;
+  devices: LivePartnerDevice[];
+}
+
+export interface LivePartnerSupportTicket {
+  id: string;
+  code: string;
+  createdAt: string;
+  requesterName: string;
+  subject: string;
+  status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED";
+  latestMessage: string | null;
+  messageCount: number;
+  closedAt: string | null;
 }
 
 export interface LivePartnerLot {
@@ -375,6 +461,18 @@ export interface LivePartnerSession {
   totalFee: number;
   status: "ACTIVE" | "AWAITING_PAYMENT" | "PAID" | "COMPLETED" | "EXCEPTION" | "CANCELLED";
   parkingNote: string | null;
+  ticketQrCode?: string | null;
+  theftLocked?: boolean;
+  requiresSmartPassQr?: boolean;
+  exitQrVerified?: boolean;
+}
+
+export interface LiveSmartPassQrResponse {
+  qrToken: string;
+  smartId: string;
+  issuedAt: string;
+  expiresAt: string;
+  ttlSeconds: number;
 }
 
 export interface LiveCapabilitiesResponse {
@@ -452,6 +550,7 @@ export async function smartParkFetch<T>(
     method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
     token?: string | null;
     ifMatch?: string | null;
+    idempotencyKey?: string | null;
     body?: unknown;
   } = {}
 ): Promise<ApiResult<T>> {
@@ -465,6 +564,9 @@ export async function smartParkFetch<T>(
   if (options.ifMatch) {
     headers["If-Match"] = options.ifMatch;
   }
+  if (options.idempotencyKey) {
+    headers["Idempotency-Key"] = options.idempotencyKey;
+  }
 
   try {
     const cleanPath = path.startsWith("/") ? path.slice(1) : path;
@@ -472,6 +574,7 @@ export async function smartParkFetch<T>(
       method: options.method ?? "GET",
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      credentials: "include",
       cache: "no-store",
     });
 

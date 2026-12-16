@@ -1,6 +1,6 @@
 "use client";
 
-// SRS Traceability: U19 (Napthe.vn-style 4-step Quick Top-Up), Policy D01 Sandbox
+// SRS Traceability: U19 (Napthe.vn-style Quick Top-Up with Idempotency-Key & Server Bonus), Policy D01 Sandbox
 import Link from "next/link";
 import { useState } from "react";
 import { AlertBanner, formatVnd } from "@smartpark/ui";
@@ -17,12 +17,15 @@ const PACKAGES = [
 export default function GoTopupPage() {
   const { topupWallet } = useGo();
   const [selected, setSelected] = useState(PACKAGES[1]!);
-  const [method, setMethod] = useState("VietQR");
-  const [done, setDone] = useState(false);
+  const [method, setMethod] = useState("VIETQR");
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
 
-  function handleConfirm() {
-    topupWallet(selected.amount, selected.bonus);
-    setDone(true);
+  async function handleConfirm() {
+    setSubmitting(true);
+    const res = await topupWallet(selected.amount, method);
+    setSubmitting(false);
+    setFeedback(res);
   }
 
   return (
@@ -32,13 +35,17 @@ export default function GoTopupPage() {
       backHref="/wallet"
       showBottomNav={false}
     >
-      {done ? (
-        <AlertBanner tone="success" title="Nạp tiền thành công">
-          Đã cộng {formatVnd(selected.amount)} vào ví chính
-          {selected.bonus > 0 ? ` và thưởng ${formatVnd(selected.bonus)}` : ""}.{" "}
-          <Link href="/wallet" className="font-semibold underline">
-            Xem số dư ví →
-          </Link>
+      {feedback ? (
+        <AlertBanner
+          tone={feedback.ok ? "success" : "error"}
+          title={feedback.ok ? "Nạp tiền thành công" : "Nạp tiền thất bại"}
+        >
+          {feedback.message}{" "}
+          {feedback.ok ? (
+            <Link href="/wallet" className="font-semibold underline">
+              Xem số dư ví →
+            </Link>
+          ) : null}
         </AlertBanner>
       ) : null}
 
@@ -53,7 +60,7 @@ export default function GoTopupPage() {
                 type="button"
                 onClick={() => {
                   setSelected(pkg);
-                  setDone(false);
+                  setFeedback(null);
                 }}
                 className={`flex min-h-[76px] flex-col items-start justify-center rounded-xl border p-3 text-left ${
                   active
@@ -74,18 +81,22 @@ export default function GoTopupPage() {
       <section className="flex flex-col gap-3 rounded-xl border border-border-default bg-surface p-4">
         <h2 className="font-title text-card-title">2. Kênh thanh toán</h2>
         <div className="flex flex-wrap gap-2">
-          {["VietQR", "Thẻ ATM / Nội địa", "Thẻ cào SmartPark"].map((m) => (
+          {[
+            { code: "VIETQR", label: "VietQR" },
+            { code: "ATM_LOCAL", label: "Thẻ ATM / Nội địa" },
+            { code: "SCRATCH_CARD", label: "Thẻ cào SmartPark" },
+          ].map((m) => (
             <button
-              key={m}
+              key={m.code}
               type="button"
-              onClick={() => setMethod(m)}
+              onClick={() => setMethod(m.code)}
               className={`min-h-[44px] rounded-lg border px-3.5 text-label-sm ${
-                method === m
+                method === m.code
                   ? "border-primary-navy bg-primary-navy text-white"
                   : "border-border-strong bg-surface text-text-main"
               }`}
             >
-              {m}
+              {m.label}
             </button>
           ))}
         </div>
@@ -93,10 +104,11 @@ export default function GoTopupPage() {
 
       <button
         type="button"
-        onClick={handleConfirm}
-        className="min-h-[52px] rounded-xl bg-action-blue font-title text-card-title text-on-action-blue"
+        disabled={submitting}
+        onClick={() => void handleConfirm()}
+        className="min-h-[52px] rounded-xl bg-action-blue font-title text-card-title text-on-action-blue disabled:opacity-60"
       >
-        Xác nhận nạp {formatVnd(selected.amount)} ({method})
+        {submitting ? "Đang xử lý giao dịch..." : `Xác nhận nạp ${formatVnd(selected.amount)}`}
       </button>
     </GoShell>
   );

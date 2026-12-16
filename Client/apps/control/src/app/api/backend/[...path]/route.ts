@@ -12,7 +12,7 @@ async function proxyRequest(
   const targetUrl = `${BACKEND_BASE}/${targetPath}${search}`;
 
   const forwardHeaders = new Headers();
-  for (const name of ["authorization", "content-type", "if-match", "idempotency-key", "x-request-id"]) {
+  for (const name of ["authorization", "content-type", "if-match", "idempotency-key", "x-request-id", "cookie"]) {
     const val = request.headers.get(name);
     if (val) forwardHeaders.set(name, val);
   }
@@ -35,6 +35,10 @@ async function proxyRequest(
     if (etag) resHeaders.set("ETag", etag);
     const reqId = upstream.headers.get("x-request-id");
     if (reqId) resHeaders.set("X-Request-Id", reqId);
+    const setCookie = upstream.headers.get("set-cookie");
+    if (setCookie) {
+      resHeaders.set("Set-Cookie", setCookie.replace(/Path=\/api\/v1\/auth/gi, "Path=/api/backend/api/v1/auth"));
+    }
 
     return new NextResponse(respText, { status: upstream.status, headers: resHeaders });
   } catch {

@@ -8,11 +8,20 @@ import com.smartpark.common.domain.RoleName;
 import com.smartpark.common.security.SmartParkPrincipal;
 import com.smartpark.common.security.TenantAuthorizationService;
 import com.smartpark.modules.audit.application.AuditService;
-import com.smartpark.modules.control.application.DeviceMonitoringService;
-import com.smartpark.modules.control.application.MarketingLoyaltyService;
-import com.smartpark.modules.control.application.PaymentConfigurationService;
-import com.smartpark.modules.control.application.PlatformPolicyService;
-import com.smartpark.modules.control.application.SupportDisputeService;
+import com.smartpark.modules.control.marketing.MarketingLoyaltyService;
+import com.smartpark.modules.control.marketing.dto.request.CreateCampaignRequest;
+import com.smartpark.modules.control.monitoring.DeviceMonitoringService;
+import com.smartpark.modules.control.monitoring.dto.request.DeviceActionRequest;
+import com.smartpark.modules.control.payment.PaymentConfigurationService;
+import com.smartpark.modules.control.payment.dto.common.PaymentGatewayConfig;
+import com.smartpark.modules.control.payment.dto.common.TopupDenominationConfig;
+import com.smartpark.modules.control.payment.dto.request.UpdatePaymentConfigRequest;
+import com.smartpark.modules.control.policy.PlatformPolicyService;
+import com.smartpark.modules.control.policy.dto.request.UpdatePlatformPoliciesRequest;
+import com.smartpark.modules.control.policy.dto.response.PlatformPoliciesDto;
+import com.smartpark.modules.control.support.SupportDisputeService;
+import com.smartpark.modules.control.support.dto.request.CreateDisputeRequest;
+import com.smartpark.modules.control.support.dto.request.UpdateDisputeRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -67,9 +76,9 @@ class ControlDomainServicesUnitTest {
 
         // Negative fee rejected
         assertThatThrownBy(() -> service.updatePaymentConfig(
-                new PaymentConfigurationService.UpdatePaymentConfigRequest(
-                        List.of(new PaymentConfigurationService.PaymentGatewayConfig("VIETQR", "VietQR", true, -1.0, "")),
-                        List.of(new PaymentConfigurationService.TopupDenominationConfig(50000, 50000, 0, 50, "—", true)),
+                new UpdatePaymentConfigRequest(
+                        List.of(new PaymentGatewayConfig("VIETQR", "VietQR", true, -1.0, "")),
+                        List.of(new TopupDenominationConfig(50000, 50000, 0, 50, "—", true)),
                         null,
                         "Test phí âm"
                 ),
@@ -80,12 +89,12 @@ class ControlDomainServicesUnitTest {
 
         // Duplicate gateway code rejected
         assertThatThrownBy(() -> service.updatePaymentConfig(
-                new PaymentConfigurationService.UpdatePaymentConfigRequest(
+                new UpdatePaymentConfigRequest(
                         List.of(
-                                new PaymentConfigurationService.PaymentGatewayConfig("VIETQR", "VietQR 1", true, 0.0, ""),
-                                new PaymentConfigurationService.PaymentGatewayConfig("vietqr", "VietQR 2", true, 0.5, "")
+                                new PaymentGatewayConfig("VIETQR", "VietQR 1", true, 0.0, ""),
+                                new PaymentGatewayConfig("vietqr", "VietQR 2", true, 0.5, "")
                         ),
-                        List.of(new PaymentConfigurationService.TopupDenominationConfig(50000, 50000, 0, 50, "—", true)),
+                        List.of(new TopupDenominationConfig(50000, 50000, 0, 50, "—", true)),
                         null,
                         "Test trùng mã cổng"
                 ),
@@ -96,9 +105,9 @@ class ControlDomainServicesUnitTest {
 
         // Bonus > pay rejected
         assertThatThrownBy(() -> service.updatePaymentConfig(
-                new PaymentConfigurationService.UpdatePaymentConfigRequest(
-                        List.of(new PaymentConfigurationService.PaymentGatewayConfig("VIETQR", "VietQR", true, 0.0, "")),
-                        List.of(new PaymentConfigurationService.TopupDenominationConfig(50000, 50000, 60000, 50, "—", true)),
+                new UpdatePaymentConfigRequest(
+                        List.of(new PaymentGatewayConfig("VIETQR", "VietQR", true, 0.0, "")),
+                        List.of(new TopupDenominationConfig(50000, 50000, 60000, 50, "—", true)),
                         null,
                         "Test thưởng lớn hơn mệnh giá"
                 ),
@@ -126,7 +135,7 @@ class ControlDomainServicesUnitTest {
         );
 
         when(jdbcTemplate.queryForList(anyString(), any(Object[].class))).thenReturn(List.of());
-        PlatformPolicyService.PlatformPoliciesDto defaults = service.getPlatformPolicies();
+        PlatformPoliciesDto defaults = service.getPlatformPolicies();
         assertThat(defaults.commissionRatePercent()).isEqualTo(2.0);
         assertThat(defaults.defaultHoldMinutes()).isEqualTo(30);
         assertThat(defaults.defaultPostpaidLimitVnd()).isEqualTo(500_000L);
@@ -134,7 +143,7 @@ class ControlDomainServicesUnitTest {
 
         // Out-of-bounds commission rejected
         assertThatThrownBy(() -> service.updatePlatformPolicies(
-                new PlatformPolicyService.UpdatePlatformPoliciesRequest(45.0, 30, 500000, 7, false, "", null, "Test vượt ngưỡng"),
+                new UpdatePlatformPoliciesRequest(45.0, 30, 500000, 7, false, "", null, "Test vượt ngưỡng"),
                 null
         )).isInstanceOf(ApiException.class)
                 .extracting(e -> ((ApiException) e).errorCode())
@@ -157,7 +166,7 @@ class ControlDomainServicesUnitTest {
         MarketingLoyaltyService service = new MarketingLoyaltyService(jdbcTemplate, authService, auditService, FIXED_CLOCK);
 
         assertThatThrownBy(() -> service.createCampaign(
-                new MarketingLoyaltyService.CreateCampaignRequest(
+                new CreateCampaignRequest(
                         "BADPCT", "Giảm quá 100%", "SmartPark", "PERCENT", 150, 50000L, 100, null, null, 30
                 )
         )).isInstanceOf(ApiException.class)
@@ -165,7 +174,7 @@ class ControlDomainServicesUnitTest {
                 .isEqualTo(ErrorCode.VALIDATION_ERROR);
 
         assertThatThrownBy(() -> service.createCampaign(
-                new MarketingLoyaltyService.CreateCampaignRequest(
+                new CreateCampaignRequest(
                         "BADTIME", "Thời gian ngược", "SmartPark", "FIXED_VND", 10000, 10000L, 100,
                         NOW.plusSeconds(3600), NOW, null
                 )
@@ -179,7 +188,7 @@ class ControlDomainServicesUnitTest {
         SupportDisputeService service = new SupportDisputeService(jdbcTemplate, authService, auditService);
 
         assertThatThrownBy(() -> service.createDispute(
-                new SupportDisputeService.CreateDisputeRequest("   ", null, "Thiếu SmartID", "Chi tiết")
+                new CreateDisputeRequest("   ", null, "Thiếu SmartID", "Chi tiết")
         )).isInstanceOf(ApiException.class)
                 .extracting(e -> ((ApiException) e).errorCode())
                 .isEqualTo(ErrorCode.VALIDATION_ERROR);
@@ -191,7 +200,7 @@ class ControlDomainServicesUnitTest {
         )));
         assertThatThrownBy(() -> service.updateDispute(
                 ticketId,
-                new SupportDisputeService.UpdateDisputeRequest("OPEN", "Mở lại phiếu đã đóng")
+                new UpdateDisputeRequest("OPEN", "Mở lại phiếu đã đóng")
         )).isInstanceOf(ApiException.class)
                 .extracting(e -> ((ApiException) e).errorCode())
                 .isEqualTo(ErrorCode.VALIDATION_ERROR);
@@ -203,7 +212,7 @@ class ControlDomainServicesUnitTest {
 
         assertThatThrownBy(() -> service.performDeviceAction(
                 UUID.randomUUID(),
-                new DeviceMonitoringService.DeviceActionRequest("FAKE_ACTIVE", "Thử trạng thái không hợp lệ")
+                new DeviceActionRequest("FAKE_ACTIVE", "Thử trạng thái không hợp lệ")
         )).isInstanceOf(ApiException.class)
                 .extracting(e -> ((ApiException) e).errorCode())
                 .isEqualTo(ErrorCode.VALIDATION_ERROR);

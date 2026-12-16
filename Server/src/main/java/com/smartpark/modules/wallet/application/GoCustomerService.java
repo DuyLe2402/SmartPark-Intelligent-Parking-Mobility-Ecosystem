@@ -5,25 +5,45 @@ import com.smartpark.common.api.ErrorCode;
 import com.smartpark.common.domain.VehicleType;
 import com.smartpark.common.security.SmartParkPrincipal;
 import com.smartpark.common.security.TenantAuthorizationService;
+import com.smartpark.common.security.TokenHasher;
 import com.smartpark.modules.audit.application.AuditService;
 import com.smartpark.modules.parking.application.ParkingOccupancyQueryPort;
+import com.smartpark.modules.wallet.dto.request.AddVehicleRequest;
+import com.smartpark.modules.wallet.dto.request.CreateReservationRequest;
+import com.smartpark.modules.wallet.dto.request.ToggleAutoPayRequest;
+import com.smartpark.modules.wallet.dto.request.ToggleTheftLockRequest;
+import com.smartpark.modules.wallet.dto.request.TopupWalletRequest;
+import com.smartpark.modules.wallet.dto.request.UpdateParkingNoteRequest;
+import com.smartpark.modules.wallet.dto.response.CustomerSessionDto;
+import com.smartpark.modules.wallet.dto.response.GoDashboardResponse;
+import com.smartpark.modules.wallet.dto.response.ReservationDto;
+import com.smartpark.modules.wallet.dto.response.SmartPassQrResponse;
+import com.smartpark.modules.wallet.dto.response.VehicleItemDto;
+import com.smartpark.modules.wallet.dto.response.WalletSummaryDto;
+import com.smartpark.modules.wallet.dto.response.WalletTxnDto;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
 /**
- * Live SmartPark Go customer wallet, session payment, and capacity-hold reservation service (SRS BE-05, BE-06, BE-08).
+ * Live SmartPark Go customer wallet, session payment, SmartPass QR, and capacity-hold reservation service
+ * (SRS BE-05, BE-06, BE-08, FR-M1-08, FR-M3-04).
  */
 @Service
 public class GoCustomerService {
+
+    private static final SecureRandom QR_RANDOM = new SecureRandom();
+    private static final int SMARTPASS_QR_TTL_SECONDS = 60;
 
     private final JdbcTemplate jdbcTemplate;
     private final TenantAuthorizationService tenantAuthorizationService;
@@ -41,90 +61,6 @@ public class GoCustomerService {
         this.occupancyQueryPort = occupancyQueryPort;
         this.auditService = auditService;
         this.clock = clock;
-    }
-
-    public record WalletSummaryDto(
-            UUID walletId,
-            long mainBalance,
-            long bonusBalance,
-            boolean oneTapEnabled,
-            boolean creditEnabled,
-            long creditLimit,
-            long creditUsed,
-            String creditStatus
-    ) {
-    }
-
-    public record VehicleItemDto(
-            UUID id,
-            String plate,
-            String vehicleType,
-            boolean verified,
-            boolean theftLocked
-    ) {
-    }
-
-    public record CustomerSessionDto(
-            UUID id,
-            UUID lotId,
-            String lotName,
-            String plate,
-            String vehicleType,
-            Instant entryAt,
-            Instant paidAt,
-            Instant exitAt,
-            long totalFee,
-            String status,
-            String parkingNote
-    ) {
-    }
-
-    public record WalletTxnDto(
-            UUID id,
-            Instant createdAt,
-            String balanceType,
-            String type,
-            long delta,
-            long balanceAfter
-    ) {
-    }
-
-    public record ReservationDto(
-            UUID id,
-            UUID lotId,
-            String lotName,
-            String plate,
-            String vehicleType,
-            Instant arrivalAt,
-            Instant holdUntil,
-            String status
-    ) {
-    }
-
-    public record GoDashboardResponse(
-            UUID userId,
-            String smartId,
-            String fullName,
-            String email,
-            String phone,
-            WalletSummaryDto wallet,
-            List<VehicleItemDto> vehicles,
-            List<CustomerSessionDto> sessions,
-            List<ReservationDto> reservations,
-            List<WalletTxnDto> transactions
-    ) {
-    }
-
-    public record TopupRequest(long amount, String channel) {
-    }
-
-    public record CreateReservationRequest(UUID lotId, UUID vehicleId, Integer arrivalInMinutes) {
-    }
-
-    public record AddVehicleRequest(String plate, String vehicleType) {
-    }
-
-    public record ToggleTheftLockRequest(boolean theftLocked) {
     }
 
     @Transactional(readOnly = true)
@@ -239,23 +175,40 @@ public class GoCustomerService {
     }
 
     @Transactional
-    public GoDashboardResponse topupWallet(TopupRequest request) {
+    public GoDashboardResponse topupWallet(TopupWalletRequest request, String idempotencyKey) {
         SmartParkPrincipal principal = tenantAuthorizationService.requireGoUser();
         if (request == null || request.amount() < 10_000L || request.amount() > 50_000_000L) {
             throw new ApiException(ErrorCode.VALIDATION_ERROR, "Số tiền nạp ví phải từ 10.000đ đến 50.000.000đ");
         }
+
         List<Map<String, Object>> rows = jdbcTemplate.queryForList(
-                "SELECT id, main_balance FROM wallets WHERE user_id = ? FOR UPDATE",
+                "SELECT id, main_balance, bonus_balance FROM wallets WHERE user_id = ? FOR UPDATE",
                 principal.userId()
         );
         if (rows.isEmpty()) {
             throw new ApiException(ErrorCode.NOT_FOUND, "Không tìm thấy ví SmartPark của tài khoản");
         }
-        UUID walletId = (UUID) rows.getFirst().get("id");
-        long currentBalance = ((Number) rows.getFirst().get("main_balance")).longValue();
-        long newBalance = currentBalance + request.amount();
 
-        jdbcTemplate.update("UPDATE wallets SET main_balance = ? WHERE id = ?", newBalance, walletId);
+        UUID walletId = (UUID) rows.getFirst().get("id");
+        String normalizedKey = normalizeIdempotencyKey(idempotencyKey);
+        String mainEntryKey = normalizedKey != null
+                ? "go-topup-" + principal.userId() + "-" + normalizedKey
+                : "topup-" + UUID.randomUUID();
+        if (normalizedKey != null && entryKeyExists(mainEntryKey)) {
+            return getDashboard();
+        }
+
+        long currentBalance = ((Number) rows.getFirst().get("main_balance")).longValue();
+        long currentBonus = ((Number) rows.getFirst().get("bonus_balance")).longValue();
+        long bonusAmount = resolveTopupBonus(request.amount());
+        long newBalance = currentBalance + request.amount();
+        long newBonus = currentBonus + bonusAmount;
+        Instant now = clock.instant();
+
+        jdbcTemplate.update(
+                "UPDATE wallets SET main_balance = ?, bonus_balance = ? WHERE id = ?",
+                newBalance, newBonus, walletId
+        );
         jdbcTemplate.update("""
                 INSERT INTO wallet_transactions (wallet_id, balance_type, type, delta, balance_after, entry_key, created_at)
                 VALUES (?, 'MAIN', 'TOPUP', ?, ?, ?, ?)
@@ -263,9 +216,24 @@ public class GoCustomerService {
                 walletId,
                 request.amount(),
                 newBalance,
-                "topup-" + UUID.randomUUID(),
-                Timestamp.from(clock.instant())
+                mainEntryKey,
+                Timestamp.from(now)
         );
+        if (bonusAmount > 0) {
+            String bonusEntryKey = normalizedKey != null
+                    ? "go-topup-bonus-" + principal.userId() + "-" + normalizedKey
+                    : "topup-bonus-" + UUID.randomUUID();
+            jdbcTemplate.update("""
+                    INSERT INTO wallet_transactions (wallet_id, balance_type, type, delta, balance_after, entry_key, created_at)
+                    VALUES (?, 'BONUS', 'TOPUP_BONUS', ?, ?, ?, ?)
+                    """,
+                    walletId,
+                    bonusAmount,
+                    newBonus,
+                    bonusEntryKey,
+                    Timestamp.from(now)
+            );
+        }
 
         auditService.record(
                 principal.userId(),
@@ -273,15 +241,49 @@ public class GoCustomerService {
                 "WALLET_TOPUP_COMPLETED",
                 "WALLET",
                 walletId,
-                Map.of("mainBalance", currentBalance),
-                Map.of("mainBalance", newBalance, "channel", request.channel() == null ? "VIETQR" : request.channel()),
+                Map.of("mainBalance", currentBalance, "bonusBalance", currentBonus),
+                Map.of(
+                        "mainBalance", newBalance,
+                        "bonusBalance", newBonus,
+                        "bonusAwarded", bonusAmount,
+                        "channel", request.channel() == null || request.channel().isBlank() ? "VIETQR" : request.channel().trim()
+                ),
                 "Nạp tiền vào ví SmartPark +" + request.amount() + "đ"
+                        + (bonusAmount > 0 ? " (thưởng +" + bonusAmount + "đ)" : "")
         );
         return getDashboard();
     }
 
     @Transactional
-    public GoDashboardResponse payMySession(UUID sessionId) {
+    public GoDashboardResponse toggleAutoPay(ToggleAutoPayRequest request) {
+        SmartParkPrincipal principal = tenantAuthorizationService.requireGoUser();
+        List<Map<String, Object>> rows = jdbcTemplate.queryForList(
+                "SELECT id, one_tap_enabled FROM wallets WHERE user_id = ? FOR UPDATE",
+                principal.userId()
+        );
+        if (rows.isEmpty()) {
+            throw new ApiException(ErrorCode.NOT_FOUND, "Không tìm thấy ví SmartPark của tài khoản");
+        }
+        UUID walletId = (UUID) rows.getFirst().get("id");
+        boolean previous = Boolean.TRUE.equals(rows.getFirst().get("one_tap_enabled"));
+        boolean next = request != null && request.enabled();
+
+        jdbcTemplate.update("UPDATE wallets SET one_tap_enabled = ? WHERE id = ?", next, walletId);
+        auditService.record(
+                principal.userId(),
+                null,
+                "WALLET_AUTOPAY_UPDATED",
+                "WALLET",
+                walletId,
+                Map.of("oneTapEnabled", previous),
+                Map.of("oneTapEnabled", next),
+                next ? "Bật tự động trừ ví khi ra cổng (Auto-Pay)" : "Tắt tự động trừ ví khi ra cổng (Auto-Pay)"
+        );
+        return getDashboard();
+    }
+
+    @Transactional
+    public GoDashboardResponse payMySession(UUID sessionId, String idempotencyKey) {
         SmartParkPrincipal principal = tenantAuthorizationService.requireGoUser();
         List<Map<String, Object>> sessions = jdbcTemplate.queryForList(
                 "SELECT id, lot_id, plate_normalized, total_fee, status FROM parking_sessions WHERE id = ? AND user_id = ? FOR UPDATE",
@@ -295,6 +297,14 @@ public class GoCustomerService {
         long fee = ((Number) session.get("total_fee")).longValue();
         UUID lotId = (UUID) session.get("lot_id");
         String plate = (String) session.get("plate_normalized");
+
+        String normalizedKey = normalizeIdempotencyKey(idempotencyKey);
+        String payEntryKey = normalizedKey != null
+                ? "go-pay-" + sessionId + "-" + normalizedKey
+                : "pay-session-" + sessionId + "-" + UUID.randomUUID();
+        if (normalizedKey != null && entryKeyExists(payEntryKey)) {
+            return getDashboard();
+        }
 
         if ("PAID".equals(status) || "COMPLETED".equals(status)) {
             throw new ApiException(ErrorCode.VERSION_CONFLICT, "Phiên gửi xe này đã được thanh toán trước đó");
@@ -323,7 +333,7 @@ public class GoCustomerService {
                 walletId,
                 -fee,
                 nextBalance,
-                "pay-session-" + sessionId + "-" + UUID.randomUUID(),
+                payEntryKey,
                 Timestamp.from(now)
         );
         // PAID !== EXITED: transitions to PAID only; gate exit still required to release capacity
@@ -346,22 +356,39 @@ public class GoCustomerService {
     }
 
     @Transactional
+    public GoDashboardResponse updateParkingNote(UUID sessionId, UpdateParkingNoteRequest request) {
+        SmartParkPrincipal principal = tenantAuthorizationService.requireGoUser();
+        List<Map<String, Object>> sessions = jdbcTemplate.queryForList(
+                "SELECT id, lot_id, parking_note FROM parking_sessions WHERE id = ? AND user_id = ? FOR UPDATE",
+                sessionId, principal.userId()
+        );
+        if (sessions.isEmpty()) {
+            throw new ApiException(ErrorCode.NOT_FOUND, "Không tìm thấy phiên gửi xe thuộc tài khoản của bạn");
+        }
+        String note = request == null || request.note() == null ? "" : request.note().trim();
+        if (note.length() > 200) {
+            throw new ApiException(ErrorCode.VALIDATION_ERROR, "Ghi chú vị trí đỗ tối đa 200 ký tự");
+        }
+        jdbcTemplate.update("UPDATE parking_sessions SET parking_note = ? WHERE id = ?", note.isEmpty() ? null : note, sessionId);
+        return getDashboard();
+    }
+
+    @Transactional
     public GoDashboardResponse createReservation(CreateReservationRequest request) {
         SmartParkPrincipal principal = tenantAuthorizationService.requireGoUser();
         if (request == null || request.lotId() == null) {
             throw new ApiException(ErrorCode.VALIDATION_ERROR, "Vui lòng chọn bãi xe cần đặt chỗ");
         }
 
-        Integer cap = jdbcTemplate.queryForObject(
-                "SELECT COALESCE(SUM(capacity), 0) FROM lot_capacities WHERE lot_id = ?",
-                Integer.class, request.lotId()
+        List<Map<String, Object>> lotRows = jdbcTemplate.queryForList(
+                "SELECT id, status FROM lots WHERE id = ?",
+                request.lotId()
         );
-        int totalCap = cap == null ? 0 : cap;
-        Map<VehicleType, ParkingOccupancyQueryPort.OccupancyCounts> occ = occupancyQueryPort.findOccupancyByLot(request.lotId());
-        int present = occ.values().stream().mapToInt(ParkingOccupancyQueryPort.OccupancyCounts::present).sum();
-        int held = occ.values().stream().mapToInt(ParkingOccupancyQueryPort.OccupancyCounts::held).sum();
-        if (totalCap - present - held <= 0) {
-            throw new ApiException(ErrorCode.CAPACITY_FULL, "Bãi xe đã hết suất đặt chỗ khả dụng");
+        if (lotRows.isEmpty()) {
+            throw new ApiException(ErrorCode.NOT_FOUND, "Không tìm thấy bãi xe đã chọn");
+        }
+        if (!"ACTIVE".equals(lotRows.getFirst().get("status"))) {
+            throw new ApiException(ErrorCode.VERSION_CONFLICT, "Bãi xe hiện không hoạt động để nhận đặt chỗ");
         }
 
         List<Map<String, Object>> vehicleRows = request.vehicleId() != null
@@ -375,7 +402,30 @@ public class GoCustomerService {
             throw new ApiException(ErrorCode.VALIDATION_ERROR, "Tài khoản chưa có phương tiện để đặt chỗ");
         }
         UUID vehicleId = (UUID) vehicleRows.getFirst().get("id");
-        String vehicleType = (String) vehicleRows.getFirst().get("vehicle_type");
+        String vehicleTypeStr = (String) vehicleRows.getFirst().get("vehicle_type");
+        VehicleType vehicleType = VehicleType.valueOf(vehicleTypeStr);
+
+        Integer existingConfirmed = jdbcTemplate.queryForObject("""
+                SELECT COUNT(*) FROM reservations
+                WHERE vehicle_id = ? AND status = 'CONFIRMED' AND hold_until > ?
+                """, Integer.class, vehicleId, Timestamp.from(clock.instant()));
+        if (existingConfirmed != null && existingConfirmed > 0) {
+            throw new ApiException(ErrorCode.VERSION_CONFLICT, "Phương tiện này đã có một suất đặt chỗ đang hiệu lực");
+        }
+
+        List<Map<String, Object>> capRows = jdbcTemplate.queryForList(
+                "SELECT capacity FROM lot_capacities WHERE lot_id = ? AND vehicle_type = ? FOR UPDATE",
+                request.lotId(), vehicleTypeStr
+        );
+        int typeCap = capRows.isEmpty() ? 0 : ((Number) capRows.getFirst().get("capacity")).intValue();
+        Map<VehicleType, ParkingOccupancyQueryPort.OccupancyCounts> occ = occupancyQueryPort.findOccupancyByLot(request.lotId());
+        ParkingOccupancyQueryPort.OccupancyCounts typeOcc = occ.getOrDefault(
+                vehicleType,
+                new ParkingOccupancyQueryPort.OccupancyCounts(0, 0)
+        );
+        if (typeCap - typeOcc.present() - typeOcc.held() <= 0) {
+            throw new ApiException(ErrorCode.CAPACITY_FULL, "Bãi xe đã hết suất đặt chỗ khả dụng cho loại phương tiện này");
+        }
 
         int offsetMinutes = request.arrivalInMinutes() != null && request.arrivalInMinutes() >= 5 && request.arrivalInMinutes() <= 240
                 ? request.arrivalInMinutes()
@@ -390,13 +440,13 @@ public class GoCustomerService {
                 VALUES (?, ?, ?, ?, ?, ?, 'CONFIRMED', ?)
                 """,
                 reservationId, request.lotId(), principal.userId(), vehicleId,
-                Timestamp.from(arrivalAt), Timestamp.from(holdUntil), vehicleType
+                Timestamp.from(arrivalAt), Timestamp.from(holdUntil), vehicleTypeStr
         );
         jdbcTemplate.update("""
                 INSERT INTO capacity_holds (lot_id, vehicle_type, reservation_id, status, expires_at)
                 VALUES (?, ?, ?, 'HELD', ?)
                 """,
-                request.lotId(), vehicleType, reservationId, Timestamp.from(holdUntil)
+                request.lotId(), vehicleTypeStr, reservationId, Timestamp.from(holdUntil)
         );
 
         auditService.record(
@@ -406,8 +456,45 @@ public class GoCustomerService {
                 "RESERVATION",
                 reservationId,
                 null,
-                Map.of("vehicleType", vehicleType, "status", "CONFIRMED"),
+                Map.of("vehicleType", vehicleTypeStr, "status", "CONFIRMED"),
                 "Đặt chỗ trước theo sức chứa tổng (+1 held)"
+        );
+        return getDashboard();
+    }
+
+    @Transactional
+    public GoDashboardResponse cancelReservation(UUID reservationId) {
+        SmartParkPrincipal principal = tenantAuthorizationService.requireGoUser();
+        List<Map<String, Object>> rows = jdbcTemplate.queryForList(
+                "SELECT id, lot_id, status FROM reservations WHERE id = ? AND user_id = ? FOR UPDATE",
+                reservationId, principal.userId()
+        );
+        if (rows.isEmpty()) {
+            throw new ApiException(ErrorCode.NOT_FOUND, "Không tìm thấy đặt chỗ thuộc tài khoản của bạn");
+        }
+        String status = (String) rows.getFirst().get("status");
+        UUID lotId = (UUID) rows.getFirst().get("lot_id");
+        if (!"CONFIRMED".equals(status) && !"PENDING".equals(status)) {
+            throw new ApiException(ErrorCode.VERSION_CONFLICT, "Chỉ có thể hủy đặt chỗ đang ở trạng thái chờ/đã xác nhận");
+        }
+
+        jdbcTemplate.update(
+                "UPDATE reservations SET status = 'CANCELLED', cancel_reason = ? WHERE id = ?",
+                "Khách hàng hủy đặt chỗ trên SmartPark Go", reservationId
+        );
+        jdbcTemplate.update(
+                "UPDATE capacity_holds SET status = 'RELEASED' WHERE reservation_id = ? AND status = 'HELD'",
+                reservationId
+        );
+        auditService.record(
+                principal.userId(),
+                lotId,
+                "RESERVATION_CANCELLED",
+                "RESERVATION",
+                reservationId,
+                Map.of("status", status),
+                Map.of("status", "CANCELLED"),
+                "Khách hàng hủy đặt chỗ và giải phóng suất giữ (-1 held)"
         );
         return getDashboard();
     }
@@ -418,20 +505,20 @@ public class GoCustomerService {
         if (request == null || request.plate() == null || request.plate().isBlank()) {
             throw new ApiException(ErrorCode.VALIDATION_ERROR, "Vui lòng nhập biển số phương tiện");
         }
-        String plate = request.plate().replaceAll("[^A-Za-z0-9]", "").toUpperCase(java.util.Locale.ROOT);
+        String plate = request.plate().replaceAll("[^A-Za-z0-9]", "").toUpperCase(Locale.ROOT);
         if (plate.length() < 5 || plate.length() > 20) {
             throw new ApiException(ErrorCode.VALIDATION_ERROR, "Biển số phương tiện phải từ 5 đến 20 ký tự");
         }
         Integer exists = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM vehicles WHERE plate_normalized = ?",
+                "SELECT COUNT(*) FROM vehicles WHERE plate_normalized = ? AND deleted_at IS NULL",
                 Integer.class, plate
         );
         if (exists != null && exists > 0) {
             throw new ApiException(ErrorCode.VERSION_CONFLICT, "Biển số " + plate + " đã được đăng ký trong hệ thống");
         }
-        String vt = request.vehicleType() != null && request.vehicleType().toUpperCase(java.util.Locale.ROOT).contains("CAR")
+        String vt = request.vehicleType() != null && request.vehicleType().toUpperCase(Locale.ROOT).contains("CAR")
                 ? "CAR"
-                : request.vehicleType() != null && request.vehicleType().toUpperCase(java.util.Locale.ROOT).contains("EBIKE")
+                : request.vehicleType() != null && request.vehicleType().toUpperCase(Locale.ROOT).contains("EBIKE")
                 ? "EBIKE"
                 : "MOTORBIKE";
         UUID id = UUID.randomUUID();
@@ -506,6 +593,54 @@ public class GoCustomerService {
                 "Khách hàng gỡ phương tiện " + rows.getFirst().get("plate_normalized")
         );
         return getDashboard();
+    }
+
+    @Transactional
+    public SmartPassQrResponse issueSmartPassQr() {
+        SmartParkPrincipal principal = tenantAuthorizationService.requireGoUser();
+        Instant now = clock.instant();
+        Instant expiresAt = now.plusSeconds(SMARTPASS_QR_TTL_SECONDS);
+        String rawToken = "SP-QR-" + (10000000 + QR_RANDOM.nextInt(90000000));
+        String tokenHash = TokenHasher.sha256Hex(rawToken);
+
+        jdbcTemplate.update("""
+                INSERT INTO smartpass_qr_tokens (user_id, token_hash, expires_at)
+                VALUES (?, ?, ?)
+                """, principal.userId(), tokenHash, Timestamp.from(expiresAt));
+
+        return new SmartPassQrResponse(
+                rawToken,
+                principal.smartId(),
+                now,
+                expiresAt,
+                SMARTPASS_QR_TTL_SECONDS
+        );
+    }
+
+    private long resolveTopupBonus(long amount) {
+        if (amount >= 500_000L) return 15_000L;
+        if (amount >= 200_000L) return 5_000L;
+        if (amount >= 100_000L) return 2_000L;
+        return 0L;
+    }
+
+    private String normalizeIdempotencyKey(String key) {
+        if (key == null || key.isBlank()) {
+            return null;
+        }
+        String cleaned = key.trim().replaceAll("[^A-Za-z0-9._:-]", "");
+        if (cleaned.isEmpty()) {
+            return null;
+        }
+        return cleaned.length() > 48 ? cleaned.substring(0, 48) : cleaned;
+    }
+
+    private boolean entryKeyExists(String entryKey) {
+        Integer count = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM wallet_transactions WHERE entry_key = ?",
+                Integer.class, entryKey
+        );
+        return count != null && count > 0;
     }
 
     private Instant toInstant(Timestamp ts) {

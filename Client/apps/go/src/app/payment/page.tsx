@@ -9,15 +9,19 @@ import { useGo } from "@/components/GoContext";
 
 export default function GoPaymentPage() {
   const { mainBalance, sessionPaid, activeSession, payCurrentSession } = useGo();
+  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
   const feeAmount = activeSession?.fee ?? 0;
 
-  function handlePay() {
+  async function handlePay() {
     if (!activeSession) {
       setFeedback({ ok: false, message: "Hiện chưa có phiên gửi xe đang hoạt động để thanh toán." });
       return;
     }
-    setFeedback(payCurrentSession(feeAmount));
+    setSubmitting(true);
+    const res = await payCurrentSession();
+    setSubmitting(false);
+    setFeedback(res);
   }
 
   return (
@@ -71,11 +75,11 @@ export default function GoPaymentPage() {
       ) : (
         <button
           type="button"
-          disabled={!activeSession}
-          onClick={handlePay}
+          disabled={!activeSession || submitting}
+          onClick={() => void handlePay()}
           className="min-h-[52px] rounded-xl bg-action-blue font-title text-card-title text-on-action-blue disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Thanh toán {formatVnd(feeAmount)} bằng Ví SmartPark
+          {submitting ? "Đang trừ ví SmartPark..." : `Thanh toán ${formatVnd(feeAmount)} bằng Ví SmartPark`}
         </button>
       )}
     </GoShell>

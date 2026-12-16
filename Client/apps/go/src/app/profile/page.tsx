@@ -1,15 +1,28 @@
 "use client";
 
-// SRS Traceability: U23 (Family Sharing), U30-U41 (Profile, Vehicles, Theft Lock, Monthly Pass, Residential Visitors)
-import Link from "next/link";
+// SRS Traceability: U30-U41 (Profile, Vehicles, Theft Lock, Real Logout)
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { Lock, LogOut, ShieldAlert, Trash2, Unlock } from "lucide-react";
-import { AlertBanner, StatusBadge } from "@smartpark/ui";
+import { AlertBanner, StatusBadge, formatVnd } from "@smartpark/ui";
 import { GoShell } from "@/components/GoShell";
 import { useGo } from "@/components/GoContext";
 
 export default function GoProfilePage() {
-  const { userFullName, userSmartId, vehicles, addVehicleLive, toggleTheftLockLive, removeVehicleLive } = useGo();
+  const router = useRouter();
+  const {
+    userFullName,
+    userSmartId,
+    userEmail,
+    userPhone,
+    creditSummary,
+    reservations,
+    vehicles,
+    addVehicleLive,
+    toggleTheftLockLive,
+    removeVehicleLive,
+    logoutGo,
+  } = useGo();
   const [plate, setPlate] = useState("");
   const [vehicleType, setVehicleType] = useState("MOTORBIKE");
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -39,6 +52,15 @@ export default function GoProfilePage() {
     setNotice({ tone: res.ok ? "success" : "error", text: res.message });
   }
 
+  async function handleLogout() {
+    await logoutGo();
+    router.push("/login");
+  }
+
+  const activeReservationsCount = reservations.filter(
+    (r) => r.status === "CONFIRMED" || r.status === "PENDING"
+  ).length;
+
   return (
     <GoShell headerTitle="Cá nhân & Phương tiện" headerSubtitle={`${userFullName} • ${userSmartId}`}>
       {notice ? <AlertBanner tone={notice.tone}>{notice.text}</AlertBanner> : null}
@@ -67,7 +89,7 @@ export default function GoProfilePage() {
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => handleToggleLock(v.id, !v.theftLocked)}
+                  onClick={() => void handleToggleLock(v.id, !v.theftLocked)}
                   className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3 text-xs font-semibold text-text-main"
                 >
                   {v.theftLocked ? (
@@ -84,7 +106,7 @@ export default function GoProfilePage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleRemove(v.id)}
+                  onClick={() => void handleRemove(v.id)}
                   className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-error/40 bg-surface px-3 text-xs font-semibold text-error"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -134,25 +156,36 @@ export default function GoProfilePage() {
         </form>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-xl border border-border-default bg-surface p-4">
-        <h2 className="font-title text-card-title">Nhóm gia đình &amp; Cư dân</h2>
-        <div className="flex items-center justify-between text-body-sm">
-          <span>Chia sẻ xe &amp; ủy quyền lấy xe</span>
-          <StatusBadge tone="info">2 thành viên</StatusBadge>
+      <section className="flex flex-col gap-2.5 rounded-xl border border-border-default bg-surface p-4 text-body-sm">
+        <h2 className="font-title text-card-title">Thông tin tài khoản thật</h2>
+        <div className="flex items-center justify-between">
+          <span className="text-text-secondary">Email</span>
+          <span className="font-mono text-xs">{userEmail || "—"}</span>
         </div>
-        <div className="flex items-center justify-between text-body-sm">
-          <span>Đăng ký khách thăm cư dân</span>
-          <StatusBadge tone="neutral">Phòng P.302</StatusBadge>
+        <div className="flex items-center justify-between">
+          <span className="text-text-secondary">Số điện thoại</span>
+          <span className="font-mono text-xs">{userPhone || "—"}</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-text-secondary">Đặt chỗ đang giữ suất</span>
+          <StatusBadge tone={activeReservationsCount > 0 ? "info" : "neutral"}>
+            {activeReservationsCount} đặt chỗ
+          </StatusBadge>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-text-secondary">Hạn mức ví trả sau</span>
+          <span className="font-mono text-xs font-semibold">{formatVnd(creditSummary.creditLimit)}</span>
         </div>
       </section>
 
-      <Link
-        href="/login"
-        className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-error text-label-md font-semibold text-error"
+      <button
+        type="button"
+        onClick={() => void handleLogout()}
+        className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-error text-label-md font-semibold text-error hover:bg-error-bg"
       >
         <LogOut className="h-4 w-4" aria-hidden="true" />
         <span>Đăng xuất tài khoản</span>
-      </Link>
+      </button>
     </GoShell>
   );
 }

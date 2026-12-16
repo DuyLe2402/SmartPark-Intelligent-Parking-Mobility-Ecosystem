@@ -70,13 +70,11 @@ public class AuthService {
         UserEntity user = userRepository.findByIdentifier(request.identifier().trim())
                 .orElseThrow(() -> new ApiException(ErrorCode.INVALID_CREDENTIALS, "Thông tin đăng nhập không chính xác"));
 
-        if (!"ACTIVE".equals(user.getStatus())) {
-            throw new ApiException(ErrorCode.FORBIDDEN, "Tài khoản hiện không khả dụng");
-        }
         if (user.isTemporarilyLocked(now)) {
             throw new ApiException(ErrorCode.ACCOUNT_LOCKED, "Tài khoản tạm khóa do đăng nhập sai nhiều lần, vui lòng thử lại sau");
         }
 
+        // SRS FR-M1-04: Verify password BEFORE revealing account status (prevents user enumeration on suspended accounts)
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             user.recordFailedLogin(now, MAX_FAILED_LOGIN_ATTEMPTS, LOCKOUT_MINUTES);
             userRepository.save(user);
@@ -88,18 +86,33 @@ public class AuthService {
             throw new ApiException(ErrorCode.INVALID_CREDENTIALS, "Thông tin đăng nhập không chính xác");
         }
 
+        if (!"ACTIVE".equals(user.getStatus())) {
+            throw new ApiException(ErrorCode.FORBIDDEN, "Tài khoản hiện không khả dụng");
+        }
+
         List<SmartParkPrincipal.RoleGrant> portalGrants = loadPortalGrants(user.getId(), request.portal());
         if (portalGrants.isEmpty()) {
             throw new ApiException(ErrorCode.FORBIDDEN, "Tài khoản không có quyền truy cập cổng " + request.portal().name());
         }
 
-        // SRS FR-M1-06 / BE-03: Control portal requires 2FA
+        // SRS FR-M1-06 / BE-03: Control portal requires 2FA; invalid TOTP attempts count toward 5-attempt lockout
         if (request.portal() == PortalType.CONTROL) {
             if (!user.isTwoFaEnabled() || user.getTwoFaSecretHash() == null) {
                 throw new ApiException(ErrorCode.TWO_FA_REQUIRED, "Tài khoản quản trị bắt buộc kích hoạt xác thực 2 bước (2FA)");
             }
-            if (request.totpCode() == null || !passwordEncoder.matches(request.totpCode().trim(), user.getTwoFaSecretHash())) {
+            if (request.totpCode() == null || request.totpCode().isBlank()) {
                 throw new ApiException(ErrorCode.TWO_FA_REQUIRED, "Mã xác thực 2FA không hợp lệ hoặc bị thiếu");
+            }
+            if (!passwordEncoder.matches(request.totpCode().trim(), user.getTwoFaSecretHash())) {
+                user.recordFailedLogin(now, MAX_FAILED_LOGIN_ATTEMPTS, LOCKOUT_MINUTES);
+                userRepository.save(user);
+                auditService.record(user.getId(), null, "AUTH_LOGIN_FAILED", "USER", user.getId(),
+                        null, Map.of("portal", request.portal().name(), "reason", "INVALID_2FA", "failedCount", user.getFailedLoginCount()),
+                        "Invalid 2FA code");
+                if (user.isTemporarilyLocked(now)) {
+                    throw new ApiException(ErrorCode.ACCOUNT_LOCKED, "Tài khoản tạm khóa do nhập sai 2FA 5 lần liên tiếp");
+                }
+                throw new ApiException(ErrorCode.TWO_FA_REQUIRED, "Mã xác thực 2FA không chính xác");
             }
         }
 

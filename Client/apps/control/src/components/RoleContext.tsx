@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   formatShortVnTime,
   smartParkFetch,
+  type ApiResult,
   type AuthLoginResponse,
   type LiveAuditLog,
   type LiveAuthSessionItem,
@@ -66,6 +67,11 @@ interface RoleContextValue {
   auditLogs: AuditLogItem[];
   appendAuditLog: (screenCode: string, action: string, target: string) => void;
   refreshControlData: () => Promise<void>;
+  loginWithCredentials: (payload: {
+    identifier: string;
+    password: string;
+    totpCode: string;
+  }) => Promise<{ ok: boolean; role?: PlatformRole; message: string }>;
   createPartnerLotLive: (payload: {
     lotName: string;
     address: string;
@@ -190,6 +196,8 @@ export function RoleProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<PlatformRole>("SYS_ADMIN");
   const [backendConnected, setBackendConnected] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const tokenRef = useRef<string | null>(null);
+  const manualLoginRef = useRef(false);
   const [liveLots, setLiveLots] = useState<LiveLotSummary[]>([]);
   const [liveSessions, setLiveSessions] = useState<LiveSystemSession[]>([]);
   const [livePostpaid, setLivePostpaid] = useState<LivePostpaidAccount[]>([]);
@@ -270,9 +278,87 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const saveToken = useCallback((token: string | null) => {
+    tokenRef.current = token;
+    setAccessToken(token);
+  }, []);
+
+  const refreshOrReauthenticate = useCallback(
+    async (activeRole: PlatformRole): Promise<string | null> => {
+      // 1. Try silent refresh via HttpOnly cookie first
+      const refreshRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/refresh", {
+        method: "POST",
+        body: { deviceLabel: "SmartPark Control Web" },
+      });
+      if (refreshRes.ok && refreshRes.data?.accessToken) {
+        const refreshedRole = refreshRes.data.roles?.[0]?.role;
+        if (!refreshedRole || refreshedRole === activeRole) {
+          setBackendConnected(true);
+          saveToken(refreshRes.data.accessToken);
+          return refreshRes.data.accessToken;
+        }
+      }
+
+      // 2. Fallback to dev control session for the active role if refresh cookie expired/revoked
+      const creds = DEV_CONTROL_ACCOUNTS[activeRole];
+      const loginRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/login", {
+        method: "POST",
+        body: {
+          portal: "CONTROL",
+          identifier: creds.identifier,
+          password: creds.password,
+          totpCode: creds.totpCode,
+          deviceLabel: "SmartPark Control Web",
+        },
+      });
+      if (loginRes.ok && loginRes.data?.accessToken) {
+        setBackendConnected(true);
+        saveToken(loginRes.data.accessToken);
+        return loginRes.data.accessToken;
+      }
+      setBackendConnected(false);
+      saveToken(null);
+      return null;
+    },
+    [saveToken]
+  );
+
+  const authedFetch = useCallback(
+    async <T,>(
+      path: string,
+      options: {
+        method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+        ifMatch?: string | null;
+        body?: unknown;
+      } = {}
+    ): Promise<ApiResult<T>> => {
+      let token = tokenRef.current;
+      if (!token) {
+        token = await refreshOrReauthenticate(role);
+      }
+      if (!token) {
+        return { ok: false, offline: true, status: 503, errorMessage: "Backend chưa kết nối" };
+      }
+      let res = await smartParkFetch<T>(path, { ...options, token });
+      if (!res.ok && res.status === 401) {
+        const freshToken = await refreshOrReauthenticate(role);
+        if (freshToken) {
+          res = await smartParkFetch<T>(path, { ...options, token: freshToken });
+        }
+      }
+      return res;
+    },
+    [role, refreshOrReauthenticate]
+  );
+
   useEffect(() => {
     let active = true;
     async function connectRole() {
+      if (manualLoginRef.current && tokenRef.current) {
+        manualLoginRef.current = false;
+        await loadWithToken(tokenRef.current, role);
+        return;
+      }
       const creds = DEV_CONTROL_ACCOUNTS[role];
       const loginRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/login", {
         method: "POST",
@@ -287,23 +373,68 @@ export function RoleProvider({ children }: { children: ReactNode }) {
       if (!active) return;
       if (loginRes.ok && loginRes.data?.accessToken) {
         setBackendConnected(true);
-        setAccessToken(loginRes.data.accessToken);
+        saveToken(loginRes.data.accessToken);
         await loadWithToken(loginRes.data.accessToken, role);
       } else {
         setBackendConnected(false);
-        setAccessToken(null);
+        saveToken(null);
       }
     }
     void connectRole();
+    const keepAlive = window.setInterval(() => {
+      void refreshOrReauthenticate(role);
+    }, 8 * 60 * 1000);
     return () => {
       active = false;
+      window.clearInterval(keepAlive);
     };
-  }, [role, loadWithToken]);
+  }, [role, loadWithToken, saveToken, refreshOrReauthenticate]);
 
   const refreshControlData = useCallback(async () => {
-    if (!accessToken) return;
-    await loadWithToken(accessToken, role);
-  }, [accessToken, role, loadWithToken]);
+    let token = tokenRef.current;
+    if (!token) {
+      token = await refreshOrReauthenticate(role);
+    }
+    if (!token) return;
+    await loadWithToken(token, role);
+  }, [role, loadWithToken, refreshOrReauthenticate]);
+
+  const loginWithCredentials = useCallback(
+    async (payload: {
+      identifier: string;
+      password: string;
+      totpCode: string;
+    }): Promise<{ ok: boolean; role?: PlatformRole; message: string }> => {
+      const loginRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/login", {
+        method: "POST",
+        body: {
+          portal: "CONTROL",
+          identifier: payload.identifier.trim(),
+          password: payload.password,
+          totpCode: payload.totpCode.replace(/\s+/g, ""),
+          deviceLabel: "SmartPark Control Web",
+        },
+      });
+      if (!loginRes.ok || !loginRes.data?.accessToken) {
+        return {
+          ok: false,
+          message: loginRes.errorMessage ?? "Đăng nhập thất bại. Vui lòng kiểm tra email, mật khẩu và mã 2FA.",
+        };
+      }
+      const granted = loginRes.data.roles?.[0]?.role;
+      const nextRole: PlatformRole =
+        granted === "SYS_ACCOUNTANT" || granted === "SYS_SUPPORT" ? granted : "SYS_ADMIN";
+      setBackendConnected(true);
+      saveToken(loginRes.data.accessToken);
+      if (nextRole !== role) {
+        manualLoginRef.current = true;
+        setRole(nextRole);
+      }
+      await loadWithToken(loginRes.data.accessToken, nextRole);
+      return { ok: true, role: nextRole, message: "Đăng nhập thành công." };
+    },
+    [role, saveToken, loadWithToken]
+  );
 
   function appendAuditLog(screenCode: string, action: string, target: string) {
     const now = new Date().toISOString().replace("T", " ").slice(0, 19);
@@ -332,14 +463,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     motorbikeCapacity: number;
     carCapacity: number;
   }): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch("/api/v1/super-admin/partners", {
+    const res = await authedFetch("/api/v1/super-admin/partners", {
       method: "POST",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Tạo đối tác & bãi xe mới thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: `Đã tạo đối tác & bãi xe "${payload.lotName}" xuống PostgreSQL và ghi audit log.` };
   }
 
@@ -348,14 +477,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     newTotalCapacity: number,
     reason: string
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch(`/api/v1/super-admin/lots/${lotId}/capacity`, {
+    const res = await authedFetch(`/api/v1/super-admin/lots/${lotId}/capacity`, {
       method: "PATCH",
-      token: accessToken,
       body: { newTotalCapacity, reason },
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Điều chỉnh sức chứa thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: `Đã điều chỉnh sức chứa tổng lên ${newTotalCapacity} chỗ trên PostgreSQL.` };
   }
 
@@ -370,18 +497,16 @@ export function RoleProvider({ children }: { children: ReactNode }) {
       reason: string;
     }
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<{ configVersion: number }>(
+    const res = await authedFetch<{ configVersion: number }>(
       `/api/v1/super-admin/lots/${lotId}/capabilities`,
       {
         method: "PATCH",
-        token: accessToken,
         ifMatch: `"${configVersion}"`,
         body: payload,
       }
     );
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật cấu hình bãi xe thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return {
       ok: true,
       newVersion: res.data?.configVersion ?? configVersion + 1,
@@ -393,34 +518,27 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     userId: string,
     payload: { creditLimit?: number; creditStatus?: string; reason: string }
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LivePostpaidAccount>(`/api/v1/super-admin/postpaid/${userId}`, {
+    const res = await authedFetch<LivePostpaidAccount>(`/api/v1/super-admin/postpaid/${userId}`, {
       method: "PATCH",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật ví trả sau thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã cập nhật chính sách ví trả sau trên PostgreSQL và ghi audit log." };
   }
 
   async function sendPostpaidReminderLive(userId: string, message?: string): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch(`/api/v1/super-admin/postpaid/${userId}/remind`, {
+    const res = await authedFetch(`/api/v1/super-admin/postpaid/${userId}/remind`, {
       method: "POST",
-      token: accessToken,
       body: message ? { message } : {},
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Gửi thông báo nhắc nợ thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã gửi thông báo nhắc nợ vào bảng notifications và ghi nhật ký kiểm toán." };
   }
 
   async function fetchPostpaidHistoryLive(userId: string): Promise<LivePostpaidHistoryItem[]> {
-    if (!accessToken) return [];
-    const res = await smartParkFetch<LivePostpaidHistoryItem[]>(`/api/v1/super-admin/postpaid/${userId}/history`, {
-      token: accessToken,
-    });
+    const res = await authedFetch<LivePostpaidHistoryItem[]>(`/api/v1/super-admin/postpaid/${userId}/history`);
     return res.ok && res.data ? res.data : [];
   }
 
@@ -429,14 +547,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     status: "ACTIVE" | "SUSPENDED",
     reason?: string
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LivePartnerSummary>(`/api/v1/super-admin/partners/${lotId}/status`, {
+    const res = await authedFetch<LivePartnerSummary>(`/api/v1/super-admin/partners/${lotId}/status`, {
       method: "PATCH",
-      token: accessToken,
       body: { status, reason },
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật trạng thái đối tác thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã lưu trạng thái đối tác xuống PostgreSQL và ghi nhật ký kiểm toán." };
   }
 
@@ -445,14 +561,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     status: "ACTIVE" | "SUSPENDED",
     reason?: string
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch(`/api/v1/super-admin/customers/${userId}/status`, {
+    const res = await authedFetch(`/api/v1/super-admin/customers/${userId}/status`, {
       method: "PATCH",
-      token: accessToken,
       body: { status, reason },
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật trạng thái người dùng thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return {
       ok: true,
       message:
@@ -466,14 +580,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     vehicleId: string,
     decision: "APPROVED" | "REJECTED"
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveKycVehicle>(`/api/v1/super-admin/kyc-vehicles/${vehicleId}`, {
+    const res = await authedFetch<LiveKycVehicle>(`/api/v1/super-admin/kyc-vehicles/${vehicleId}`, {
       method: "PATCH",
-      token: accessToken,
       body: { decision },
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật hồ sơ KYC xe thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã lưu quyết định duyệt phương tiện xuống PostgreSQL." };
   }
 
@@ -483,14 +595,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     phone: string;
     role: PlatformRole;
   }): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveControlStaff>("/api/v1/super-admin/staff", {
+    const res = await authedFetch<LiveControlStaff>("/api/v1/super-admin/staff", {
       method: "POST",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Thêm nhân sự nội bộ thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: `Đã tạo tài khoản nhân sự nội bộ ${payload.fullName} (2FA bật sẵn) trên PostgreSQL.` };
   }
 
@@ -498,14 +608,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     roleGrantId: string,
     payload: { status?: "ACTIVE" | "SUSPENDED"; role?: PlatformRole }
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveControlStaff>(`/api/v1/super-admin/staff/${roleGrantId}`, {
+    const res = await authedFetch<LiveControlStaff>(`/api/v1/super-admin/staff/${roleGrantId}`, {
       method: "PATCH",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật nhân sự nội bộ thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã cập nhật quyền/trạng thái nhân sự nội bộ trên PostgreSQL." };
   }
 
@@ -515,11 +623,9 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     reason?: string,
     settlementId?: string | null
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
     const cleanRef = transferRef.trim().toUpperCase();
-    const res = await smartParkFetch<LiveSettlementItem>(`/api/v1/super-admin/finance/settlements/${lotId}/settle`, {
+    const res = await authedFetch<LiveSettlementItem>(`/api/v1/super-admin/finance/settlements/${lotId}/settle`, {
       method: "POST",
-      token: accessToken,
       body: {
         settlementId: settlementId ?? null,
         transferRef: cleanRef,
@@ -528,7 +634,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
       },
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Chốt đối soát thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return {
       ok: true,
       message: `Đã xác nhận chi trả đối soát (chứng từ ${res.data?.transferRef ?? cleanRef}) vào PostgreSQL.`,
@@ -541,15 +647,13 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     expectedVersion?: number;
     reason: string;
   }): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LivePaymentConfig>("/api/v1/super-admin/payments/config", {
+    const res = await authedFetch<LivePaymentConfig>("/api/v1/super-admin/payments/config", {
       method: "PUT",
-      token: accessToken,
       ifMatch: payload.expectedVersion !== undefined ? `"${payload.expectedVersion}"` : null,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Lưu cấu hình thanh toán thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return {
       ok: true,
       newVersion: res.data?.version,
@@ -563,14 +667,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     subject: string;
     message: string;
   }): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveDisputeTicket>("/api/v1/super-admin/disputes", {
+    const res = await authedFetch<LiveDisputeTicket>("/api/v1/super-admin/disputes", {
       method: "POST",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Tạo phiếu khiếu nại thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: `Đã tạo phiếu tranh chấp #${res.data?.code ?? ""} và lưu vào PostgreSQL.` };
   }
 
@@ -578,14 +680,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     ticketId: string,
     payload: { status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED"; resolutionNote: string }
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveDisputeTicket>(`/api/v1/super-admin/disputes/${ticketId}`, {
+    const res = await authedFetch<LiveDisputeTicket>(`/api/v1/super-admin/disputes/${ticketId}`, {
       method: "PATCH",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật phiếu tranh chấp thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã cập nhật tiến độ xử lý tranh chấp & lưu lịch sử trao đổi xuống PostgreSQL." };
   }
 
@@ -598,14 +698,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     usageLimit?: number;
     validDays?: number;
   }): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveCampaignItem>("/api/v1/super-admin/marketing/campaigns", {
+    const res = await authedFetch<LiveCampaignItem>("/api/v1/super-admin/marketing/campaigns", {
       method: "POST",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Tạo chiến dịch thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: `Đã phát hành mã ưu đãi "${payload.code.toUpperCase()}" xuống PostgreSQL.` };
   }
 
@@ -613,14 +711,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     promoId: string,
     payload: { active?: boolean; discountValue?: number }
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveCampaignItem>(`/api/v1/super-admin/marketing/campaigns/${promoId}`, {
+    const res = await authedFetch<LiveCampaignItem>(`/api/v1/super-admin/marketing/campaigns/${promoId}`, {
       method: "PATCH",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật chiến dịch thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã cập nhật trạng thái/giá trị chiến dịch trên PostgreSQL." };
   }
 
@@ -629,14 +725,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     action: "PING" | "RESTART" | "SET_DEGRADED" | "SET_MAINTENANCE" | "SET_OFFLINE",
     reason?: string
   ): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveMonitoringDevice>(`/api/v1/super-admin/monitoring/devices/${deviceId}/action`, {
+    const res = await authedFetch<LiveMonitoringDevice>(`/api/v1/super-admin/monitoring/devices/${deviceId}/action`, {
       method: "POST",
-      token: accessToken,
       body: { action, reason },
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Thao tác thiết bị thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return {
       ok: true,
       message:
@@ -647,26 +741,22 @@ export function RoleProvider({ children }: { children: ReactNode }) {
   }
 
   async function revokeAuthSessionLive(sessionId: string, reason?: string): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch(`/api/v1/super-admin/security/sessions/${sessionId}/revoke`, {
+    const res = await authedFetch(`/api/v1/super-admin/security/sessions/${sessionId}/revoke`, {
       method: "POST",
-      token: accessToken,
       body: reason ? { reason } : {},
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Thu hồi phiên đăng nhập thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return { ok: true, message: "Đã thu hồi phiên đăng nhập từ xa trên PostgreSQL và ghi audit log." };
   }
 
   async function toggleMaintenanceLive(enabled: boolean, reason?: string): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveMaintenanceState>("/api/v1/super-admin/settings/maintenance", {
+    const res = await authedFetch<LiveMaintenanceState>("/api/v1/super-admin/settings/maintenance", {
       method: "POST",
-      token: accessToken,
       body: { enabled, reason },
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật chế độ bảo trì thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return {
       ok: true,
       message: enabled
@@ -685,15 +775,13 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     expectedVersion?: number;
     reason: string;
   }): Promise<ActionResult> {
-    if (!accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LivePlatformPolicies>("/api/v1/super-admin/settings/policies", {
+    const res = await authedFetch<LivePlatformPolicies>("/api/v1/super-admin/settings/policies", {
       method: "PUT",
-      token: accessToken,
       ifMatch: payload.expectedVersion !== undefined ? `"${payload.expectedVersion}"` : null,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Lưu chính sách nền tảng thất bại" };
-    await loadWithToken(accessToken, role);
+    await refreshControlData();
     return {
       ok: true,
       newVersion: res.data?.version,
@@ -726,6 +814,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
         auditLogs,
         appendAuditLog,
         refreshControlData,
+        loginWithCredentials,
         createPartnerLotLive,
         adjustLotCapacityLive,
         updateLotCapabilitiesLive,

@@ -1,14 +1,20 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   computeAvailableCapacity,
   formatShortVnTime,
   smartParkFetch,
+  type ApiResult,
   type AuthLoginResponse,
+  type LiveAssistedTopupResponse,
   type LiveCapabilitiesResponse,
+  type LivePartnerDevice,
+  type LivePartnerDevicesOverview,
+  type LivePartnerFinanceOverview,
   type LivePartnerLot,
   type LivePartnerSession,
+  type LivePartnerSupportTicket,
   type LiveResidentRoom,
   type LiveServicePlan,
   type LiveStaffMember,
@@ -35,6 +41,10 @@ export interface PartnerSession {
   fee: number;
   state: SessionLifecycleState;
   evidenceSaved: boolean;
+  ticketQrCode: string;
+  theftLocked: boolean;
+  requiresSmartPassQr: boolean;
+  exitQrVerified: boolean;
 }
 
 const DEV_PARTNER_ACCOUNTS: Record<PartnerRole, { identifier: string; password: string }> = {
@@ -72,9 +82,17 @@ function mapApiSessionState(status: LivePartnerSession["status"]): SessionLifecy
   return "ACTIVE";
 }
 
+export interface PartnerUserInfo {
+  userId: string;
+  smartId: string;
+  fullName: string;
+  grants: Array<{ role: PartnerRole; lotId: string | null }>;
+}
+
 interface PartnerStateValue {
   role: PartnerRole;
   setRole: (role: PartnerRole) => void;
+  currentUser: PartnerUserInfo | null;
   backendConnected: boolean;
   lots: PartnerLot[];
   selectedLotId: string;
@@ -85,12 +103,28 @@ interface PartnerStateValue {
   liveResidents: LiveResidentRoom[];
   liveServices: LiveServicePlan[];
   liveStaff: LiveStaffMember[];
+  liveFinance: LivePartnerFinanceOverview | null;
+  liveDevices: LivePartnerDevicesOverview | null;
+  liveSupportTickets: LivePartnerSupportTicket[];
   offlineMode: boolean;
   setOfflineMode: (v: boolean) => void;
   offlineQueueCount: number;
+  loginWithCredentials: (payload: {
+    identifier: string;
+    password: string;
+  }) => Promise<{ ok: boolean; role?: PartnerRole; message: string }>;
+  logoutPartner: () => Promise<void>;
   recordVehicleEntry: (plate: string, vehicleType: string) => { ok: boolean; message: string };
   markSessionPaid: (id: string) => { ok: boolean; message: string };
   confirmVehicleExited: (id: string) => { ok: boolean; message: string };
+  markSessionPaidLive: (
+    id: string,
+    verification: { exitPlate: string; qrToken?: string; manualOverrideReason?: string }
+  ) => Promise<{ ok: boolean; message: string }>;
+  confirmVehicleExitedLive: (
+    id: string,
+    verification: { exitPlate: string; qrToken?: string; manualOverrideReason?: string }
+  ) => Promise<{ ok: boolean; message: string }>;
   saveEvidence: (id: string) => void;
   updateLotOperatingMode: (lotId: string, mode: PartnerLot["mode"]) => void;
   updateCapabilitiesLive: (payload: {
@@ -127,6 +161,20 @@ interface PartnerStateValue {
     roleGrantId: string,
     status: "ACTIVE" | "SUSPENDED"
   ) => Promise<{ ok: boolean; message: string }>;
+  assistedTopupLive: (payload: {
+    recipientSmartId: string;
+    amount: number;
+    note?: string;
+  }) => Promise<{ ok: boolean; message: string; data?: LiveAssistedTopupResponse }>;
+  performDeviceActionLive: (
+    deviceId: string,
+    action: "PING" | "RESTART" | "SET_DEGRADED" | "SET_MAINTENANCE",
+    reason?: string
+  ) => Promise<{ ok: boolean; message: string }>;
+  createSupportTicketLive: (payload: {
+    subject: string;
+    message?: string;
+  }) => Promise<{ ok: boolean; message: string }>;
 }
 
 const EMPTY_LOT: PartnerLot = {
@@ -142,9 +190,13 @@ const EMPTY_LOT: PartnerLot = {
 const PartnerContext = createContext<PartnerStateValue | null>(null);
 
 export function PartnerProvider({ children }: { children: ReactNode }) {
-  const [role, setRole] = useState<PartnerRole>("OWNER");
+  const [role, setRoleState] = useState<PartnerRole>("OWNER");
+  const [currentUser, setCurrentUser] = useState<PartnerUserInfo | null>(null);
   const [backendConnected, setBackendConnected] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const tokenRef = useRef<string | null>(null);
+  const loggedOutRef = useRef(false);
+
   const [lots, setLots] = useState<PartnerLot[]>([]);
   const [selectedLotId, setSelectedLotId] = useState<string>("");
   const [sessions, setSessions] = useState<PartnerSession[]>([]);
@@ -152,15 +204,105 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
   const [liveResidents, setLiveResidents] = useState<LiveResidentRoom[]>([]);
   const [liveServices, setLiveServices] = useState<LiveServicePlan[]>([]);
   const [liveStaff, setLiveStaff] = useState<LiveStaffMember[]>([]);
+  const [liveFinance, setLiveFinance] = useState<LivePartnerFinanceOverview | null>(null);
+  const [liveDevices, setLiveDevices] = useState<LivePartnerDevicesOverview | null>(null);
+  const [liveSupportTickets, setLiveSupportTickets] = useState<LivePartnerSupportTicket[]>([]);
   const [offlineMode, setOfflineMode] = useState<boolean>(false);
   const [offlineQueueCount, setOfflineQueueCount] = useState<number>(0);
 
+  const saveToken = useCallback((token: string | null) => {
+    tokenRef.current = token;
+    setAccessToken(token);
+  }, []);
+
+  const extractUserFromAuth = useCallback((data: AuthLoginResponse): PartnerUserInfo => {
+    const rawRoles = data.roles ?? data.user?.grants ?? [];
+    const grants: Array<{ role: PartnerRole; lotId: string | null }> = rawRoles
+      .filter((g) => g.role === "OWNER" || g.role === "MANAGER" || g.role === "GUARD")
+      .map((g) => ({ role: g.role as PartnerRole, lotId: g.lotId ?? null }));
+    return {
+      userId: data.userId ?? data.user?.id ?? "",
+      smartId: data.smartId ?? data.user?.smartId ?? "—",
+      fullName: data.fullName ?? data.user?.fullName ?? "Nhân sự bãi xe",
+      grants,
+    };
+  }, []);
+
+  const resolveRoleForLot = useCallback(
+    (user: PartnerUserInfo | null, lotId: string | null): PartnerRole => {
+      if (!user || user.grants.length === 0) return "GUARD";
+      if (lotId) {
+        const match = user.grants.find((g) => g.lotId === lotId);
+        if (match) return match.role;
+      }
+      return user.grants[0]!.role;
+    },
+    []
+  );
+
+  const setRole = useCallback((nextRole: PartnerRole) => {
+    setRoleState(nextRole);
+  }, []);
+
+  const refreshOrReauthenticate = useCallback(
+    async (): Promise<string | null> => {
+      if (loggedOutRef.current) return null;
+      const refreshRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/refresh", {
+        method: "POST",
+        body: { deviceLabel: "SmartPark Partner Web" },
+      });
+      if (refreshRes.ok && refreshRes.data?.accessToken) {
+        const user = extractUserFromAuth(refreshRes.data);
+        setCurrentUser(user);
+        setBackendConnected(true);
+        saveToken(refreshRes.data.accessToken);
+        return refreshRes.data.accessToken;
+      }
+      setBackendConnected(false);
+      saveToken(null);
+      return null;
+    },
+    [extractUserFromAuth, saveToken]
+  );
+
+  const authedFetch = useCallback(
+    async <T,>(
+      path: string,
+      options: {
+        method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+        ifMatch?: string | null;
+        idempotencyKey?: string | null;
+        body?: unknown;
+      } = {}
+    ): Promise<ApiResult<T>> => {
+      let token = tokenRef.current;
+      if (!token) {
+        token = await refreshOrReauthenticate();
+      }
+      if (!token) {
+        return { ok: false, status: 401, errorMessage: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại bằng tài khoản bãi xe của bạn." };
+      }
+      let res = await smartParkFetch<T>(path, { ...options, token });
+      if (!res.ok && res.status === 401) {
+        const fresh = await refreshOrReauthenticate();
+        if (fresh) {
+          res = await smartParkFetch<T>(path, { ...options, token: fresh });
+        }
+      }
+      return res;
+    },
+    [refreshOrReauthenticate]
+  );
+
   const loadLotDetails = useCallback(async (token: string, lotId: string, activeRole: PartnerRole) => {
-    const [sessRes, resRes, svcRes, stfRes] = await Promise.all([
+    const [sessRes, resRes, svcRes, stfRes, finRes, devRes, supRes] = await Promise.all([
       smartParkFetch<LivePartnerSession[]>(`/api/v1/partner/lots/${lotId}/sessions`, { token }),
       smartParkFetch<LiveResidentRoom[]>(`/api/v1/partner/lots/${lotId}/residents`, { token }),
       smartParkFetch<LiveServicePlan[]>(`/api/v1/partner/lots/${lotId}/services`, { token }),
       smartParkFetch<LiveStaffMember[]>(`/api/v1/partner/lots/${lotId}/staff`, { token }),
+      smartParkFetch<LivePartnerFinanceOverview>(`/api/v1/partner/lots/${lotId}/finance`, { token }),
+      smartParkFetch<LivePartnerDevicesOverview>(`/api/v1/partner/lots/${lotId}/devices`, { token }),
+      smartParkFetch<LivePartnerSupportTicket[]>(`/api/v1/partner/lots/${lotId}/support`, { token }),
     ]);
     if (sessRes.ok && sessRes.data) {
       setSessions(
@@ -173,12 +315,20 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
           fee: s.totalFee,
           state: mapApiSessionState(s.status),
           evidenceSaved: Boolean(s.parkingNote),
+          ticketQrCode: s.ticketQrCode ?? `SP-TKT-${s.id.slice(0, 6).toUpperCase()}`,
+          theftLocked: Boolean(s.theftLocked),
+          requiresSmartPassQr: Boolean(s.requiresSmartPassQr),
+          exitQrVerified: Boolean(s.exitQrVerified),
         }))
       );
     }
     if (resRes.ok && resRes.data) setLiveResidents(resRes.data);
     if (svcRes.ok && svcRes.data) setLiveServices(svcRes.data);
     if (stfRes.ok && stfRes.data) setLiveStaff(stfRes.data);
+    if (finRes.ok && finRes.data) setLiveFinance(finRes.data);
+    if (devRes.ok && devRes.data) setLiveDevices(devRes.data);
+    if (supRes.ok && supRes.data) setLiveSupportTickets(supRes.data);
+
     if (activeRole === "OWNER" || activeRole === "MANAGER") {
       const capRes = await smartParkFetch<LiveCapabilitiesResponse>(
         `/api/v1/partner/lots/${lotId}/capabilities`,
@@ -216,8 +366,27 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    async function connectPartner() {
-      const creds = DEV_PARTNER_ACCOUNTS[role];
+    async function bootstrapPartnerSession() {
+      // 1. Restore existing authenticated session via HttpOnly refresh cookie (preserves exact logged-in lot account)
+      const refreshRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/refresh", {
+        method: "POST",
+        body: { deviceLabel: "SmartPark Partner Web" },
+      });
+      if (!active) return;
+      if (refreshRes.ok && refreshRes.data?.accessToken) {
+        const user = extractUserFromAuth(refreshRes.data);
+        const initialRole = resolveRoleForLot(user, null);
+        setCurrentUser(user);
+        setRoleState(initialRole);
+        setBackendConnected(true);
+        saveToken(refreshRes.data.accessToken);
+        await refreshLotsAndSessions(refreshRes.data.accessToken, null, initialRole);
+        return;
+      }
+
+      // 2. First-visit dev convenience fallback if no session cookie exists yet
+      if (loggedOutRef.current) return;
+      const creds = DEV_PARTNER_ACCOUNTS.OWNER;
       const loginRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/login", {
         method: "POST",
         body: {
@@ -229,26 +398,102 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
       });
       if (!active) return;
       if (loginRes.ok && loginRes.data?.accessToken) {
+        const user = extractUserFromAuth(loginRes.data);
+        const initialRole = resolveRoleForLot(user, null);
+        setCurrentUser(user);
+        setRoleState(initialRole);
         setBackendConnected(true);
-        setAccessToken(loginRes.data.accessToken);
-        await refreshLotsAndSessions(loginRes.data.accessToken, null, role);
+        saveToken(loginRes.data.accessToken);
+        await refreshLotsAndSessions(loginRes.data.accessToken, null, initialRole);
       } else {
         setBackendConnected(false);
-        setAccessToken(null);
+        saveToken(null);
       }
     }
-    void connectPartner();
+    void bootstrapPartnerSession();
+    const keepAlive = window.setInterval(() => {
+      void refreshOrReauthenticate();
+    }, 8 * 60 * 1000);
     return () => {
       active = false;
+      window.clearInterval(keepAlive);
     };
-  }, [role, refreshLotsAndSessions]);
+  }, [extractUserFromAuth, resolveRoleForLot, refreshLotsAndSessions, saveToken, refreshOrReauthenticate]);
 
   useEffect(() => {
     if (!backendConnected || !accessToken || !selectedLotId) return;
-    void loadLotDetails(accessToken, selectedLotId, role);
-  }, [backendConnected, accessToken, selectedLotId, role, loadLotDetails]);
+    const lotRole = resolveRoleForLot(currentUser, selectedLotId);
+    if (lotRole !== role) {
+      setRoleState(lotRole);
+    }
+    void loadLotDetails(accessToken, selectedLotId, lotRole);
+  }, [backendConnected, accessToken, selectedLotId, currentUser, role, resolveRoleForLot, loadLotDetails]);
+
+  const loginWithCredentials = useCallback(
+    async (payload: {
+      identifier: string;
+      password: string;
+    }): Promise<{ ok: boolean; role?: PartnerRole; message: string }> => {
+      const loginRes = await smartParkFetch<AuthLoginResponse>("/api/v1/auth/login", {
+        method: "POST",
+        body: {
+          portal: "PARTNER",
+          identifier: payload.identifier.trim(),
+          password: payload.password,
+          deviceLabel: "SmartPark Partner Web",
+        },
+      });
+      if (!loginRes.ok || !loginRes.data?.accessToken) {
+        return {
+          ok: false,
+          message: loginRes.errorMessage ?? "Đăng nhập thất bại. Vui lòng kiểm tra tài khoản và mật khẩu.",
+        };
+      }
+      loggedOutRef.current = false;
+      const user = extractUserFromAuth(loginRes.data);
+      const nextRole = resolveRoleForLot(user, null);
+      setCurrentUser(user);
+      setRoleState(nextRole);
+      setBackendConnected(true);
+      saveToken(loginRes.data.accessToken);
+      await refreshLotsAndSessions(loginRes.data.accessToken, null, nextRole);
+      return { ok: true, role: nextRole, message: "Đăng nhập thành công." };
+    },
+    [extractUserFromAuth, resolveRoleForLot, saveToken, refreshLotsAndSessions]
+  );
+
+  const logoutPartner = useCallback(async () => {
+    loggedOutRef.current = true;
+    if (tokenRef.current) {
+      await smartParkFetch("/api/v1/auth/logout", {
+        method: "POST",
+        token: tokenRef.current,
+      });
+    }
+    saveToken(null);
+    setCurrentUser(null);
+    setLots([]);
+    setSelectedLotId("");
+    setSessions([]);
+    setLiveCapabilities(null);
+    setLiveResidents([]);
+    setLiveServices([]);
+    setLiveStaff([]);
+    setLiveFinance(null);
+    setLiveDevices(null);
+    setLiveSupportTickets([]);
+    setBackendConnected(false);
+  }, [saveToken]);
 
   const currentLot = lots.find((l) => l.id === selectedLotId) ?? lots[0] ?? EMPTY_LOT;
+
+  async function reloadCurrentLot() {
+    const token = tokenRef.current ?? (await refreshOrReauthenticate());
+    if (token && currentLot.id) {
+      const lotRole = resolveRoleForLot(currentUser, currentLot.id);
+      await refreshLotsAndSessions(token, currentLot.id, lotRole);
+    }
+  }
 
   function recordVehicleEntry(plate: string, vehicleType: string): { ok: boolean; message: string } {
     const norm = plate.trim().toUpperCase();
@@ -283,17 +528,20 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
         fee: vehicleType === "Ô tô con" ? 30000 : 10000,
         state: "ACTIVE",
         evidenceSaved: false,
+        ticketQrCode: `SP-TKT-${Math.floor(100000 + Math.random() * 900000)}`,
+        theftLocked: false,
+        requiresSmartPassQr: false,
+        exitQrVerified: false,
       },
       ...prev,
     ]);
     if (offlineMode) {
       setOfflineQueueCount((c) => c + 1);
-    } else if (backendConnected && accessToken && currentLot.id) {
-      void smartParkFetch(`/api/v1/partner/lots/${currentLot.id}/sessions/entry`, {
+    } else if (currentLot.id) {
+      void authedFetch(`/api/v1/partner/lots/${currentLot.id}/sessions/entry`, {
         method: "POST",
-        token: accessToken,
         body: { plate: norm, vehicleType },
-      }).then(() => refreshLotsAndSessions(accessToken, currentLot.id, role));
+      }).then(() => reloadCurrentLot());
     }
     return {
       ok: true,
@@ -309,15 +557,67 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     setSessions((prev) =>
       prev.map((s) => (s.id === id ? { ...s, state: "PAID_PENDING_EXIT" } : s))
     );
-    if (backendConnected && accessToken && !id.startsWith("SES-")) {
-      void smartParkFetch(`/api/v1/partner/lots/${currentLot.id}/sessions/${id}/pay`, {
+    if (currentLot.id && !id.startsWith("SES-")) {
+      void authedFetch(`/api/v1/partner/lots/${currentLot.id}/sessions/${id}/pay`, {
         method: "POST",
-        token: accessToken,
-      }).then(() => refreshLotsAndSessions(accessToken, currentLot.id, role));
+        body: { exitPlate: target.plate, qrToken: target.ticketQrCode },
+      }).then(() => reloadCurrentLot());
     }
     return {
       ok: true,
       message: `Bước 1 hoàn tất: Đã thu phí cho xe ${target.plate}. Vui lòng xác nhận xe qua barrier ở bước 2.`,
+    };
+  }
+
+  async function markSessionPaidLive(
+    id: string,
+    verification: { exitPlate: string; qrToken?: string; manualOverrideReason?: string }
+  ): Promise<{ ok: boolean; message: string }> {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LivePartnerSession>(
+      `/api/v1/partner/lots/${currentLot.id}/sessions/${id}/pay`,
+      {
+        method: "POST",
+        body: {
+          exitPlate: verification.exitPlate.trim(),
+          qrToken: verification.qrToken?.trim() || undefined,
+          manualOverrideReason: verification.manualOverrideReason?.trim() || undefined,
+        },
+      }
+    );
+    if (!res.ok) {
+      return { ok: false, message: res.errorMessage ?? "Xác thực cổng ra / thu phí thất bại" };
+    }
+    await reloadCurrentLot();
+    return {
+      ok: true,
+      message: `Bước 1 hoàn tất: Đã đối chiếu Biển số + QR và thu phí cho xe ${verification.exitPlate.trim().toUpperCase()}. Tiếp tục Bước 2 để xác nhận xe qua cổng.`,
+    };
+  }
+
+  async function confirmVehicleExitedLive(
+    id: string,
+    verification: { exitPlate: string; qrToken?: string; manualOverrideReason?: string }
+  ): Promise<{ ok: boolean; message: string }> {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LivePartnerSession>(
+      `/api/v1/partner/lots/${currentLot.id}/sessions/${id}/exit`,
+      {
+        method: "POST",
+        body: {
+          exitPlate: verification.exitPlate.trim(),
+          qrToken: verification.qrToken?.trim() || undefined,
+          manualOverrideReason: verification.manualOverrideReason?.trim() || undefined,
+        },
+      }
+    );
+    if (!res.ok) {
+      return { ok: false, message: res.errorMessage ?? "Xác nhận xe ra khỏi bãi thất bại" };
+    }
+    await reloadCurrentLot();
+    return {
+      ok: true,
+      message: `Bước 2 hoàn tất: Đã đối chiếu an ninh, xác nhận xe ${verification.exitPlate.trim().toUpperCase()} qua cổng và giải phóng sức chứa.`,
     };
   }
 
@@ -336,11 +636,11 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
         l.id === currentLot.id ? { ...l, present: Math.max(0, l.present - 1) } : l
       )
     );
-    if (backendConnected && accessToken && !id.startsWith("SES-")) {
-      void smartParkFetch(`/api/v1/partner/lots/${currentLot.id}/sessions/${id}/exit`, {
+    if (currentLot.id && !id.startsWith("SES-")) {
+      void authedFetch(`/api/v1/partner/lots/${currentLot.id}/sessions/${id}/exit`, {
         method: "POST",
-        token: accessToken,
-      }).then(() => refreshLotsAndSessions(accessToken, currentLot.id, role));
+        body: { exitPlate: target.plate, qrToken: target.ticketQrCode },
+      }).then(() => reloadCurrentLot());
     }
     return {
       ok: true,
@@ -362,14 +662,13 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     capabilities: Record<string, boolean>;
     reason: string;
   }): Promise<{ ok: boolean; message: string; newVersion?: number }> {
-    if (!backendConnected || !accessToken || !liveCapabilities) {
+    if (!liveCapabilities || !currentLot.id) {
       return { ok: false, message: "Backend chưa kết nối" };
     }
-    const res = await smartParkFetch<LiveCapabilitiesResponse>(
+    const res = await authedFetch<LiveCapabilitiesResponse>(
       `/api/v1/partner/lots/${currentLot.id}/capabilities`,
       {
         method: "PATCH",
-        token: accessToken,
         ifMatch: `"${liveCapabilities.configVersion}"`,
         body: {
           operatingMode: mapViModeToApi(payload.operatingMode),
@@ -383,7 +682,7 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
       return { ok: false, message: res.errorMessage ?? "Lưu cấu hình thất bại" };
     }
     setLiveCapabilities(res.data);
-    await refreshLotsAndSessions(accessToken, currentLot.id, role);
+    await reloadCurrentLot();
     return {
       ok: true,
       newVersion: res.data.configVersion,
@@ -398,25 +697,24 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     vehicleType: string;
     monthlyFee: number;
   }): Promise<{ ok: boolean; message: string }> {
-    if (!backendConnected || !accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveResidentRoom>(`/api/v1/partner/lots/${currentLot.id}/residents`, {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LiveResidentRoom>(`/api/v1/partner/lots/${currentLot.id}/residents`, {
       method: "POST",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Thêm cư dân thất bại" };
-    await loadLotDetails(accessToken, currentLot.id, role);
+    await reloadCurrentLot();
     return { ok: true, message: `Đã lưu cư dân phòng ${payload.roomCode} xuống PostgreSQL.` };
   }
 
   async function collectResidentFeeLive(billingItemId: string): Promise<{ ok: boolean; message: string }> {
-    if (!backendConnected || !accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveResidentRoom>(
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LiveResidentRoom>(
       `/api/v1/partner/lots/${currentLot.id}/residents/billing/${billingItemId}/collect`,
-      { method: "POST", token: accessToken }
+      { method: "POST" }
     );
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Thu phí cư dân thất bại" };
-    await loadLotDetails(accessToken, currentLot.id, role);
+    await reloadCurrentLot();
     return { ok: true, message: "Đã xác nhận thu phí tháng và lưu vào PostgreSQL." };
   }
 
@@ -426,14 +724,13 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     price: number;
     validDays: number;
   }): Promise<{ ok: boolean; message: string }> {
-    if (!backendConnected || !accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveServicePlan>(`/api/v1/partner/lots/${currentLot.id}/services`, {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LiveServicePlan>(`/api/v1/partner/lots/${currentLot.id}/services`, {
       method: "POST",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Thêm gói dịch vụ thất bại" };
-    await loadLotDetails(accessToken, currentLot.id, role);
+    await reloadCurrentLot();
     return { ok: true, message: `Đã thêm gói "${payload.name}" vào PostgreSQL.` };
   }
 
@@ -441,13 +738,13 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     planId: string,
     payload: { price?: number; active?: boolean }
   ): Promise<{ ok: boolean; message: string }> {
-    if (!backendConnected || !accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveServicePlan>(
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LiveServicePlan>(
       `/api/v1/partner/lots/${currentLot.id}/services/${planId}`,
-      { method: "PATCH", token: accessToken, body: payload }
+      { method: "PATCH", body: payload }
     );
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật gói dịch vụ thất bại" };
-    await loadLotDetails(accessToken, currentLot.id, role);
+    await reloadCurrentLot();
     return { ok: true, message: "Đã cập nhật biểu phí / trạng thái gói trên PostgreSQL." };
   }
 
@@ -457,29 +754,114 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
     phone: string;
     role: "MANAGER" | "GUARD";
   }): Promise<{ ok: boolean; message: string }> {
-    if (!backendConnected || !accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveStaffMember>(`/api/v1/partner/lots/${currentLot.id}/staff`, {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LiveStaffMember>(`/api/v1/partner/lots/${currentLot.id}/staff`, {
       method: "POST",
-      token: accessToken,
       body: payload,
     });
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Thêm nhân sự thất bại" };
-    await loadLotDetails(accessToken, currentLot.id, role);
-    return { ok: true, message: `Đã tạo tài khoản nhân sự ${payload.fullName} trên PostgreSQL.` };
+    await reloadCurrentLot();
+    return {
+      ok: true,
+      message: `Đã tạo tài khoản nhân sự ${payload.fullName} với mật khẩu tạm ngẫu nhiên (yêu cầu đổi khi đăng nhập) trên PostgreSQL.`,
+    };
   }
 
   async function updateStaffStatusLive(
     roleGrantId: string,
     status: "ACTIVE" | "SUSPENDED"
   ): Promise<{ ok: boolean; message: string }> {
-    if (!backendConnected || !accessToken) return { ok: false, message: "Backend chưa kết nối" };
-    const res = await smartParkFetch<LiveStaffMember>(
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LiveStaffMember>(
       `/api/v1/partner/lots/${currentLot.id}/staff/${roleGrantId}`,
-      { method: "PATCH", token: accessToken, body: { status } }
+      { method: "PATCH", body: { status } }
     );
     if (!res.ok) return { ok: false, message: res.errorMessage ?? "Cập nhật trạng thái nhân sự thất bại" };
-    await loadLotDetails(accessToken, currentLot.id, role);
-    return { ok: true, message: "Đã cập nhật trạng thái nhân sự trên PostgreSQL." };
+    await reloadCurrentLot();
+    return {
+      ok: true,
+      message:
+        status === "SUSPENDED"
+          ? "Đã tạm ngưng nhân sự & thu hồi ngay phiên đăng nhập đang mở trên PostgreSQL."
+          : "Đã kích hoạt lại nhân sự trên PostgreSQL.",
+    };
+  }
+
+  async function assistedTopupLive(payload: {
+    recipientSmartId: string;
+    amount: number;
+    note?: string;
+  }): Promise<{ ok: boolean; message: string; data?: LiveAssistedTopupResponse }> {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const idemKey = `PT-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const res = await authedFetch<LiveAssistedTopupResponse>(
+      `/api/v1/partner/lots/${currentLot.id}/finance/assisted-topup`,
+      {
+        method: "POST",
+        idempotencyKey: idemKey,
+        body: {
+          recipientSmartId: payload.recipientSmartId.trim().toUpperCase(),
+          amount: payload.amount,
+          idempotencyKey: idemKey,
+          note: payload.note?.trim() || undefined,
+        },
+      }
+    );
+    if (!res.ok || !res.data) {
+      return { ok: false, message: res.errorMessage ?? "Nạp hộ ví thất bại" };
+    }
+    await reloadCurrentLot();
+    return {
+      ok: true,
+      data: res.data,
+      message: `Đã nạp hộ ${res.data.amount.toLocaleString("vi-VN")} ₫ vào Ví chính của ${res.data.recipientName} (${res.data.recipientSmartId}). Mã đơn: ${res.data.orderCode}.`,
+    };
+  }
+
+  async function performDeviceActionLive(
+    deviceId: string,
+    action: "PING" | "RESTART" | "SET_DEGRADED" | "SET_MAINTENANCE",
+    reason?: string
+  ): Promise<{ ok: boolean; message: string }> {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LivePartnerDevice>(
+      `/api/v1/partner/lots/${currentLot.id}/devices/${deviceId}/action`,
+      {
+        method: "POST",
+        body: { action, reason },
+      }
+    );
+    if (!res.ok) return { ok: false, message: res.errorMessage ?? "Gửi lệnh thiết bị thất bại" };
+    await reloadCurrentLot();
+    return {
+      ok: true,
+      message:
+        action === "PING" || action === "RESTART"
+          ? `Đã gửi yêu cầu ${action} xuống thiết bị (đang chờ heartbeat thực tế xác nhận).`
+          : `Đã cập nhật trạng thái thiết bị (${action}) trên PostgreSQL.`,
+    };
+  }
+
+  async function createSupportTicketLive(payload: {
+    subject: string;
+    message?: string;
+  }): Promise<{ ok: boolean; message: string }> {
+    if (!currentLot.id) return { ok: false, message: "Chưa chọn bãi xe" };
+    const res = await authedFetch<LivePartnerSupportTicket>(
+      `/api/v1/partner/lots/${currentLot.id}/support`,
+      {
+        method: "POST",
+        body: payload,
+      }
+    );
+    if (!res.ok || !res.data) {
+      return { ok: false, message: res.errorMessage ?? "Gửi yêu cầu hỗ trợ thất bại" };
+    }
+    await reloadCurrentLot();
+    return {
+      ok: true,
+      message: `Đã gửi phiếu hỗ trợ #${res.data.code} tới bộ phận CSKH SmartPark Control và lưu vào PostgreSQL.`,
+    };
   }
 
   return (
@@ -487,6 +869,7 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
       value={{
         role,
         setRole,
+        currentUser,
         backendConnected,
         lots,
         selectedLotId,
@@ -497,12 +880,19 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
         liveResidents,
         liveServices,
         liveStaff,
+        liveFinance,
+        liveDevices,
+        liveSupportTickets,
         offlineMode,
         setOfflineMode,
         offlineQueueCount,
+        loginWithCredentials,
+        logoutPartner,
         recordVehicleEntry,
         markSessionPaid,
         confirmVehicleExited,
+        markSessionPaidLive,
+        confirmVehicleExitedLive,
         saveEvidence,
         updateLotOperatingMode,
         updateCapabilitiesLive,
@@ -512,6 +902,9 @@ export function PartnerProvider({ children }: { children: ReactNode }) {
         updateServiceLive,
         createStaffLive,
         updateStaffStatusLive,
+        assistedTopupLive,
+        performDeviceActionLive,
+        createSupportTicketLive,
       }}
     >
       {children}

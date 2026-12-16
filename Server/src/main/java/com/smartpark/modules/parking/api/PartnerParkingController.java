@@ -1,5 +1,7 @@
 package com.smartpark.modules.parking.api;
 
+import com.smartpark.modules.parking.api.dto.request.GateExitRequest;
+import com.smartpark.modules.parking.api.dto.request.GatePayRequest;
 import com.smartpark.modules.parking.application.PartnerParkingService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -45,14 +47,16 @@ public class PartnerParkingController {
     @PostMapping("/{lotId}/sessions/{sessionId}/pay")
     public ResponseEntity<PartnerParkingService.PartnerSessionDto> markPaid(
             @PathVariable UUID lotId,
-            @PathVariable UUID sessionId) {
-        return ResponseEntity.ok(partnerParkingService.markSessionPaid(lotId, sessionId));
+            @PathVariable UUID sessionId,
+            @RequestBody(required = false) GatePayRequest request) {
+        return ResponseEntity.ok(partnerParkingService.markSessionPaid(lotId, sessionId, request));
     }
 
     @PostMapping("/{lotId}/sessions/{sessionId}/exit")
     public ResponseEntity<PartnerParkingService.PartnerSessionDto> confirmExit(
             @PathVariable UUID lotId,
-            @PathVariable UUID sessionId) {
-        return ResponseEntity.ok(partnerParkingService.confirmSessionExit(lotId, sessionId));
+            @PathVariable UUID sessionId,
+            @RequestBody(required = false) GateExitRequest request) {
+        return ResponseEntity.ok(partnerParkingService.confirmSessionExit(lotId, sessionId, request));
     }
 }
